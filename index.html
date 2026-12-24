@@ -385,6 +385,13 @@ section.ctl .tog{gap:6px}section.ctl .bpm input[type=range]{min-width:56px}@medi
 #thxdlg h2{margin:8px 0 16px;font-size:34px}
 #thxdlg .tiprow{justify-content:center;margin:0}
 </style>
+<style id="ktips">
+/* pub50 : le nom et la touche d'une commande, au survol de la souris ou à l'arrêt du clavier */
+#ktip{position:fixed;left:0;top:0;z-index:62;max-width:min(280px,84vw);padding:6px 10px;border-radius:4px;background:#000;color:#fff;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:0 0 0 2px #fff;opacity:0;transition:opacity .12s}
+#ktip.on{opacity:1}
+#ktip[hidden]{display:none}
+#ktip kbd{display:inline-block;margin-left:9px;padding:0 6px;border:1px solid #fff;border-radius:3px;background:none;color:#fff;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;vertical-align:1px}
+</style>
 </head>
 <body data-mode="now">
 <style>
@@ -1139,6 +1146,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
   <div class="helpv" id="helpv" hidden></div>
   <div class="kbcard"><span class="petk">don’t hesitate to pet kayra</span><span class="kayra2" aria-hidden="true" title="don’t hesitate to pet kayra"></span><h3>keyboard</h3>
   <ul class="keys">
+    <li>rest the mouse on a control: its name and its key show</li>
     <li><kbd>space</kbd> play, stop · <kbd>home</kbd> back to the start</li>
     <li><kbd>esc</kbd> stop</li>
     <li><kbd>1</kbd> ready riffs · <kbd>2</kbd> my songs · <kbd>3</kbd> experiment</li>
@@ -1312,6 +1320,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
   <div class="tiprow"><button class="sm" id="thxok" type="button">close</button></div>
 </dialog>
 <input type="file" id="kfile" accept=".json,application/json" tabindex="-1" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
+<div id="ktip" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ask" role="region" aria-live="polite" aria-label="a question from the page" hidden><span id="askq"></span><span id="askb"></span><button class="sm" id="askx" aria-label="close the question">×</button></div>
 <div id="istw" aria-hidden="true"><i></i><i class="r"></i><i></i><i class="r"></i><i></i><i class="r"></i></div><div id="istpk" aria-hidden="true"><i></i><i></i></div><button id="fplay" aria-label="play or stop"><b>play</b><i></i></button><button id="frew" type="button" aria-label="back to the start" title="back to the start"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="2.6" height="14"/><path d="M17 3v14L7.2 10z"/></svg><b></b></button>
@@ -3763,6 +3772,32 @@ function uKey(e){const U=uMark.s||[],H=window.innerHeight;
   for(let n=U.length-1;n>=0;n--){const b=$(U[n]);if(!b||b.hidden||!b.offsetParent)continue;
     const r=($({mxundo:'blkmix',pedundo:'grid',ggundo:'ggrid',kgundo:'kgrid',cpundo:'blksong'}[U[n]])||b).getBoundingClientRect();if(r.bottom<96||r.top>H-48)continue;
     e.preventDefault();b.click();return}}
+// pub50 — le nom et le raccourci d'une commande quand la souris passe dessus ou que le clavier s'y arrête. Rien au toucher.
+(()=>{const T=$('ktip');if(!T)return;const MAC=/Mac|iPhone|iPad/.test(navigator.platform||'');
+ const KEY={play:'space',fplay:'space',pngo:'space',rew:'home',frew:'home',minus:',',plus:'.',metgo:'m',prg:'g',prb:'b',prd:'d',prloop:'l',cpundo:'^z',ggundo:'^z',kgundo:'^z',mxundo:'^z',pedundo:'^z'};
+ const NAME={play:'play, stop',fplay:'play, stop',pngo:'play, stop',metgo:'metronome: start, stop',prg:'guitar: mute, unmute',prb:'bass: mute, unmute',prd:'drums: mute, unmute',prloop:'loop: on, off',minus:'slower',plus:'faster'};
+ const MODE={ready:'1',compose:'2',experiment:'3'},SEL='button,a[href],label,select,input[type=range],summary,[role=tab]';
+ let cur=null,tm=0,ttl=null;
+ const say=el=>{let key='',name='';if(el.id&&KEY[el.id])key=KEY[el.id];if(el.classList.contains('mode'))key=MODE[el.dataset.mode]||'';
+   if(el.tagName==='LABEL'){const i=el.querySelector('input');if(i&&i.id==='click')key='c';else if(!el.getAttribute('aria-label'))return null}
+   if(el.matches('a[href="#help"]'))key='h';
+   if(key&&key!=='space'&&key!=='^z'&&!(($('kbon')||{}).checked))key='';
+   if(key==='^z')key=MAC?'\u2318 z':'ctrl z';
+   const txt=(el.textContent||'').replace(/\s+/g,' ').trim();
+   name=(el.id&&NAME[el.id])||el.getAttribute('aria-label')||el.getAttribute('title')||'';
+   if(!name){if(!key)return null;name=txt}
+   if(!key&&name.toLowerCase()===txt.toLowerCase())return null;
+   return{name:name.length>90?name.slice(0,88)+'\u2026':name,key}};
+ const hide=()=>{clearTimeout(tm);if(cur&&ttl!=null){try{cur.setAttribute('title',ttl)}catch(x){}}cur=null;ttl=null;T.classList.remove('on');T.hidden=true};
+ const show=(el,now)=>{if(el===cur)return;hide();if(!el||el.disabled||el.closest('dialog[open]'))return;const s=say(el);if(!s)return;cur=el;
+   if(el.hasAttribute('title')){ttl=el.getAttribute('title');el.removeAttribute('title')}
+   tm=setTimeout(()=>{if(cur!==el||!el.isConnected)return;T.textContent='';T.append(s.name);if(s.key){const k=document.createElement('kbd');k.textContent=s.key;T.append(k)}
+     T.hidden=false;const r=el.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight;let x=r.left+r.width/2-w/2,y=r.top-h-9;if(y<6)y=r.bottom+9;
+     x=Math.max(6,Math.min(x,innerWidth-w-6));T.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';T.classList.add('on')},now?0:380)};
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target&&e.target.closest&&e.target.closest(SEL);if(el)show(el);else hide()},true);
+ document.addEventListener('pointerdown',hide,true);addEventListener('scroll',hide,true);addEventListener('blur',hide);
+ document.addEventListener('focusin',e=>{const el=e.target&&e.target.closest&&e.target.closest(SEL);let kb=false;try{kb=e.target.matches(':focus-visible')}catch(x){}if(el&&kb)show(el,true)});
+ document.addEventListener('focusout',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()},true)})();
 function blKey(e){const t=e.target,tag=t&&t.tagName;
   if(tag==='VIDEO'||tag==='AUDIO')return;
   if(e.code==='Space'){if(document.querySelector('dialog[open]'))return;if(tag!=='INPUT'&&tag!=='TEXTAREA'){e.preventDefault();if(document.body.dataset.mode==='now'&&pnSpace){pnSpace();return}RESARM=true;try{$('play').click()}finally{RESARM=false}}return}
