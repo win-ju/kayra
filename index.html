@@ -448,8 +448,8 @@ body.wsmid .wspin{display:none}
 #ws #blklib .libcols p.empty{font-size:15px;margin:4px 0 8px}
 #ws #blklib :is(.srow,.row){cursor:grab}
 /* les notes : une grille à la fois */
-#ws #blknow[data-ed="d"]>:is(#gg,#kg,#fretd),#ws #blknow[data-ed="g"]>:is(.now.nf,#grid,#ped,#kg,#igrid),#ws #blknow[data-ed="k"]>:is(.now.nf,#grid,#ped,#gg,#fretd,#igrid){display:none!important}
-#ws #blknow[data-ed="v"]>:is(.now.nf,#grid,#ped,#igrid,#gg,#fretd,#kg){display:none!important}
+#ws #blknow[data-ed="d"]>:is(#gg,#kg,#fretd),#ws #blknow[data-ed="g"]>:is(.now.nf,#dred,#kg,#igrid),#ws #blknow[data-ed="k"]>:is(.now.nf,#dred,#gg,#fretd,#igrid){display:none!important}
+#ws #blknow[data-ed="v"]>:is(.now.nf,#dred,#igrid,#gg,#fretd,#kg){display:none!important}
 #ws #blknow:not([data-ed="v"])>#cpau{display:none}
 #ws #blknow>:is(.now,.gg){margin-top:6px}
 /* le milieu : titre, tempo, lecture et menu sur une rangée, puis la ligne de temps */
@@ -490,6 +490,41 @@ body:not(.wsr) #wsside>:is(.w2,#wssel){display:none}
 #wssel select{width:100%;max-width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#000;font:inherit;font-size:15px}
 #wssel input[type=range]{flex:1 1 90px;min-width:80px;accent-color:#000}
 #wssel .empty{font-size:16px}
+</style>
+<style id="edbox">
+/* pub52 : les outils à gauche de la grille */
+.nb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.seg .nb>span{margin-right:4px}
+#wsside.nol>.w2{display:none}
+@media(min-width:820px){
+ #dred,#gg:not([hidden]){display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:16px;align-items:start}
+ #dred>#grid{grid-column:2;grid-row:1}#dred>#ped{grid-column:1;grid-row:1}
+ #gg>*{grid-column:1/-1}#gg>#ggrid{grid-column:2;grid-row:5}#gg>#gged{grid-column:1;grid-row:5}
+ #gg>#ggempty:not([hidden])~#gged{grid-column:1/-1;width:210px}
+ #dred>#ped,#gg>#gged{position:sticky;top:calc(var(--wst,100px) + 8px);max-height:calc(100vh - var(--wst,100px) - 16px);box-sizing:border-box;overflow:auto;overscroll-behavior:auto;margin:0;padding:10px;border:1px solid #000;border-radius:4px;background:#fff;display:flex;flex-direction:column;gap:12px;z-index:3}
+ :is(#ped,#gged)>*{margin:0!important;flex:0 0 auto}
+ :is(#ped,#gged,#kgbody) .sm{min-height:0;height:36px;padding:0 9px;font-size:15px}
+ :is(#ped,#gged,#kgbody) .nb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+ :is(#ped,#gged,#kgbody) .nb>span{grid-column:1/-1;margin:0}
+ :is(#ped,#gged,#kgbody) .nb .sm{padding:0}
+ :is(#pedname,#ggname,#kgname,#kgins){width:100%!important;max-width:100%;min-height:38px!important;box-sizing:border-box}
+ :is(#ped,#gged) .seg{gap:5px}
+ :is(#ped,#gged) .seg>.st:empty{display:none}
+ :is(#ped,#gged) .newr{border-top:1px solid var(--line);padding-top:10px}
+ #gg>#ggempty:not([hidden])~#gged .newr{border-top:0;padding-top:0}
+ #ped>#pedown{order:1}#ped>.seg:not(#pedown,#pednewr,#peddl){order:2}#ped>#pednewr{order:3}#ped>.pedh{order:4;font-size:14px}
+ #gged>#ggfr{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#gged>#ggfr>.sm{padding:0}#gged>#ggfr>span{grid-column:1/-1;margin:0}#gged>#ggfr>.q{grid-column:1/-1;justify-self:start}
+ #gged>#ggtq{order:2}#gged>.seg{order:3}#gged>#ggown{order:4}#gged>#ggdrw{order:5}#gged>#ggnewr{order:6}#gged>:is(.pedh,details.more){order:7}
+ #ggempty:not([hidden])~#gged>.seg:not(#ggnewr){display:none}
+ #ggdrw .st{font-size:14px;line-height:1.35}
+ #kgbody:not([hidden]){display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:16px;position:relative;margin-top:12px}
+ #kgbody>*{grid-column:1;margin:10px 10px 0!important}
+ #kgbody>#kgw{grid-column:2;grid-row:1/-1;margin:0!important}
+ #kgbody::before{content:'';position:absolute;inset:0;grid-column:1/2;grid-row:1/-1;border:1px solid #000;border-radius:4px;pointer-events:none}
+ #kgbody>.seg{align-content:flex-start}
+ #kgbody>.pedh{font-size:14px;line-height:1.4;color:var(--dim)}
+ #kgbody>.pedh:not(#kgout){order:9;padding-bottom:10px}
+}
 </style>
 </head>
 <body data-mode="now">
@@ -652,9 +687,10 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
   <div class="grid" id="grid" role="group" aria-label="pattern grid, 16 steps per bar: tick the boxes"></div>
   <div class="ped" id="ped">
     <p class="pedh">Tick the boxes to change the pattern. Every sound is there for every pattern, whatever the genre. What you change stays in this browser.</p><p class="bigp"><button class="sm" data-big aria-pressed="false">bigger boxes</button><span>then swipe sideways for the rest of the bar · or turn the phone sideways</span></p>
-    <div class="seg"><button class="sm" id="pedreset" hidden>reset</button><button class="sm" id="pedcopy">save as my pattern</button><button class="sm" id="pednew">new empty pattern</button><button class="sm" id="pedclear">untick all</button><button class="sm" id="pedundo" hidden>undo</button><span class="st" id="pedst" aria-live="polite"></span></div>
+    <div class="seg"><button class="sm" id="pedreset" hidden>reset</button><button class="sm" id="pedcopy">save as my pattern</button><button class="sm" id="pednew" hidden>new empty pattern</button><button class="sm" id="pedclear">untick all</button><button class="sm" id="pedundo" hidden>undo</button><span class="st" id="pedst" aria-live="polite"></span></div>
+    <div class="seg newr" id="pednewr"><span class="nb" role="group" aria-label="new empty pattern: how many bars"><span>new empty pattern, how many bars?</span><button class="sm" data-nb="1" aria-label="new empty pattern, 1 bar">1</button><button class="sm" data-nb="2" aria-label="new empty pattern, 2 bars">2</button><button class="sm" data-nb="4" aria-label="new empty pattern, 4 bars">4</button><button class="sm" data-nb="8" aria-label="new empty pattern, 8 bars">8</button></span></div>
     <div class="seg dlrow" id="peddl"><span>download</span><button class="sm" id="pedmid">MIDI</button><button class="sm dlgone" id="pedwav" hidden tabindex="-1" aria-hidden="true">audio</button><span class="st" id="peddst" aria-live="polite"></span></div>
-    <div class="seg" id="pedown" hidden><span>name</span><input id="pedname" maxlength="24" aria-label="name of your pattern"><span>length</span><button class="sm" data-bars="1">1 bar</button><button class="sm" data-bars="2">2 bars</button><button class="sm" data-bars="4">4 bars</button><button class="sm" id="peddel">delete</button></div>
+    <div class="seg" id="pedown" hidden><span>name</span><input id="pedname" maxlength="24" aria-label="name of your pattern"><span class="nb" role="group" aria-label="length of the pattern, in bars"><span>length, in bars</span><button class="sm" data-bars="1" aria-label="1 bar">1</button><button class="sm" data-bars="2" aria-label="2 bars">2</button><button class="sm" data-bars="4" aria-label="4 bars">4</button><button class="sm" data-bars="8" aria-label="8 bars">8</button></span><button class="sm" id="peddel">delete</button></div>
   </div>
   <div class="gg" id="gg">
     <div class="now gnow nf"><button class="sm toc2" id="ggtoc" hidden>→ my songs</button><b id="ggnm">guitar</b><span id="ggds"></span></div>
@@ -665,9 +701,10 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
       <p class="pedh">Choose a fret and a way of playing, then tick: one row per string in drop D, the low D at the bottom, sixteen steps per bar.</p><p class="bigp"><button class="sm" data-big aria-pressed="false">bigger boxes</button><span>then swipe sideways for the rest of the bar · or turn the phone sideways</span></p><details class="more"><summary>more about the grid</summary><p class="pedh">A note rings until the next note on its string, a stop, or the end of the bar. Light numbers are the other notes of a power chord. A riff of the library is copied to “my riffs” on the first tick. The four rows marked “bass” under each bar are the bass, with strings G, D, A and a low D: tick them the same way, with the same fret buttons and the stop. The bass plays one note at a time.</p></details>
       <div class="seg" id="ggfr" role="group" aria-label="fret"><span>fret</span><button class="sm" data-gf="0" aria-pressed="false">0</button><button class="sm" data-gf="1" aria-pressed="false">1</button><button class="sm" data-gf="2" aria-pressed="false">2</button><button class="sm" data-gf="3" aria-pressed="false">3</button><button class="sm" data-gf="4" aria-pressed="false">4</button><button class="sm" data-gf="5" aria-pressed="false">5</button><button class="sm" data-gf="6" aria-pressed="false">6</button><button class="sm" data-gf="7" aria-pressed="false">7</button><button class="sm" data-gf="8" aria-pressed="false">8</button><button class="sm" data-gf="9" aria-pressed="false">9</button><button class="sm" data-gf="10" aria-pressed="false">10</button><button class="sm" data-gf="11" aria-pressed="false">11</button><button class="sm" data-gf="12" aria-pressed="false">12</button><button class="sm" data-gf="13" aria-pressed="false">13</button><button class="sm" data-gf="14" aria-pressed="false">14</button><button class="sm" data-gf="15" aria-pressed="false">15</button></div>
       <div class="seg" id="ggtq" role="group" aria-label="way of playing"><span>play as</span><button class="sm" data-gk="n">note</button><button class="sm" data-gk="p">power chord</button><button class="sm" data-gk="m">palm mute</button><button class="sm" data-gk="t">tremolo</button><button class="sm" data-gk="x">stop</button></div>
-      <div class="seg"><button class="sm" id="ggcopy" hidden>save as my riff</button><button class="sm" id="ggnew">new empty riff</button><button class="sm" id="ggclear" hidden>untick all</button><button class="sm" id="ggundo" hidden>undo</button><button class="sm" id="ggclose" hidden>close the riff</button><button class="sm" id="bgshow" hidden>hide the bass rows</button><span class="st" id="ggst" aria-live="polite"></span></div>
+      <div class="seg"><button class="sm" id="ggcopy" hidden>save as my riff</button><button class="sm" id="ggnew" hidden>new empty riff</button><button class="sm" id="ggclear" hidden>untick all</button><button class="sm" id="ggundo" hidden>undo</button><button class="sm" id="ggclose" hidden>close the riff</button><button class="sm" id="bgshow" hidden>hide the bass rows</button><span class="st" id="ggst" aria-live="polite"></span></div>
+      <div class="seg newr" id="ggnewr"><span class="nb" role="group" aria-label="new empty riff: how many bars"><span>new empty riff, how many bars?</span><button class="sm" data-nb="1" aria-label="new empty riff, 1 bar">1</button><button class="sm" data-nb="2" aria-label="new empty riff, 2 bars">2</button><button class="sm" data-nb="4" aria-label="new empty riff, 4 bars">4</button><button class="sm" data-nb="8" aria-label="new empty riff, 8 bars">8</button></span></div>
       <div class="seg dlrow" id="ggdl" hidden><span>download</span><button class="sm" id="ggmid">MIDI</button><button class="sm" id="ggtab">tab</button><button class="sm dlgone" id="ggwav" hidden tabindex="-1" aria-hidden="true">audio</button><button class="sm dlgone" id="ggzip" hidden tabindex="-1" aria-hidden="true">separate tracks</button><span class="st dlnote" id="ggdln" hidden></span><span class="st" id="ggdst" aria-live="polite"></span></div>
-      <div class="seg" id="ggown" hidden><span>name</span><input id="ggname" maxlength="24" aria-label="name of your riff"><span>length</span><button class="sm" data-gb="1">1 bar</button><button class="sm" data-gb="2">2 bars</button><button class="sm" data-gb="4">4 bars</button><button class="sm" data-gb="8">8 bars</button><span>single notes</span><button class="sm" data-gc="0">distorted</button><button class="sm" data-gc="1">clean</button><span>bass</span><button class="sm" data-gs="1">follows the low notes</button><button class="sm" data-gs="2">written in the grid</button><button class="sm" data-gs="0">off</button><button class="sm" id="ggsend" hidden>send your riff</button><button class="sm" id="ggdel">delete</button></div>
+      <div class="seg" id="ggown" hidden><span>name</span><input id="ggname" maxlength="24" aria-label="name of your riff"><span class="nb" role="group" aria-label="length of the riff, in bars"><span>length, in bars</span><button class="sm" data-gb="1" aria-label="1 bar">1</button><button class="sm" data-gb="2" aria-label="2 bars">2</button><button class="sm" data-gb="4" aria-label="4 bars">4</button><button class="sm" data-gb="8" aria-label="8 bars">8</button></span><span>single notes</span><button class="sm" data-gc="0">distorted</button><button class="sm" data-gc="1">clean</button><span>bass</span><button class="sm" data-gs="1">follows the low notes</button><button class="sm" data-gs="2">written in the grid</button><button class="sm" data-gs="0">off</button><button class="sm" id="ggsend" hidden>send your riff</button><button class="sm" id="ggdel">delete</button></div>
       <div class="seg" id="ggdrw" hidden><span>drums</span><b id="ggdn" style="font-weight:600">none</b><button class="sm" id="ggnd" hidden>play without drums</button><span class="st">tap a drum pattern in the list and say whether it goes under this riff · the tempo slider sets its tempo</span></div>
     </div>
   </div>
@@ -676,7 +713,7 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
   <p class="pedh" id="kgempty">Piano, electric piano, organ, clavinet, synth lead, synth pad, cello and strings are written here, in a grid of notes. No part is open: start a new one, or tap one of yours.</p>
   <div class="seg" id="kglist" role="group" aria-label="your parts"></div>
   <div id="kgbody" hidden>
-   <div class="seg" id="kgown"><span>name</span><input id="kgname" maxlength="24" aria-label="name of your part"><span>sound</span><select id="kgins" aria-label="sound of the part"></select><span>length</span><button class="sm" data-kb="1">1 bar</button><button class="sm" data-kb="2">2 bars</button><button class="sm" data-kb="4">4 bars</button><button class="sm" data-kb="8">8 bars</button></div>
+   <div class="seg" id="kgown"><span>name</span><input id="kgname" maxlength="24" aria-label="name of your part"><span>sound</span><select id="kgins" aria-label="sound of the part"></select><span class="nb" role="group" aria-label="length of the part, in bars"><span>length, in bars</span><button class="sm" data-kb="1" aria-label="1 bar">1</button><button class="sm" data-kb="2" aria-label="2 bars">2</button><button class="sm" data-kb="4" aria-label="4 bars">4</button><button class="sm" data-kb="8" aria-label="8 bars">8</button></span></div>
    <p class="pedh" style="margin-top:12px">Choose how long a note lasts, then tick: one row per note, the high notes at the top, sixteen steps per bar. Tick a note again to take it away. Notes in the same column sound together: that is a chord. The name of a row plays its note.</p>
    <p class="bigp"><button class="sm" data-big aria-pressed="false">bigger boxes</button><span>the grid moves sideways under the finger</span></p>
    <div class="seg" id="kglen" role="group" aria-label="how long a note lasts"><span>a note lasts</span><button class="sm" data-kl="1">1 step</button><button class="sm" data-kl="2">2</button><button class="sm" data-kl="4">4 · a beat</button><button class="sm" data-kl="8">8</button><button class="sm" data-kl="16">16 · a bar</button></div>
@@ -3427,8 +3464,8 @@ try{
     const copy=(k,keep)=>{if(full())return null;const T=TABR[k];if(!T)return null;const src=gUser(k),si=src?null:GKEYOWN[k],S=si!=null?SONGS[si]:null,dr=S&&(S.secs.find(x=>x[1])||[])[1];
   const u={id:rid(),n:pName(nmCut((src?src.n:(S&&S.t1))||'riff',17)+' · copy')||'my riff',b:src?src.b:Math.min(240,Math.max(40,Math.round(S?S.bpm:bpm))),c:T.clean?1:0,d:src?src.d:(dr&&P.some(p=>p[0]===dr)?dr:''),bs:src?src.bs:2,t:src?src.t:((S&&S.gtn)||''),kit:src?src.kit:(S&&KITS[S.kit]?S.kit:'moderne'),bars:T.bars.slice(0,16)};if(src?src.w:(S&&S.sw))u.w=1;if(src?rdyU(src):true)u.o=1;
   if(src&&src.bb)u.bb=src.bb.slice(0,16);else if(!src){const sd=bSeed(k).slice(0,16);if(JSON.stringify(bParse(sd))===JSON.stringify(gBass(u.bars)))u.bs=1;else u.bb=sd}if(u.bs===2&&!u.bb)u.bs=1;let aD='',aB=0;if(!src){aD=u.d;u.d='';if(!keep){aB=u.bs;u.bs=0}}GUS.push(u);gReg(u);gStore();listed();try{askOff()}catch(e){}select(u.id,true);ggSay('copied to “my riffs”: this one is yours to change');if(!src&&keep!==2)askRiff(u,aD,aB);return u.id};
- const fresh=()=>{if(full())return;let n=1;while(GUS.some(x=>x.n==='my riff '+n))n++;const d0=(song===null&&P[sel]&&!P[sel][0].startsWith('_')&&!HIDE.has(P[sel][0]))?P[sel][0]:'';
-  const u={id:rid(),n:'my riff '+n,b:Math.min(240,Math.max(40,bpm)),c:0,d:'',bs:0,t:'',kit:'moderne',bars:[GEMPTY,GEMPTY]};GUS.push(u);gReg(u);gStore();listed();select(u.id,true);ggSay('');askRiff(u,d0,1)};
+ const fresh=nb=>{if(full())return;let n=1;while(GUS.some(x=>x.n==='my riff '+n))n++;const d0=(song===null&&P[sel]&&!P[sel][0].startsWith('_')&&!HIDE.has(P[sel][0]))?P[sel][0]:'';
+  const u={id:rid(),n:'my riff '+n,b:Math.min(240,Math.max(40,bpm)),c:0,d:'',bs:0,t:'',kit:'moderne',bars:Array(typeof nb==='number'?nb:2).fill(GEMPTY)};GUS.push(u);gReg(u);gStore();listed();select(u.id,true);ggSay('');askRiff(u,d0,1)};
  const preview=(st,f,k,clean)=>{try{if(!ctx)initAudio();ctx.resume();['g','gr','gh','b'].forEach(x=>{const n=AUN[x];if(n&&n._v!==1){n.gain.setTargetAtTime(1,ctx.currentTime,.01);n._v=1}});
   const t=ctx.currentTime+.03,f0=mf(st,f),a=clean?.24:.18;if(k==='p')gVoice(t,[f0,f0*1.4983,f0*2],.6,false,false,.4);else if(k==='m')gVoice(t,[f0,f0*1.4983],.16,false,true,.5);else if(k==='t'){nVoice(t,f0,.09,!!clean,a);nVoice(t+.08,f0,.09,!!clean,a*.82)}else nVoice(t,f0,.5,!!clean,a)}catch(e){}};
  const focus=(st,I)=>{const c=$('ggrid').querySelector('.gz[data-s="'+st+'"][data-i="'+I+'"]');if(c){gCells.forEach(x=>{x.tabIndex=-1});c.tabIndex=0;try{c.focus({preventScroll:true})}catch(e){}}};
@@ -3449,7 +3486,8 @@ try{
  $('ggfr').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(!b)return;GF=+b.dataset.gf;ggUI()});
  $('ggtq').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;GK=b.dataset.gk;ggSay(GK==='x'?'a stop cuts the note that rings on that string':GK==='p'?'root, fifth and octave':GK==='m'?'short and muted: root and fifth':GK==='t'?'two quick strokes per step':'');ggUI()});
  $('ggcopy').addEventListener('click',()=>{if(GSEL)copy(GSEL)});
- $('ggnew').addEventListener('click',fresh);
+ $('ggnew').addEventListener('click',()=>fresh());
+ $('ggnewr').addEventListener('click',e=>{const b=e.target.closest('[data-nb]');if(b)fresh(+b.dataset.nb)});
  $('ggclear').addEventListener('click',()=>{const u=gUser(GSEL);if(!u)return;for(let i=0;i<u.bars.length;i++)u.bars[i]=GEMPTY;if(u.bb)u.bb=u.bars.map(()=>GEMPTY);gChanged(u);ggDraw()});
  $('ggundo').addEventListener('click',()=>{const u=gUser(GSEL),e=GGU.pop();if(!u||!e||e.id!==u.id){GGU.length=0;ggUI();return}const len=e.bars.length!==u.bars.length;
   GUNDO=true;try{u.bars.length=0;e.bars.forEach(x=>u.bars.push(x));if(e.bb)u.bb=e.bb.slice();else delete u.bb;if(e.bs===undefined)delete u.bs;else u.bs=e.bs;gReg(u);gChanged(u)}finally{GUNDO=false}
@@ -4262,7 +4300,7 @@ try{(function(){
  WS.draw=()=>{const L=$('wslay'),S=$('wssel');if(!WS.on)return;const a=document.activeElement,f=L.contains(a)&&a.closest('.cptr')?[a.closest('.cptr').dataset.i,a.dataset.a?'[data-a="'+a.dataset.a+'"]':'[data-f="v"]']:null,B=tzSel();
   L.innerHTML=CP.t.length?CP.t.map((t,i)=>{const so=WS.so.has(t.id),v=Math.round(t.v*100);
    return `<div class="wsly cptr${cOff(t)?' off':''}" data-i="${i}"><button class="tzn${cpOpen===i||(B&&B.t===t)?' on':''}" data-a="se" aria-label="${esc(t.n)}: settings of the line">${esc(t.n)}</button><button class="tzm${t.m?' on':''}" data-a="mu" aria-pressed="${!!t.m}" aria-label="${t.m?'unmute':'mute'} ${esc(t.n)}">mute</button><button class="tzm${so?' on':''}" data-a="so" aria-pressed="${so}" aria-label="${so?'every line again':'only '+esc(t.n)}">solo</button><label class="wslv"><input type="range" min="0" max="150" step="5" value="${v}" data-f="v" aria-label="level of ${esc(t.n)}"><output>${v}%</output></label></div>`}).join(''):'<p class="empty">No lines yet. “add a line”, under the timeline, or drag a riff from the library.</p>';
-  const ins=$('cptracks').querySelector('.tzins');if(document.body.classList.contains('wsr')){if(ins)S.replaceChildren(ins);else S.replaceChildren()}else S.replaceChildren();
+  $('wsside').classList.toggle('nol',!CP.t.length);const ins=$('cptracks').querySelector('.tzins');if(document.body.classList.contains('wsr')){if(ins)S.replaceChildren(ins);else S.replaceChildren()}else S.replaceChildren();
   if(f){const e=L.querySelector('.cptr[data-i="'+f[0]+'"] '+f[1]);if(e)try{e.focus({preventScroll:true})}catch(x){}}
   if(TLS&&TLS.k==='x'){const t=tzT(TLS.id);if(t&&t.k!=='k'&&WS.lib)WS.lib(t.k==='d'?'d':'g')}};
  // un riff ou un rythme lâché sur la ligne i, à la mesure bar
@@ -4538,10 +4576,10 @@ try{(function(){
  const kPickSong=()=>songClick({target:{closest:()=>({dataset:{song:String(KJ)}})}});
  function kListen(){const u=kU();if(!u)return;if(playing&&song===KJ){stop();return}if(!u.t.length){kSay('tick a note first');return}if(playing)stop();if(!kSong(u.id))return;kPickSong();kWhen(u.ins,()=>{if(!playing&&song===KJ)tapGo()},1500)}
  const kPrev=(ins,m,l)=>{try{if(!ctx)initAudio();ctx.resume();const d=Math.min(1.4,Math.max(.2,l*15/bpm));kWhen(ins,()=>{const t=ctx.currentTime+.02;kPlay(ctx,ins,kStrip('_pv','c',1,t),t,m,d,.8)},350)}catch(e){}};
- function kNew(src){if(KUS.length>=KMAXP){kSay(KMAXP+' parts of your own at most: delete one first');return null}
-  let n=1;while(KUS.some(u=>u.n==='part '+n))n++;const u=kClean(src?{n:(src.n+' copy').slice(0,24),b:src.b,bars:src.bars,ins:src.ins,t:src.t,w:src.w}:{n:'part '+n,b:bpm,bars:2,ins:(kU()||{}).ins||'piano',t:[]});KUS.push(u);kStore();return u}
+ function kNew(src,nb){if(KUS.length>=KMAXP){kSay(KMAXP+' parts of your own at most: delete one first');return null}
+  let n=1;while(KUS.some(u=>u.n==='part '+n))n++;const u=kClean(src?{n:(src.n+' copy').slice(0,24),b:src.b,bars:src.bars,ins:src.ins,t:src.t,w:src.w}:{n:'part '+n,b:bpm,bars:nb||2,ins:(kU()||{}).ins||'piano',t:[]});KUS.push(u);kStore();return u}
  function kOpen(id,keep){const u=kFind(id);if(!u){KSEL=null;kgDraw();return}KSEL=id;if(!keep){if(u.t.length){const ms=u.t.map(n=>n[1]).sort((a,b)=>a-b),md=ms[ms.length>>1];KG.lo=Math.min(KLOMAX,Math.max(KLOMIN,12*Math.floor((md-8)/12)))}else KG.lo=KWIN[u.ins]||48}kLoad(u.ins);kSay('');kgDraw()}
- function kgList(){const e=$('kglist');e.innerHTML='<span>my parts</span>'+(KUS.length?KUS.map(u=>`<button class="sm${u.id===KSEL?' on':''}" data-kp="${esc(u.id)}" aria-pressed="${u.id===KSEL}">${esc(u.n)}</button>`).join(''):'<i class="st">none yet</i>')+'<button class="sm" id="kgnew">new empty part</button>'}
+ function kgList(){const e=$('kglist');e.innerHTML='<span>my parts</span>'+(KUS.length?KUS.map(u=>`<button class="sm${u.id===KSEL?' on':''}" data-kp="${esc(u.id)}" aria-pressed="${u.id===KSEL}">${esc(u.n)}</button>`).join(''):'<i class="st">none yet</i>')+'<span class="nb" role="group" aria-label="new empty part: how many bars"><span>new empty part, how many bars?</span><button class="sm" data-nb="1" aria-label="new empty part, 1 bar">1</button><button class="sm" data-nb="2" aria-label="new empty part, 2 bars">2</button><button class="sm" data-nb="4" aria-label="new empty part, 4 bars">4</button><button class="sm" data-nb="8" aria-label="new empty part, 8 bars">8</button></span>'}
  function kgDraw(){const u=kU();$('kgempty').hidden=!!u;$('kgbody').hidden=!u;kgList();kgHeadPos=-1;try{if(!u){KPREV=null;KGU.length=0}else if(!KPREV||KPREV.id!==u.id){KPREV=kSnap(u);KGU.length=0}kgUb()}catch(e){}if(!u){$('kgrid').innerHTML='';kgCells={};$('kgnm').textContent='keys and other instruments';$('kgds').textContent='';return}
   const N=u.bars*16,rows=kRows(),g=$('kgrid');$('kgnm').textContent=u.n;$('kgname').value=u.n;$('kgins').value=u.ins;
   document.querySelectorAll('#kg [data-kb]').forEach(b=>{const on=+b.dataset.kb===u.bars;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
@@ -4572,7 +4610,7 @@ try{(function(){
   if(e.key==='ArrowRight')ni=Math.min(u.bars*16-1,i+1);else if(e.key==='ArrowLeft')ni=Math.max(0,i-1);else if(e.key==='ArrowUp')nm=rows[Math.max(0,ri-1)];else if(e.key==='ArrowDown')nm=rows[Math.min(rows.length-1,ri+1)];
   else if(e.key===' '||e.key==='Enter'){e.preventDefault();kTick(m,i);const f=kgCells[m+':'+i];if(f)try{f.focus({preventScroll:true})}catch(x){}return}else return;
   e.preventDefault();const n=kgCells[nm+':'+ni];if(n){c.tabIndex=-1;n.tabIndex=0;try{n.focus()}catch(x){}}});
- $('kglist').addEventListener('click',e=>{if(e.target.closest('#kgnew')){const u=kNew();if(u){if(playing&&song===KJ)stop();kOpen(u.id);if(kUsedAny())cDraw()}return}const b=e.target.closest('[data-kp]');if(!b)return;if(playing&&song===KJ)stop();if(b.dataset.kp===KSEL){KSEL=null;kgDraw()}else kOpen(b.dataset.kp)});
+ $('kglist').addEventListener('click',e=>{const nw=e.target.closest('[data-nb]');if(nw){const u=kNew(null,+nw.dataset.nb);if(u){if(playing&&song===KJ)stop();kOpen(u.id);if(kUsedAny())cDraw()}return}const b=e.target.closest('[data-kp]');if(!b)return;if(playing&&song===KJ)stop();if(b.dataset.kp===KSEL){KSEL=null;kgDraw()}else kOpen(b.dataset.kp)});
  const kUsedAny=()=>CP.t.some(t=>t.k==='k');
  $('kg').addEventListener('click',e=>{const u=kU();if(!u)return;const kb=e.target.closest('[data-kb]'),kl=e.target.closest('[data-kl]');
   if(kl){KG.len=+kl.dataset.kl;kgKeep();kgDraw();return}
@@ -5174,12 +5212,12 @@ try{
   const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-16,ArrowDown:16}[e.key];if(!d)return;e.preventDefault();
   const n=cells[cells.indexOf(el)+d];if(n){el.tabIndex=-1;n.tabIndex=0;n.focus()}});
  $('pedreset').addEventListener('click',()=>{const p=P[sel],id=p[0];if(!PORIG[id])return;pedKeep();p[3]=JSON.parse(PORIG[id].j);delete PORIG[id];p[2]=PD[id][2];pedStore();show();pedRow()});
- $('pedundo').addEventListener('click',()=>{const p=P[sel],e=PEDU.pop();if(!p||!e||e.id!==p[0]){PEDU.length=0;$('pedundo').hidden=true;return}mark();p[3]=JSON.parse(e.j);settle();show();$('pedundo').hidden=!PEDU.length});
+ $('pedundo').addEventListener('click',()=>{const p=P[sel],e=PEDU.pop();if(!p||!e||e.id!==p[0]){PEDU.length=0;$('pedundo').hidden=true;return}mark();p[3]=JSON.parse(e.j);{const u=PUS.find(x=>x.id===p[0]);if(u)u.p=p[3]}settle();show();$('pedundo').hidden=!PEDU.length});
  try{new MutationObserver(()=>{if(PEDU.length&&P[sel]&&PEDU[PEDU.length-1].id!==P[sel][0]){PEDU.length=0;$('pedundo').hidden=true}}).observe($('nm'),{childList:true,characterData:true,subtree:true})}catch(e){}
  $('pedclear').addEventListener('click',()=>{const p=P[sel];if(p[0].startsWith('_'))return;if(!Object.values(p[3]).some(v=>v.includes('X')))return;pedKeep();mark();const L=plen(sel);Object.keys(p[3]).forEach(c=>{p[3][c]='.'.repeat(L)});if(!Object.keys(p[3]).length)p[3].kick='.'.repeat(L);settle();show()});
- const fresh=src=>{if(PUS.length>=PUS_MAX){$('pedst').textContent=PUS_MAX+' patterns of your own at most: delete one first';return}
+ const fresh=(src,nb)=>{if(PUS.length>=PUS_MAX){$('pedst').textContent=PUS_MAX+' patterns of your own at most: delete one first';return}
   const id='U_'+Math.random().toString(36).slice(2,8)+(Date.now()%46656).toString(36);let n=1;while(PUS.some(x=>x.n==='my pattern '+n))n++;
-  const L=src?plenOf(src[3]):16,pat={};if(src)for(const c of PVOICES){const v=src[3][c];if(v&&v.includes('X'))pat[c]=v.padEnd(L,'.')}
+  const L=src?plenOf(src[3]):16*(nb||1),pat={};if(src)for(const c of PVOICES){const v=src[3][c];if(v&&v.includes('X'))pat[c]=v.padEnd(L,'.')}
   if(!Object.keys(pat).length)pat.kick='.'.repeat(L);
   pusAdd(id,src?pName(PNAME(src[0])+' · copy'):'my pattern '+n,src?src[1]:bpm,pat,src?(src[4]?1:0):(swCur()?1:0));
   try{const op=grpOpen();op.add('p:my patterns');localStorage.setItem('bl_open',JSON.stringify([...op]))}catch(e){}
@@ -5189,11 +5227,12 @@ try{
       if(ur)ask('“'+PNAME(id)+'” starts alone.',[['put it under “'+ur.n+'”',()=>{if(!gUser(ur.id)||!P.some(p=>p[0]===id))return;ur.d=id;gReg(ur);gStore();const ix=GIX[ur.id];if(ix!=null)songClick({target:{closest:()=>({dataset:{song:String(ix)}})}})}]])}};
  $('pedcopy').addEventListener('click',()=>{const p=P[sel];if(!p[0].startsWith('_'))fresh(p)});
  $('pednew').addEventListener('click',()=>fresh(null));
+ $('pednewr').addEventListener('click',e=>{const b=e.target.closest('[data-nb]');if(b)fresh(null,+b.dataset.nb)});
  $('pedtoc').addEventListener('click',()=>{const p=P[sel];if(!p||p[0].startsWith('_')||HIDE.has(p[0])){toast('choose a drum pattern in the list first');return}if(libAdd)libAdd('d',p[0],1)});
  $('pedname').addEventListener('change',e=>{const p=P[sel],id=p[0];if(!isUser(id))return;const n=pName(e.target.value)||'my pattern';PD[id][0]=n;const u=PUS.find(x=>x.id===id);if(u)u.n=n;e.target.value=n;pedStore();pedDs();renderList();list.querySelectorAll('.row').forEach(b=>b.classList.toggle('sel',+b.dataset.k===sel));mixRefresh()});
  let delArm=0;
  $('pedown').addEventListener('click',e=>{const p=P[sel],id=p[0];if(!isUser(id))return;const b=e.target.closest('[data-bars]');
-  if(b){const nL=16*+b.dataset.bars,L=plen(sel);if(nL===L)return;Object.keys(p[3]).forEach(c=>{const v=p[3][c].padEnd(L,'.');p[3][c]=nL>L?v.repeat(Math.ceil(nL/L)).slice(0,nL):v.slice(0,nL)});p[2]=pdesc(p[3]);pedStore();show();renderList();list.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',+r.dataset.k===sel));return}
+  if(b){const nL=16*+b.dataset.bars,L=plen(sel);if(nL===L)return;pedKeep();Object.keys(p[3]).forEach(c=>{const v=p[3][c].padEnd(L,'.');p[3][c]=nL>L?v.repeat(Math.ceil(nL/L)).slice(0,nL):v.slice(0,nL)});p[2]=pdesc(p[3]);pedStore();show();renderList();list.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',+r.dataset.k===sel));return}
   const d=e.target.closest('#peddel');if(!d)return;
   if(Date.now()-delArm>4000){delArm=Date.now();d.textContent='delete for good?';setTimeout(()=>{d.textContent='delete'},4000);return}
   delArm=0;d.textContent='delete';pusDel([id])});
@@ -5261,7 +5300,7 @@ try{(function(){
  {let e=$('list').nextElementSibling;while(e){const nx=e.nextElementSibling;end.appendChild(e);e=nx}}
  [libsec,drsec,tabs].forEach(e=>{e.classList.remove('band');e.removeAttribute('style')});cols.append(libsec,drsec);const lib=blk('blklib','',[tabs,cols]);
  const fd=mk('details','fretd'),fs=mk('summary');fs.textContent='fretboards · the notes light up while it plays';fd.appendChild(fs);fd.appendChild($('gtabw'));try{fd.open=localStorage.getItem('bl_fret')==='1'}catch(e){}fd.addEventListener('toggle',()=>{try{localStorage.setItem('bl_fret',fd.open?'1':'0')}catch(e){}});
- const now=blk('blknow','',['sec','ly','kar','melw'].map(id=>$(id)).concat([$('tlwrap'),$('nm').parentNode,$('grid'),$('ped'),$('gg'),$('kg'),$('igrid'),fd]));
+ const now=blk('blknow','',['sec','ly','kar','melw'].map(id=>$(id)).concat([$('tlwrap'),$('nm').parentNode,(()=>{const d=mk('div','dred');d.append($('grid'),$('ped'));return d})(),$('gg'),$('kg'),$('igrid'),fd]));
  const mxs=$('mixsec'),cps=$('cpsec');[mxs,cps].forEach(e=>e.removeAttribute('style'));const mix=blk('blkmix','m-ready',[mxs]),song=blk('blksong','m-compose',[cps]),pn=blk('blkpn','m-now',[$('pnsec')]);
  const sndh=mk('h2');sndh.textContent='sound';snd.insertBefore(sndh,snd.firstChild);const rech=mk('h2');rech.textContent='MIDI · keyboard, pads, drum kit';rec.insertBefore(rech,rec.firstChild);
  const ORD={ready:[[T],[$('ctlopts')],[lib,'1 · choose a riff and a drum pattern'],[mix,'2 · put riffs and patterns in a row'],[now,'3 · see what plays, tick boxes to change it'],[song],[snd],[rec],[met],[help],[sup],[max],[end],[pn]],
