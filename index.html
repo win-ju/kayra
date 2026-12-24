@@ -393,138 +393,281 @@ section.ctl .tog{gap:6px}section.ctl .bpm input[type=range]{min-width:56px}@medi
 #ktip kbd{display:inline-block;margin-left:9px;padding:0 6px;border:1px solid #fff;border-radius:3px;background:none;color:#fff;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;vertical-align:1px}
 </style>
 <style id="wscss">
-/* pub51 : l'écran de travail de « my songs » */
-#wsside,.wsh,.wsstrip,#wsfile{display:none}
-.wspin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:auto;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:#000;cursor:pointer}
+/* pub53 : l'écran de travail. La page a la hauteur de l'écran ; seules les listes longues défilent, dans leur panneau, avec deux flèches */
+.wssx,.wsonly,#wsside,.wsh,.wsstrip,.xs,#wsmut,body:not(.ws) #flow>#prhi{display:none}
+.nb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.seg .nb>span{margin-right:4px}
+body.ws{--wsw:clamp(270px,21vw,340px);--wl:0px;--wr:0px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
+body.ws :is(button,.cell,label,select,summary,a){touch-action:manipulation}
+body.ws .xl{display:none}body.ws .xs{display:inline}
+body.ws .sm{min-height:0;height:34px;min-width:34px;padding:0 9px;font-size:15px}
+body.ws .wsonly{display:inline-block}
+body.ws .q{flex:none}
+body.ws :is(#fplay,#frew){display:none!important}
+/* la barre de titre */
+body.ws header.band{flex:none;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:4px 14px;position:relative;z-index:43;background:#fff}
+body.ws header.band>*{display:none}
+body.ws header.band>h1{display:block;grid-column:1;grid-row:1;margin:0;font-size:34px;min-width:max-content}
+body.ws header.band>nav.modes{display:flex;flex-wrap:nowrap;grid-column:2;grid-row:1;gap:6px;margin:0;border:0}
+body.ws .modes .mode{min-height:38px;padding:5px 12px;border:1px solid #000;border-radius:4px;font-size:20px;white-space:nowrap}
+body.ws header.band>p.free{display:block;grid-column:3;grid-row:1;margin:0;font-size:0}
+body.ws header p.free>*{display:none}
+body.ws header p.free>#gosout{display:inline-block;margin:0;padding:6px 11px;min-height:0;font-size:15px}
+body.ws header.band>#wsmenu{display:inline-block;grid-column:4;grid-row:1}
+body.ws header.band>#kayra{display:block;grid-column:5;grid-row:1;float:none;margin:0;width:57px;height:38px}
+#wsmbox{display:none}
+body.ws header.band>#wsmbox.open{display:flex;flex-direction:column;align-items:stretch;gap:4px;position:absolute;right:12px;top:calc(100% - 2px);width:250px;padding:8px;background:#fff;border:1px solid #000;border-radius:4px;z-index:60}
+#wsmbox .sm{display:flex;align-items:center;height:38px;text-align:left;text-decoration:none;color:#000;font-style:normal}
+#wsmbox .throw{display:flex;margin:4px 0 0;flex-wrap:nowrap}#wsmbox .secs{display:none}#wsmbox #themesel{flex:1;min-width:0}
+/* la barre de lecture */
+body.ws main#flow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative}
+body.ws #flow>:not(.ctl,#ws,#ctlopts,.wswin,#wsback,#prhi){display:none!important}
+body.ws>#ainote{display:none}
+body.ws section.ctl.band{flex:none;width:100%;max-width:none;box-sizing:border-box;position:relative;top:auto;margin:0;padding:6px 12px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px 14px;border-top:1px solid #000;border-bottom:1px solid #000;z-index:42}
+body.ws .ctl .tp .play{height:38px;min-height:0;width:66px;font-size:22px}body.ws .ctl .tp .rew{height:38px;min-height:0}
+body.ws .ctl .mut{flex-wrap:nowrap;gap:5px;flex:none}
+body.ws .ctl .bpm{flex:0 0 auto;gap:5px}
+body.ws .ctl .bpm input[type=range]{flex:0 0 110px;min-width:0;height:34px}
+body.ws .ctl .bpm output{font-size:26px;min-width:1.9em}
+body.ws .ctl #npl{order:0;flex:1 1 0;margin:0;font-size:14px;line-height:1.2;max-height:2.4em;overflow:hidden}
+body.ws .ctl :is(#wsopt,#wsmut){order:1;flex:none}
+body.ws #ctlopts{display:none}
+body.ws #ctlopts.open{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:absolute;right:12px;top:52px;width:min(330px,94vw);max-width:none;box-sizing:border-box;margin:0;padding:10px 14px;background:#fff;border:1px solid #000;border-radius:4px;z-index:60}
+body.ws #ctlopts .tog{min-height:36px}body.ws #ctlopts .q.qt{position:static;transform:none}
+body.ws #flow>#prhi:not([hidden]){display:flex;align-items:center;gap:10px;flex:none;margin:0;padding:3px 12px;border-bottom:1px solid var(--line)}
+/* les trois colonnes */
+#flow>#prhi{order:1}
+#ws{order:2;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:var(--wl) minmax(0,1fr) var(--wr);grid-template-rows:minmax(0,1fr);position:relative}
+body.ws.wsl{--wl:var(--wsw)}body.ws.wsr{--wr:var(--wsw)}
+body.wsstr{--wl:36px;--wr:36px}body.ws.wsup{--wl:36px}body.ws.wsur{--wr:36px}body.ws.wsrd{--wr:0px}
+#wsmid{grid-column:2;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding:6px 12px 8px;gap:6px}
+#ws .band{max-width:none;margin:0!important;padding:0;border:0;background:none;box-sizing:border-box;min-width:0}
+#ws .band::before,#ws .band::after{content:none!important}
+#ws .blk>.step,#ws #nowline{display:none!important}
+#ws>:is(#blklib,#wsside){display:none;flex-direction:column;min-height:0;padding:0 10px 6px;background:#fff;overflow:hidden;grid-row:1}
+#ws>#blklib{grid-column:1;border-right:1px solid #000}#ws>#wsside{grid-column:3;border-left:1px solid #000}
+body.wsl #ws>#blklib,body.wsr #ws>#wsside{display:flex}
+#ws>.wsstrip{grid-row:1;padding:14px 0;border:0;border-radius:0;background:#fff;color:#000;font:inherit;font-size:17px;cursor:pointer;writing-mode:vertical-rl;text-align:left}
+#ws>.wsstrip:hover,#ws>.wsstrip[aria-expanded="true"]{background:#000;color:#fff}
+#ws>.wsstrip[data-p="l"]{grid-column:1;border-right:1px solid #000}#ws>.wsstrip[data-p="r"]{grid-column:3;border-left:1px solid #000}
+body.wsup #ws>.wsstrip[data-p="l"],body.wsur:not(.wsrd) #ws>.wsstrip[data-p="r"]{display:block}
+body:not(.wsph).wspl #ws>#blklib,body:not(.wsph).wspr #ws>#wsside{display:flex;position:absolute;top:0;bottom:0;width:min(340px,70vw);z-index:32;border:1px solid #000}
+body:not(.wsph).wspl #ws>#blklib{left:36px}body:not(.wsph).wspr #ws>#wsside{right:36px}
+#ws .wsh{display:flex;align-items:center;gap:6px;flex:none;margin:0 -10px;padding:6px 10px}
+#ws .wsh b{font-family:Trickster,'Happy Times',Georgia,serif;font-weight:400;font-size:23px;line-height:1.1;margin-right:4px}
+.wspin{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:auto;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:#000;cursor:pointer}
 .wspin:hover{border-color:#000}
 .wspin svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;transform:rotate(40deg)}
 .wspin[aria-pressed="true"] svg{fill:currentColor;transform:none}
-body.ws{--wsw:clamp(270px,21vw,360px);--wst:96px;--wsh:70vh}
-body.ws header.band{max-width:none;padding:10px 16px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:2px 20px}
-body.ws header.band>*{grid-column:1/-1}
-body.ws header.band h1{grid-column:1;grid-row:1;font-size:40px;min-width:max-content;width:max-content}
-body.ws header :is(p.hl,p.lead,p.crash){display:none}
-body.ws header.band p.free{grid-column:2;grid-row:1;margin:0;font-size:0}
-body.ws header p.free a{font-size:15px;margin:2px 4px 2px 0;padding:6px 10px;min-height:0}
-body.ws header p.free #libn{display:none}
-body.ws header.band p.throw{grid-column:3;grid-row:1;margin:0}
-body.ws header .secs{display:none}
-body.ws header #kayra{grid-column:4;grid-row:1;float:none;margin:0}
-body.ws header nav.modes{margin-top:8px}
-body.ws :is(section.ctl.band,#ctlopts.band){max-width:none;padding-left:16px;padding-right:16px}
-#ws{display:grid;grid-template-columns:var(--wl) minmax(0,1fr) var(--wr);grid-template-rows:auto auto 1fr;column-gap:14px;padding:0 12px;border-bottom:1px solid #000}
-body.ws{--wl:40px;--wr:40px}body.ws.wsl{--wl:var(--wsw)}body.ws.wsr{--wr:var(--wsw)}
-#ws>*{box-sizing:border-box;min-width:0}
-#ws>.band{max-width:none;margin:0;padding:12px 0 18px;border-top:0;border-bottom:0}
-#ws>#cpleft{grid-column:2;grid-row:1;padding:10px 0 0}
-#ws>#blksong{grid-column:2;grid-row:2}
-#ws>#blknow{grid-column:2;grid-row:3;border-top:1px solid #000}
-#ws .blk>.step,#ws #nowline,#ws #blknow>:is(#sec,#tlwrap){display:none!important}
-/* les deux panneaux : collés sous la barre de lecture, chacun défile chez lui */
-#ws>:is(#blklib,#wsside){display:none;position:sticky!important;top:var(--wst);align-self:start;height:var(--wsh);margin:0!important;padding:0 10px 16px!important;overflow:auto;overscroll-behavior:contain;background:#fff;grid-row:1/-1;z-index:4}
-#ws>#blklib{grid-column:1;border-right:1px solid #000!important}
-#ws>#wsside{grid-column:3;border-left:1px solid #000!important}
-#ws>:is(#blklib,#wsside)::before,#ws>:is(#blklib,#wsside)::after{content:none!important}
-body.wsl #ws>#blklib,body.wsr #ws>#wsside{display:block}
-body.ws.wspl #ws>#blklib,body.ws.wspr #ws>#wsside{display:block;width:min(340px,70vw);z-index:32;border:1px solid #000!important}
-body.wspl #ws>#blklib{justify-self:start;margin-left:40px!important}
-body.wspr #ws>#wsside{justify-self:end;margin-right:40px!important}
-#ws>.wsstrip{position:sticky;top:var(--wst);align-self:start;height:var(--wsh);width:40px;grid-row:1/-1;padding:16px 0;border:0;border-radius:0;background:#fff;color:#000;font:inherit;font-size:17px;cursor:pointer;writing-mode:vertical-rl;text-align:left;z-index:33}
-#ws>.wsstrip:hover,#ws>.wsstrip[aria-expanded="true"]{background:#000;color:#fff}
-#ws>.wsstrip[data-p="l"]{grid-column:1;border-right:1px solid #000}#ws>.wsstrip[data-p="r"]{grid-column:3;justify-self:end;border-left:1px solid #000}
-body.ws:not(.wsl) #ws>.wsstrip[data-p="l"],body.ws:not(.wsr) #ws>.wsstrip[data-p="r"]{display:block}
-#ws .wsh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
-#ws .wsh b{font-family:Trickster,'Happy Times',Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;margin-right:6px}
-#ws :is(#blklib,#wsside)>.wsh:first-child{position:sticky;top:0;z-index:6;background:#fff;margin:0 -10px 8px;padding:8px 10px;border-bottom:1px solid var(--line)}
-body.wsmid .wspin{display:none}
-#ws .wsh .sm{min-height:0;height:36px;padding:0 10px;font-size:16px}
-/* la bibliothèque dans un panneau étroit */
-#ws #blklib .libcols{display:block}
-#ws #blklib .libjump{display:none}
+body.wsstr .wspin{display:none}
+#ws .wsshut{display:none;margin-left:auto}
+.wsarr{display:none}
+body.ws .wsarr:not([hidden]){display:flex;flex:none;gap:6px;padding:5px 0 0}
+.wsarr .sm{flex:1;height:30px;font-size:12px}.wsarr .sm:disabled{opacity:.3}
+/* la bibliothèque : genres, groupes ; un groupe ouvert cache les autres, son titre y ramène */
+#ws #blklib nav.tabs{display:flex;flex:none;flex-wrap:nowrap;gap:3px;margin:0 0 4px;overflow:visible}
+#ws #blklib .tab{flex:1 1 auto;min-width:0;min-height:32px;padding:3px 4px;font-size:14px;border-radius:4px;border-bottom:1px solid #000}
+#ws #blklib .libcols{display:block;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#ws #blklib .libjump,#ws #blklib .libcols :is(h2,p.empty){display:none}
 #ws #blklib[data-lib="g"] .libcols>section:not(#libsec),#ws #blklib[data-lib="d"] #libsec{display:none}
-#ws #blklib nav.tabs{flex-wrap:wrap;gap:4px;margin:0 0 10px}
-#ws #blklib .tab{font-size:16px;padding:6px 9px;min-height:38px}
-#ws #blklib .libcols h2{font-size:20px;margin:6px 0}
-#ws #blklib .libcols p.empty{font-size:15px;margin:4px 0 8px}
-#ws #blklib :is(.srow,.row){cursor:grab}
-/* les notes : une grille à la fois */
-#ws #blknow[data-ed="d"]>:is(#gg,#kg,#fretd),#ws #blknow[data-ed="g"]>:is(.now.nf,#dred,#kg,#igrid),#ws #blknow[data-ed="k"]>:is(.now.nf,#dred,#gg,#fretd,#igrid){display:none!important}
-#ws #blknow[data-ed="v"]>:is(.now.nf,#dred,#igrid,#gg,#fretd,#kg){display:none!important}
-#ws #blknow:not([data-ed="v"])>#cpau{display:none}
-#ws #blknow>:is(.now,.gg){margin-top:6px}
-/* le milieu : titre, tempo, lecture et menu sur une rangée, puis la ligne de temps */
-#ws #cpsec{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;position:relative}
-#ws #cpsec>*{flex:0 0 100%;order:9;min-width:0}
-#ws #cpsec>h2{flex:0 0 auto;order:1;margin:0;font-size:25px}
-#ws #cpsec>.mxtempo{gap:4px 12px;font-size:16px}
-#ws #cpsec>.mxtempo{flex:0 1 auto;order:2;margin:0}
-#ws #cpsec>#cpplay{flex:0 0 auto;order:3;margin:0 0 0 auto!important;font-size:19px;min-width:0;min-height:44px;height:44px;padding:0 10px;align-self:center;position:static;transform:none}
-#ws #cpsec>#wsfile{display:inline-block;flex:0 0 auto;order:4;margin:0}
-#ws #cpsec>#cpvis{order:5}#ws #cpsec>#cptracks{order:6}
-#ws #cpsec>p.empty.xpnot{display:none}
-#ws #cpsec>.wsfmenu{display:none;position:absolute;right:0;top:50px;z-index:31;width:240px;margin:0;padding:8px;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border:1px solid #000;border-radius:4px}
-#ws #cpsec>.wsfmenu.open{display:flex}
-#ws .wsfmenu>#cpfsave{order:1}#ws .wsfmenu>#cpfopen{order:2}#ws .wsfmenu>#cpmidi{order:3}#ws .wsfmenu>#cpfrom{order:4}#ws .wsfmenu>#cpdsb{order:5}#ws .wsfmenu>#cpclr{order:6}#ws .wsfmenu>.q{order:7;align-self:flex-start}
-body.wsmid #ws #cpsec{gap:0 8px}body.wsmid #ws #cpsec>.mxtempo{gap:4px 8px;font-size:15px}body.wsmid #ws #cpbpm{width:64px}
+#ws #blklib details.grp>summary{min-height:38px;padding:7px 2px;font-size:17px;box-sizing:border-box}
+#ws #blklib details.grp[open]>summary{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #000}
+#ws #blklib details.grp>div{padding:6px 0;gap:5px}
+#ws #blklib :is(#rifflib,#list):has(>details.grp[open])>details.grp:not([open]){display:none}
+#flow #ws details.grp[open]>summary::before{content:'‹'}
+#ws #blklib :is(.srow,.row){min-height:0}
+#ws #blklib .song{padding:6px 9px;gap:1px;min-height:0;justify-content:center}
+#ws #blklib :is(.song,.pt) b{font-size:18px}
+#ws #blklib .song i{font-size:13px;line-height:1.25}#ws #blklib .song i:nth-of-type(2){display:none}
+#ws #blklib .pt{padding:6px 9px;min-height:0;align-items:center}#ws #blklib .pt i{font-size:13px}#ws #blklib .pt i.pd{display:none}
+#ws #blklib .acts{width:auto;flex-wrap:nowrap}#ws #blklib .acts :is(.add,.del,.toc){flex:0 0 auto;min-height:36px;min-width:38px;padding:0 7px;border-top:0;font-size:13px}
+#ws #blklib .acts .toc{border-left:1px solid var(--line)}
+body.ws:not(.wsph) #ws #blklib :is(.srow,.row){cursor:grab}
+/* le milieu */
+body.ws #wsmid>:is(#blksong,#blkmix){flex:1 1 auto;min-height:0;order:1}
+body.wssp #wsmid>:is(#blksong,#blkmix){flex:0 1 auto;max-height:52%}
+#wsmid>#cpleft{order:0;flex:none;display:flex;align-items:center;gap:10px}#wsmid>#cpleft[hidden]{display:none}#wsmid>#cpleft>span{font-size:15px}#wsmid>#cpleft .sm{height:28px}
+#wstabs{order:0;flex:none;display:flex;gap:5px;align-items:center}
+body.wssp #wstabs{order:2;border-top:1px solid #000;padding-top:6px}body.wssp #wstabs [data-win="s"]{display:none}
+#wstabs .sm.on{background:#000;color:#fff}
+#wsmid>#blknow{order:3;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px}
+body.ws:not(.wssp) #wsmid[data-win="s"]>#blknow,body.ws:not(.wssp) #wsmid:not([data-win="s"])>:is(#blksong,#blkmix,#cpleft){display:none!important}
+#ws :is(#cpsec,#mixsec){height:100%;min-height:0;margin:0!important;display:flex;flex-direction:column;gap:6px;position:relative}
+body.wssp #ws :is(#cpsec,#mixsec){height:auto;max-height:100%}
+body[data-mode="ready"] #ws #cpsec,body[data-mode="compose"] #ws #mixsec{display:none}
+#ws :is(#cpsec,#mixsec)>:is(h2,p.empty),#ws #xprow>p.empty{display:none}
+#ws :is(#cpsec,#mixsec)>*{flex:none}
+#ws #mxrlen{min-height:0;height:34px;margin:0;padding:2px 6px;font-size:15px}
+#ws :is(.cbar,.mxtempo){margin:0;gap:5px;min-height:0}
+#ws :is(.cbar,.mxtempo) .dll{display:none}
+#ws .mxtempo{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:4px 10px;font-size:15px}
+#ws .mxtempo label{min-height:0;white-space:nowrap}#ws .mxtempo input[type=number]{min-height:0;height:34px;width:62px;padding:2px 6px;font-size:16px}
+#wstb{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;flex:none;position:relative;z-index:6}
+#wstb>.st{font-size:14px;color:var(--dim)}#wstb>.st:empty{display:none}
+#wstb>#cpplay{margin:0 0 0 auto!important;min-width:0;min-height:0;height:34px;padding:0 10px;font-size:18px}
+#wstb>.wspop{display:none}
+#wstb>.wspop.open{display:flex;flex-direction:column;align-items:stretch;gap:4px;position:absolute;top:calc(100% + 4px);width:230px;padding:8px;background:#fff;border:1px solid #000;border-radius:4px}
+#wstb .wspop .sm{height:38px}#wstb .wspop .q{display:none}
+#cpfsave{order:-5}#cpfopen{order:-4}#cpmidi{order:-3}#cpfrom{order:-2}#cpdsb{order:-1}
+#ws #cptracks{flex:0 1 auto;min-height:0;margin:0;border:0;display:flex;flex-direction:column;gap:6px}
+#ws #cptracks>.empty{margin:4px 0;font-size:16px}
+#ws .tz{--lh:var(--wslh,40px);margin:0;flex:none}
+#ws .tzparts{height:26px}#ws .tzparts .tzp{height:25px;min-height:0;line-height:1;font-size:13px}#ws .tzr{height:22px;line-height:20px}#ws .tzr span{height:21px}
+#ws .tzc0{height:48px;gap:3px;padding:0 3px}#ws .tzc0 .sm{height:34px;min-width:0;font-size:14px}
+#ws .tzh.cptr{padding:0 3px}#ws .tzn,#ws .tzm{height:calc(var(--lh) - 6px);min-height:0}#ws .tzm{min-width:40px;font-size:13px}
+#ws .tzb{top:3px;bottom:3px;height:auto;min-height:0}
 body.wsr #ws .tzside .tzm{display:none}
+#ws #cptracks>.tzins{flex:0 1 auto;min-height:0;overflow:auto;margin:0;padding:8px 10px;gap:8px 14px}
+#ws .tzins .empty{font-size:15px;margin:0}
+#ws .tzins select{min-height:0;height:34px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#000;font:inherit;font-size:15px}
+#ws .tzins input[type=range]{height:24px;accent-color:#000}
+#ws .cps{gap:5px}
+body.wsl [data-tb="lib"]{display:none!important}
+#wstb .wspop .mxtempo{flex-wrap:wrap;padding:2px 2px 6px;border-bottom:1px solid var(--line);order:-9}
+#ws #dsetup:not([hidden]),#ws #cpvis:not([hidden]),#ws #mxvis:not([hidden]){flex:none}
+body.ws #dsetup:not([hidden]){position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:86vh;overflow:auto;box-sizing:border-box;padding:16px;background:#fff;border:2px solid #000;border-radius:4px;z-index:55;margin:0}
+#ws #mixsec>#mxparts{flex:1 1 auto;min-height:60px;overflow:auto;overscroll-behavior:contain}
+#ws #mixsec>.cbar:not(.dlrow){order:1}#ws #mixsec>#mxparts{order:2}#ws #mixsec>.wsarr{order:3}#ws #mixsec>#mxplay{order:4;flex:none;align-self:flex-start;margin:0!important;min-height:0;height:36px;font-size:20px;padding:0 14px}
+#ws .mxrow{padding:6px 0;gap:5px}#ws .mxrow :is(select,input.mxname,input[type=number]){min-height:0;height:34px;padding:2px 6px;font-size:15px}
 #ws .tzl.wsdrop{background-color:#e4e4e4}
-#ws .tzl .wsgh{position:absolute;top:4px;bottom:4px;border:2px dashed #000;border-radius:4px;pointer-events:none;box-sizing:border-box}
+#ws .tzl .wsgh{position:absolute;top:3px;bottom:3px;border:2px dashed #000;border-radius:4px;pointer-events:none;box-sizing:border-box}
 #wsdrag{position:fixed;left:0;top:0;z-index:70;max-width:240px;padding:6px 10px;border-radius:4px;background:#000;color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 body.wsdg,body.wsdg *{cursor:grabbing!important;user-select:none!important}
-/* les lignes et le choix, à droite */
-#wslay .wsly{border:0;border-top:1px solid var(--line);padding:6px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 5px;align-items:center}
-#wslay .wsly:first-child{border-top:0}
+/* à droite : une ligne par instrument, puis ce qui est choisi */
+#wslay{flex:0 1 auto;min-height:0;overflow:auto}
+#wslay .wsly{border:0;border-top:1px solid var(--line);padding:3px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(54px,.9fr) 34px;gap:4px;align-items:center}
 #wslay .wsly.off>.tzn{opacity:.45}
-#wslay .tzn{height:36px}
-#wslay .tzm{height:36px;min-width:48px}
-#wslay .tzm.on{background:#000;color:#fff}
-#wslay .wslv{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
-#wslay .wslv input{flex:1 1 auto;min-width:0;height:24px;accent-color:#000}
-#wslay .wslv output{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
-#wsside .wsh+div>.empty{margin:4px 0;font-size:16px}
-#wsside>.wsh.w2{border-top:1px solid #000;margin:12px -10px 6px;padding:10px 10px 0}
-body:not(.wsr) #wsside>:is(.w2,#wssel){display:none}
-#wssel .tzins{border:0;padding:0;margin:0;min-height:0;gap:12px 10px}
-#wssel .cps{flex-wrap:wrap}
-#wssel .tzins>.cps,#wssel .cpset>.cps{flex:1 1 100%}
-#wssel select{width:100%;max-width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#000;font:inherit;font-size:15px}
-#wssel input[type=range]{flex:1 1 90px;min-width:80px;accent-color:#000}
-#wssel .empty{font-size:16px}
-</style>
-<style id="edbox">
-/* pub52 : les outils à gauche de la grille */
-.nb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
-.seg .nb>span{margin-right:4px}
-#wsside.nol>.w2{display:none}
-@media(min-width:820px){
- #dred,#gg:not([hidden]){display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:16px;align-items:start}
- #dred>#grid{grid-column:2;grid-row:1}#dred>#ped{grid-column:1;grid-row:1}
- #gg>*{grid-column:1/-1}#gg>#ggrid{grid-column:2;grid-row:5}#gg>#gged{grid-column:1;grid-row:5}
- #gg>#ggempty:not([hidden])~#gged{grid-column:1/-1;width:210px}
- #dred>#ped,#gg>#gged{position:sticky;top:calc(var(--wst,100px) + 8px);max-height:calc(100vh - var(--wst,100px) - 16px);box-sizing:border-box;overflow:auto;overscroll-behavior:auto;margin:0;padding:10px;border:1px solid #000;border-radius:4px;background:#fff;display:flex;flex-direction:column;gap:12px;z-index:3}
- :is(#ped,#gged)>*{margin:0!important;flex:0 0 auto}
- :is(#ped,#gged,#kgbody) .sm{min-height:0;height:36px;padding:0 9px;font-size:15px}
- :is(#ped,#gged,#kgbody) .nb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
- :is(#ped,#gged,#kgbody) .nb>span{grid-column:1/-1;margin:0}
- :is(#ped,#gged,#kgbody) .nb .sm{padding:0}
- :is(#pedname,#ggname,#kgname,#kgins){width:100%!important;max-width:100%;min-height:38px!important;box-sizing:border-box}
- :is(#ped,#gged) .seg{gap:5px}
- :is(#ped,#gged) .seg>.st:empty{display:none}
- :is(#ped,#gged) .newr{border-top:1px solid var(--line);padding-top:10px}
- #gg>#ggempty:not([hidden])~#gged .newr{border-top:0;padding-top:0}
- #ped>#pedown{order:1}#ped>.seg:not(#pedown,#pednewr,#peddl){order:2}#ped>#pednewr{order:3}#ped>.pedh{order:4;font-size:14px}
- #gged>#ggfr{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#gged>#ggfr>.sm{padding:0}#gged>#ggfr>span{grid-column:1/-1;margin:0}#gged>#ggfr>.q{grid-column:1/-1;justify-self:start}
- #gged>#ggtq{order:2}#gged>.seg{order:3}#gged>#ggown{order:4}#gged>#ggdrw{order:5}#gged>#ggnewr{order:6}#gged>:is(.pedh,details.more){order:7}
- #ggempty:not([hidden])~#gged>.seg:not(#ggnewr){display:none}
- #ggdrw .st{font-size:14px;line-height:1.35}
- #kgbody:not([hidden]){display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:16px;position:relative;margin-top:12px}
- #kgbody>*{grid-column:1;margin:10px 10px 0!important}
- #kgbody>#kgw{grid-column:2;grid-row:1/-1;margin:0!important}
- #kgbody::before{content:'';position:absolute;inset:0;grid-column:1/2;grid-row:1/-1;border:1px solid #000;border-radius:4px;pointer-events:none}
- #kgbody>.seg{align-content:flex-start}
- #kgbody>.pedh{font-size:14px;line-height:1.4;color:var(--dim)}
- #kgbody>.pedh:not(#kgout){order:9;padding-bottom:10px}
-}
+#wslay .tzn{height:32px;min-height:0;font-size:15px}#wslay .tzm{height:30px;min-width:0;padding:0 6px;font-size:13px}#wslay .tzm.on{background:#000;color:#fff}
+#wslay .wslv{display:contents}#wslay .wslv input{width:100%;min-width:0;height:24px;accent-color:#000}#wslay .wslv output{font-size:12px;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+#wslay>.empty{margin:4px 0;font-size:16px}
+#wsside>.wsh.w2{border-top:1px solid #000;margin-top:6px}
+#wsside.nol>:is(.w2,#wssel),body:not(.wsr) #wsside>:is(.w2,#wssel){display:none}
+#wssel{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#wssel .tzins{border:0;padding:0;margin:0;min-height:0;gap:8px 6px}
+#wssel :is(.tzins,.cpset)>.cps{flex:1 1 100%;flex-wrap:wrap}#wssel select{width:100%;max-width:100%}#wssel input[type=range]{flex:1 1 80px;min-width:70px}
+#ws .cpset{gap:8px 6px}#ws .mxname{min-height:0;height:34px;padding:2px 8px}
+/* les notes : un titre, une grille */
+#wsnh{display:flex;align-items:center;gap:6px;flex:none;min-height:34px}
+#wsnt{flex:0 1 auto;min-width:0;font-family:Trickster,'Happy Times',Georgia,serif;font-weight:400;font-size:22px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wsnd{flex:1 1 0;min-width:0;color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wspg{display:inline-flex;align-items:center;gap:4px;flex:none}#wspg>span{font-size:14px;color:var(--dim);white-space:nowrap}#wspg .sm{padding:0 6px}#wspg .sm.on{background:#000;color:#fff}
+#wsnh .sm[hidden]{display:none}
+#ws #blknow>:not(#wsnh){display:none!important}
+#ws #blknow[data-ed="d"]>#dred{display:grid!important}#ws #blknow[data-ed="g"]>#gg{display:grid!important}#ws #blknow[data-ed="k"]>#kg{display:grid!important}#ws #blknow[data-ed="n"]>#fretd{display:block!important}#ws #blknow[data-ed="v"]>#cpau{display:flex!important}
+#ws :is(#dred,#gg,#kg){flex:1 1 0;min-height:0;margin:0;grid-template-columns:206px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 12px}
+#ws :is(#gg,#kg)>.now,#ws #ggpg,#ws :is(#grid,#ggrid)>.bar:not(.bbar),#ws .bigp,#ws #blknow :is(#pedundo,#ggundo,#kgundo){display:none!important}
+#ws :is(#grid,#ggrid,#kgrid) .cell{aspect-ratio:auto;height:auto!important;min-height:0;min-width:0}
+#ws #grid{grid-column:2;grid-row:1;height:100%;max-height:430px;box-sizing:border-box;grid-template-columns:62px repeat(var(--gn,16),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;align-items:stretch}
+#ws #grid .lab{align-self:center}
+#ws #ggrid{grid-column:2;grid-row:1;height:100%;max-height:430px;box-sizing:border-box;grid-template-columns:18px repeat(var(--gn,16),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;align-items:stretch}
+#ws #ggrid:has(.bbar){grid-template-rows:repeat(6,minmax(0,1fr)) 13px}#ws #ggrid .bbar{margin:0;font-size:12px;line-height:13px}#ws #ggrid .lab{align-self:center}
+/* la boîte d'outils, à gauche de la grille */
+#ws :is(#ped,#gged,#kgmore){grid-column:1;grid-row:1;box-sizing:border-box;min-height:0;max-height:100%;margin:0;padding:8px;border:1px solid #000;border-radius:4px;background:#fff;display:flex;flex-direction:column;gap:8px;align-self:start}
+#ws :is(#ped,#kgmore){overflow:auto;scrollbar-width:thin}
+#ws :is(#ped,#gged,#kgmore,#ggmore)>*{margin:0!important;flex:0 0 auto}
+#ws :is(#ped,#gged,#kgmore) .sm{height:31px;padding:0 8px;font-size:14px}
+#ws :is(#ped,#gged,#kgmore) .seg{gap:4px}#ws :is(#ped,#gged,#kgmore) .seg span{font-size:14px;margin-right:2px}
+#ws :is(#ped,#gged,#kgmore) .nb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}
+#ws :is(#ped,#gged,#kgmore) .nb>span{grid-column:1/-1;margin:0;line-height:1.2}#ws :is(#ped,#gged,#kgmore) .nb .sm{padding:0;min-width:0}
+#ws :is(#pedname,#ggname,#kgname,#kgins){width:100%!important;max-width:100%;min-height:0!important;height:32px;padding:2px 8px;box-sizing:border-box}
+#ws :is(#pedown,#ggown,#kgown)>span:first-child{display:none}
+#ws :is(.seg)>.st:empty{display:none}
+#ws .newr{border-top:1px solid var(--line);padding-top:7px}
+#ws #ped>#pedown{order:1}#ws #ped>.seg:not(#pedown,#pednewr,#peddl){order:2}#ws #ped>#pednewr{order:3}#ws #ped>.pedh{order:4;font-size:13px;line-height:1.35}
+#ws #ggfr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#ws #ggfr .sm{padding:0;min-width:0;height:29px}#ws #ggfr>span{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:0!important}#ws #ggfr>.q{grid-column:1/-1}
+#ws #gged>:is(.pedh,details.more,#ggdl){display:none}
+#ggmore{display:none}
+#ws #ggmore.open{display:flex;flex-direction:column;gap:9px;box-sizing:border-box;padding:10px;background:#fff;border:1px solid #000;border-radius:4px;overflow:auto}
+body.ws:not(.wsph) #ws #gg{position:relative}body.ws:not(.wsph) #ws #gged{position:static;overflow:auto;scrollbar-width:thin}
+body.ws:not(.wsph) #ws #ggmore.open{position:absolute;left:212px;top:0;width:290px;max-height:min(430px,56vh);z-index:8}
+#ws #ggmore :is(.pedh,.st){font-size:13px;line-height:1.35}
+#ws #ggempty{display:none}#ws #ggempty:not([hidden])~#ggrid{display:none}
+#ws #gg:has(>#ggempty:not([hidden])){display:none}
+#ws #blknow[data-ed="g"]>#gg:has(>#ggempty:not([hidden])){display:block!important}
+#ws #gg>#ggempty:not([hidden]){display:block;margin:4px 0 10px;font-size:16px}
+#ws #ggempty:not([hidden])~#gged{border:0;padding:0;max-width:260px}#ws #ggempty:not([hidden])~#gged>:not(#ggmore){display:none}
+#ws #ggempty:not([hidden])~#gged>#ggmore{display:block;position:static;border:0;padding:0;max-height:none}#ws #ggempty:not([hidden])~#gged>#ggmore>:not(#ggnewr){display:none!important}
+#ws #ggempty:not([hidden])~#gged .newr{border:0;padding:0}
+#ws #kgempty:not([hidden]){grid-column:2;grid-row:1;margin:0;font-size:16px}
+#ws #kgbody:not([hidden]){grid-column:2;grid-row:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+#ws #kgbody[hidden]~#kgmore>:not(#kglist){display:none}
+#ws #kgmore .pedh{font-size:13px;line-height:1.35}#ws #kgmore :is(select){max-width:100%;min-height:0;height:32px;padding:2px 6px}
+#ws #kglen{flex:none;gap:4px}#ws #kgout{flex:none;margin:0!important;font-size:13px}#ws #kgout:empty{display:none}
+#ws #kgw{flex:1 1 0;min-height:0;margin:0;padding:0;overflow:hidden}
+#ws #kgrid{width:100%;height:100%;max-height:560px;grid-template-columns:44px repeat(var(--gn,16),minmax(0,1fr))!important;grid-template-rows:15px;grid-auto-rows:minmax(0,1fr)}
+#ws #kgrid .klab{height:auto;min-height:0}#ws #kgrid :is(.khead,.klab.khd){height:15px;line-height:15px}#ws #kghead{width:calc((100% - 44px)/var(--gn,16))}
+#ws #fretd{flex:1 1 0;min-height:0;overflow:auto;margin:0;padding:0;border:0}#ws #fretd>summary{display:none}
+#ws #cpau{flex:1 1 0;min-height:0;flex-direction:column;overflow:auto}#ws #cpau>#au{margin:0}#ws #cpau>#au>p{display:none}
+/* les fenêtres du menu */
+#wsback{display:none}
+body.ws #wsback:not([hidden]){display:block!important;position:fixed;inset:0;background:rgba(255,255,255,.72);z-index:49}
+body.ws .wswin{display:block!important;position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,94vw);max-width:none;max-height:90vh;margin:0!important;padding:0 24px 24px!important;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:#fff;border:2px solid #000!important;border-radius:4px;z-index:54}
+body.ws .wswin::before,body.ws .wswin::after{content:none!important}
+#wswh{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;margin:0 -24px;padding:8px 10px;background:#fff}
+#wswh .sm{font-size:20px}
+.wswin #ainote{display:block;max-width:none;margin:16px 0 0;padding:16px 0 0}
+.wswin .btb::before{content:none!important}
+/* thèmes */
+body.ws header.band>#kmq{display:none!important}
+body.ws[data-theme="kitsch"] header.band>:is(#wsbl,#wsbr,#wsmenu){justify-self:start}
+body.ws[data-theme="pixel"] header h1{font-size:24px}body.ws[data-theme="pixel"]:not(.wsph) .modes .mode{font-size:10px;padding:5px 8px}
+body.ws[data-theme="pixel"] .sm{font-size:12px!important;padding:0 6px}body.ws[data-theme="pixel"] #ws #blklib .tab{font-size:7px;padding:3px 1px}body.ws[data-theme="pixel"] #gosout{font-size:11px!important}
+body.wsph[data-theme="pixel"] header h1{font-size:17px}body.wsph[data-theme="pixel"] header.band .sm,body.wsph[data-theme="pixel"] .ctl :is(#wsopt,#wsmut){font-size:10px!important;padding:0 4px;white-space:nowrap}body.wsph[data-theme="pixel"] #wstabs .sm{font-size:9px!important}
+/* ordinateur étroit ou bas */
+@media(max-width:1099px){body.ws:not(.wsph) .modes .mode{font-size:17px;padding:5px 8px}body.ws:not(.wsph) .ctl .prl{display:none}body.ws:not(.wsph) .ctl .bpm input[type=range]{flex-basis:70px}body.ws:not(.wsph) .ctl .bpm>span{display:none!important}}
+@media(max-width:939px){body.ws:not(.wsph) header.band>p.free{display:none}}
+/* ───── téléphone : tiroirs à gauche et à droite, fenêtres en bas */
+body.wsph{--wl:0px!important;--wr:0px!important}
+body.wsph header.band{grid-template-columns:auto auto minmax(0,1fr) auto auto;padding:6px 8px 5px;gap:5px 7px}
+body.wsph header.band>:is(#wsbl,#wsbr){display:inline-block;grid-row:1}body.wsph header.band>#wsbl{grid-column:1}body.wsph header.band>#wsbr{grid-column:4}body.wsph.wsrd header.band>#wsbr{display:none}
+body.wsph header.band>h1{grid-column:2;font-size:27px}body.wsph header.band>#kayra{grid-column:3;justify-self:start;width:48px;height:32px}
+body.wsph header.band>#wsmenu{grid-column:5}body.wsph header.band>p.free{display:none}
+body.wsph header.band>nav.modes{grid-column:1/-1;grid-row:2;gap:4px}
+body.wsph .modes .mode{flex:1 1 0;min-width:0;min-height:34px;padding:3px 1px;font-size:15px}
+body.wsph[data-theme="pixel"] .modes .mode{font-size:7px;letter-spacing:-.04em}body.wsph[data-theme="kitsch"] .modes .mode{font-size:13px}
+body.wsph #wsmbox.open{right:8px;width:min(270px,92vw)}
+body.wsph .sm{height:36px}
+body.wsph section.ctl.band{flex-wrap:wrap;padding:5px 8px;gap:3px 6px}
+body.wsph .ctl .mut{display:none}
+body.wsph .ctl .mut.open{display:flex;position:absolute;right:8px;top:calc(100% + 2px);padding:8px;background:#fff;border:1px solid #000;border-radius:4px;z-index:60}
+body.wsph .ctl .bpm input[type=range],body.wsph .ctl .bpm>span,body.wsph .ctl .prl{display:none!important}
+body.wsph .ctl .bpm{gap:3px;margin-right:auto}body.wsph .ctl .bpm output{font-size:23px;min-width:1.7em;text-align:center}body.wsph .ctl .bpm #minus{order:-2}body.wsph .ctl .bpm output{order:-1}
+body.wsph .ctl :is(#wsopt,#wsmut){display:inline-block;padding:0 7px;font-size:14px}
+body.wsph .ctl #npl{flex:0 0 100%;order:9;font-size:13px;line-height:17px;max-height:17px;white-space:nowrap;text-overflow:ellipsis}
+body.wsph #ctlopts.open{right:8px;top:48px}
+body.wsph #ws{grid-template-columns:minmax(0,1fr)}body.wsph #wsmid{grid-column:1;padding:6px 8px 0;gap:5px}
+body.wsph #ws>:is(#blklib,#wsside){display:flex;position:fixed;top:0;bottom:0;width:min(88vw,370px);z-index:52;border:0;visibility:hidden;transition:transform .16s,visibility 0s .16s;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+body.wsph #ws>#blklib{left:0;border-right:2px solid #000;transform:translateX(-102%)}body.wsph #ws>#wsside{right:0;border-left:2px solid #000;transform:translateX(102%)}
+body.wsph.wspl #ws>#blklib,body.wsph.wspr #ws>#wsside{transform:none;visibility:visible;transition:transform .16s}
+body.wsph #ws>.wsstrip,body.wsph .wspin{display:none!important}body.wsph #ws .wsshut{display:inline-block}
+body.wsph #ws #blklib .acts :is(.add,.del,.toc){min-height:44px;min-width:46px}body.wsph #ws #blklib :is(.song,.pt){padding:8px 10px}body.wsph #ws #blklib details.grp>summary{min-height:46px;align-items:center}body.wsph #ws #blklib .tab{min-height:38px}
+body.wsph .wsarr .sm{height:40px;font-size:15px}
+body.wsph #wstabs{order:9;gap:3px;margin:0 -8px;padding:5px 6px max(5px,env(safe-area-inset-bottom));border-top:1px solid #000}
+body.wsph #wstabs .sm{flex:1 1 0;min-width:0;height:42px;padding:0 1px;font-size:14px}body.wsph #wstabs .xp{display:none}
+body.wsph #wstb>#cpplay{display:none}body.wsph #wsmid>#cpleft{min-height:0}body.wsph #wstb .sm{flex:0 0 auto}
+body.wsph #ws #cptracks{flex:1 1 auto}body.wsph #ws #cptracks>.tzins{flex:1 1 0;border:0;border-top:1px solid #000;border-radius:0;padding:7px 0;align-content:flex-start}
+body.wsph #ws .tzside{width:86px;max-width:none}body.wsph #ws .tzside .tzm{display:none}body.wsph #ws .tzc0 .sm{font-size:13px;padding:0}
+body.wsph #ws [data-tb="lib"]+.dll{display:none}body.wsph #ws .tzins .cps{font-size:14px;gap:4px}body.wsph #ws .tzins .tzv{min-width:1.2em}body.wsph #ws #cptracks>.tzins{gap:6px 8px}
+body.wsph #ws .tzins .cps:has(select.w){flex:1 1 100%}body.wsph #ws .tzins select.w{flex:1;min-width:0}
+body.wsph #ws :is(#dred,#gg,#kg){grid-template-columns:minmax(0,1fr)}
+body.wsph #wsnh{flex-wrap:wrap;gap:4px 5px}body.wsph #wsnd{display:none}body.wsph #wsnt{flex:1 1 0;font-size:20px}
+body.wsph #wspg{flex:0 0 100%;justify-content:space-between}body.wsph #wspg .wshf{display:inline-flex;gap:3px;margin-left:auto}body.wsph #wspg .sm{min-width:38px}
+body.wsph #ws :is(#grid,#ggrid){grid-column:1;max-height:none;gap:3px}body.wsph #ws #grid{grid-template-columns:50px repeat(var(--gn,16),minmax(0,1fr))}body.wsph #ws #grid .lab{font-size:13px;line-height:1.05}
+body.wsph #ws #gg{grid-template-rows:minmax(0,1fr) auto;gap:5px}body.wsph #ws #gged{grid-column:1;grid-row:2;max-height:none;border:0;padding:0;gap:4px}
+body.wsph #ws #ggfr{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}body.wsph #ws #ggfr .sm{height:33px;font-size:15px}body.wsph #ws :is(#ggfr,#ggtq)>:is(span,.q){display:none}
+body.wsph #ws #ggtq{flex-wrap:nowrap;gap:3px}body.wsph #ws #ggtq .sm{flex:1 1 auto;min-width:0;height:34px;padding:0 3px;font-size:13px;white-space:nowrap}
+body.wsph #ws #kgbody:not([hidden]),body.wsph #ws #kgempty:not([hidden]){grid-column:1}body.wsph #ws #kgrid{max-height:none}
+body.wsph #ws #kglen{order:3;flex-wrap:nowrap}body.wsph #ws #kglen>span{display:none}body.wsph #ws #kglen .sm{flex:1 1 auto;min-width:0;padding:0 3px;font-size:13px;white-space:nowrap}
+body.wsph #ws :is(#ped,#kgmore){display:none}body.wsph #ws #kgbody[hidden]~#kgmore{display:flex;grid-row:2;border:0;padding:0}body.wsph #ws #kg:has(>#kgbody[hidden]){grid-template-rows:auto auto;align-content:start;gap:10px}
+body.wsph #ws :is(#ped,#ggmore,#kgmore).open{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:72vh;overflow:auto;z-index:53;gap:12px;padding:14px 14px max(14px,env(safe-area-inset-bottom));border:0;border-top:2px solid #000;border-radius:0;background:#fff}
+body.wsph #ws :is(#ped,#ggmore,#kgmore).open .sm{height:42px;font-size:16px;padding:0 11px}body.wsph #ws :is(#ped,#ggmore,#kgmore).open .nb .sm{padding:0}
+body.wsph #ws .open>.wssx{display:block;position:sticky;top:-6px;align-self:flex-end;order:-9;margin:-6px 0 -48px!important;z-index:2;background:#fff}
+body.wsph .wswin{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border:0!important;border-radius:0;padding:0 16px 24px!important}body.wsph #wswh{margin:0 -16px}
+body.wsph #toast{bottom:62px;z-index:66;padding:6px 10px;font-size:13px;max-width:92vw}body.wsph #ask{bottom:58px;z-index:65}
+/* téléphone couché : une seule rangée de titre */
+@media(max-height:480px){body.wsph header.band{grid-template-columns:auto auto auto minmax(0,1fr) auto auto;padding:4px 8px}body.wsph header.band>nav.modes{grid-row:1;grid-column:4}body.wsph header.band>#wsbr{grid-column:5}body.wsph header.band>#wsmenu{grid-column:6}body.wsph .ctl #npl{flex:1 1 0;order:0}body.wsph #wstabs{padding:3px 6px}body.wsph #wstabs .sm{height:32px}body.wsph #wsnh{flex-wrap:nowrap;min-height:30px}body.wsph #wspg{flex:0 0 auto}body.wsph #wsnh .sm{height:30px}
+body.wsph #ws #gg{grid-template-columns:206px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 8px}body.wsph #ws #gged{grid-column:1;grid-row:1;overflow:auto}body.wsph #ws :is(#grid,#ggrid){gap:2px}body.wsph #ws #ggrid{grid-column:2}body.wsph #ws #ggfr{grid-template-columns:repeat(4,minmax(0,1fr))}body.wsph #ws #ggfr .sm{height:25px}body.wsph #ws #ggtq{flex-wrap:wrap}body.wsph #ws #ggtq .sm{height:26px}body.wsph #ws #kglen .sm{height:28px}body.wsph #ws #kgrid{gap:1px 2px;grid-template-rows:12px}body.wsph #ws #kgrid :is(.khead,.klab.khd){height:12px;line-height:12px}body.wsph #ws #kgbody:not([hidden]){gap:3px}
+body.ws:not(.wsph) header.band{padding:4px 12px}body.ws:not(.wsph) section.ctl.band{padding:3px 12px}}
 </style>
 </head>
 <body data-mode="now">
@@ -669,7 +812,7 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
   <div class="cbar"><button class="play" id="xpgo">mix everything</button><select id="xplen" aria-label="length of the experiment"><option value="30">about 30 s</option><option value="60" selected>about 1 min</option><option value="120">about 2 min</option><option value="180">about 3 min</option></select><select id="xpwild" aria-label="how wild"><option value="w" selected>wild</option><option value="t">tame</option></select><button class="sm" id="xpkeep">→ my songs</button><span class="st" id="xpst" aria-live="polite"></span></div></div>
   <div class="vis xpnot" id="cpvis" role="region" aria-label="a song that is not yours yet" hidden><p id="cpvist"></p><div class="cbar"><button class="sm" id="cpvkeep">keep this one in place of mine</button><button class="sm" id="cpvback">back to my own song</button></div></div>
   <p class="empty xpnot">A line is an instrument: drums, as many guitars as you like, a bass, and keys, synths or strings. A block is a riff or a drum pattern placed in time. Tap a line where a block should start, drag a block to move it, pull its right edge to make it longer or shorter. All the lines play together. The row above the bar numbers holds the parts of the song: each part has a name and a tempo of its own.</p>
-  <div class="mxtempo"><label><span id="cpbpml">tempo</span> <input id="cpbpm" type="number" min="40" max="240" step="1" value="120"> BPM</label><label class="tog"><input type="checkbox" id="cploop" checked> play it round and round</label></div>
+  <div class="mxtempo"><label><span id="cpbpml">tempo</span> <input id="cpbpm" type="number" min="40" max="240" step="1" value="120"> BPM</label><label class="tog"><input type="checkbox" id="cploop" checked> <span class="xl">play it round and round</span><span class="xs">repeat</span></label></div>
   <div id="cptracks"></div>
   <div class="cbar"><span class="dll">add a line</span><button class="sm" id="cpaddd">+ drums</button><button class="sm" id="cpaddg">+ guitar</button><button class="sm" id="cpaddh">+ harmony guitar</button><button class="sm" id="cpaddb">+ bass</button><button class="sm" id="cpaddk">+ keys, synth, strings</button><span class="st" id="cpst" aria-live="polite"></span></div>
   <div class="cbar"><span class="dll">suggest</span><button class="sm" id="cpsd">drums that fit</button><button class="sm" id="cpsb">a bass that follows</button><button class="sm" id="cpsh">a harmony guitar</button><button class="sm" id="cpundo" hidden>undo</button><span class="st" id="cpsst" aria-live="polite"></span></div>
@@ -1273,9 +1416,9 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
     <li><b>Listen.</b> Tap a riff or a drum pattern in the lists: it plays at once, and a second tap stops it. The play button and the space bar start and stop too, with a count-in when “count-in” is ticked. Stop keeps the place: play goes on from the bar where it stopped, and the small button beside it goes back to the start. The line under the play button says what is playing and at which bar, or what play will start.</li>
     <li><b>Mute and practise.</b> Beside the play button, “mute” silences an instrument and brings it back: guitar, bass, drums, keys. Its grid keeps moving, so mute the instrument you play yourself and play along. Under the bar, with the other settings, “loop” keeps a riff going round with its drums, and “speed up” raises the tempo by itself, a few bpm at a time.</li>
     <li><b>Change.</b> What plays shows in the grids: one row per drum, one row per string. Tick a box and you get your own copy to change. A copy of a ready riff stays inside Kayra with it; “new empty riff” starts one that is fully yours. What is yours starts alone: the page asks before it adds drums, a bass or a riff to it. “swing” gives a triplet feel: the first three boxes of each beat become a triplet. On a phone, “bigger boxes” under a grid makes them easier to tick.</li>
-    <li><b>Combine.</b> The “+” beside a riff or a pattern puts it in what you are building, and “→ my songs” sends it to your song without leaving the list. Under “ready riffs”, put riffs and patterns in a row, part after part: that is your mix. Under “my songs”, give each instrument its own line, place riffs on it as blocks, move them, stretch them, and stack the lines: there, the play button plays your song, from the block or the bar number you tapped last. While you write in a grid, it plays that riff, that pattern or that part alone; tap the timeline and it is your song again. On a wide screen “my songs” is a workspace: the library on the left, the timeline and the notes in the middle, the layers and what is selected on the right. Drag a riff or a pattern from the library onto a line. The pin keeps a panel open; without it the panel folds to the edge and opens when you press its name.</li>
+    <li><b>Combine.</b> The “+” beside a riff or a pattern puts it in what you are building, and “→ my songs” sends it to your song without leaving the list. Under “ready riffs”, put riffs and patterns in a row, part after part: that is your mix. Under “my songs”, give each instrument its own line, place riffs on it as blocks, move them, stretch them, and stack the lines: there, the play button plays your song, from the block or the bar number you tapped last. While you write in a grid, it plays that riff, that pattern or that part alone; tap the timeline and it is your song again. “ready riffs”, “my songs” and “experiment” open in one window: the library on the left, the song and the note grids in the middle, the layers and what is selected on the right. With a mouse, drag a riff or a pattern from the library onto a line; the pin keeps a panel open. On a phone, “library” and “layers” slide in from the sides, the buttons at the bottom change the window, and play starts what the window shows.</li>
     <li><b>Keep.</b> Save your song as a file: it carries everything you made, and “open a file” brings it back. In “my riffs” and “my patterns”, ✕ deletes one, and “delete all my riffs” or “delete all my patterns” empties the list: the page asks first.</li>
-    <li><b>Understand.</b> A “?” beside a part of the page opens its explanation: how to read a drum pattern or the name of a riff, the drums of the kit, the guitar grid, scales on the neck, sounds to compare. “explanations” at the top of the page opens them all. “theme” changes the look of the page; “plain” is the black and white one. Kayra, the cat, sleeps beside the title whatever the theme, and “istanbul” is full of cats: a cat you click jumps or takes fright, and meows; that click presses nothing else. Each section of the page opens and closes when you press its title, and stays the way you left it; “open all” and “close all” are at the top.</li>
+    <li><b>Understand.</b> A “?” beside a part of the page opens its explanation: how to read a drum pattern or the name of a riff, the drums of the kit, the guitar grid, scales on the neck, sounds to compare. “explanations” at the top of the page opens them all. “theme” changes the look of the page; “plain” is the black and white one. Kayra, the cat, sleeps beside the title whatever the theme, and “istanbul” is full of cats: a cat you click jumps or takes fright, and meows; that click presses nothing else. “menu” opens the sound, the metronome, MIDI, this help and the rest.</li>
     <li><b>Other instruments.</b> Piano, electric piano, organ, clavinet, synth lead, synth pad, cello and strings are written in the note grid, under the guitar grid: one row per note, sixteen steps per bar. A part of yours goes on a “keys, synth, strings” line of your song, where you choose its sound.</li>
     <li><b>Experiment.</b> Under “experiment”, “mix everything” draws riffs and drum patterns from every style by chance, stacks them on a few lines and plays the result at once. “wild” lets everything go; “tame” keeps one drum line, one guitar and a bass around one tempo. It never touches your song: “→ my songs” keeps what you hear.</li>
   </ol>
@@ -1842,8 +1985,8 @@ const grid=$('grid');
 let cells=[],gridLen=0;
 function buildGrid(L){
   gridLen=L;const bars=L/16;
-  grid.innerHTML=Array.from({length:bars},(_,b)=>(bars>1?`<div class="bar">bar ${b+1}</div>`:'')+CH.map(c=>`<div class="lab">${CHL[c]||c}</div>`+Array.from({length:16},(_,i)=>`<div class="cell${i%4==0?' beat':''}" role="checkbox" aria-checked="false" tabindex="-1" aria-label="${CHL[c]||c}, ${bars>1?'bar '+(b+1)+', ':''}step ${i+1}" data-c="${c}" data-i="${b*16+i}"></div>`).join('')).join('')).join('');
-  cells=[...grid.querySelectorAll('.cell')];
+  grid.innerHTML=Array.from({length:bars},(_,b)=>(bars>1?`<div class="bar">bar ${b+1}</div>`:'')+CH.map(c=>`<div class="lab" data-b="${b}">${CHL[c]||c}</div>`+Array.from({length:16},(_,i)=>`<div class="cell${i%4==0?' beat':''}" data-b="${b}" data-h="${i>>3}" role="checkbox" aria-checked="false" tabindex="-1" aria-label="${CHL[c]||c}, ${bars>1?'bar '+(b+1)+', ':''}step ${i+1}" data-c="${c}" data-i="${b*16+i}"></div>`).join('')).join('')).join('');
+  cells=[...grid.querySelectorAll('.cell')];try{WS.pg()}catch(e){}
 }
 const HIDE=new Set(["GRIND_04", "SKANK_05", "GALLOP_06", "CRUST_09", "HARD_2B_06", "BREAK_2B_07", "BREAKCORE_01", "BREAKCORE_02", "TRIPHOP_01", "TRIPHOP_02", "MARTIAL_03"]);
 const list=$('list');
@@ -2149,8 +2292,8 @@ function tpParse(bars){return bars.map(b=>{const tk=b.split(' ').map(x=>x==='-'?
   tk.forEach((ns,i)=>ns.forEach(n=>{if(n.x)return;let j=i+1;while(j<16&&!tk[j].some(m=>n.p?(m.p||m.x&&m.s<=n.s&&m.s>=n.s-2):(m.s===n.s||m.p&&m.s>=n.s&&m.s<=n.s+2)))j++;n.len=j-i}));return tk})}
 const TP={};for(const k in TABR)TP[k]=tpParse(TABR[k].bars);
 // ───── grille de guitare : état et fonctions
-const GSTR=['e','B','G','D','A','D'],GUS=[],GUS_MAX=40,GIX={},GKEYOWN={},GPP=4,GEMPTY=Array(16).fill('-').join(' ');
-let RDYSIG=null;
+const GSTR=['e','B','G','D','A','D'],GUS=[],GUS_MAX=40,GIX={},GKEYOWN={},GEMPTY=Array(16).fill('-').join(' ');
+let GPP=4,RDYSIG=null;
 function rdyKeyOf(u){if(!u||!u.bars)return'';const emp=b=>b===GEMPTY;
  if(!RDYSIG){RDYSIG={g:new Map(),b:new Map()};try{Object.keys(GKEYOWN).forEach(k=>{const T=TABR[k];if(!T||!T.bars||gUser(k))return;const bars=T.bars.slice(0,16);
    if(bars.every(emp)){const sg=JSON.stringify(bSeed(k).slice(0,16));if(!RDYSIG.b.has(sg))RDYSIG.b.set(sg,k)}else{const sg=JSON.stringify(bars);if(!RDYSIG.g.has(sg))RDYSIG.g.set(sg,k)}})}catch(e){console.error(e)}}
@@ -2199,7 +2342,7 @@ function bSeed(k){const T=TABR[k],B=BTAB[k]||[];if(!T)return[];return T.bars.map
 function bShown(k){const u=gUser(k);return(u&&u.bs===2&&u.bb&&u.bb.length===u.bars.length?u.bb:bSeed(k)).map(b=>b.split(' '))}
 function bgRows(tk,b,nb){let h='<div class="bar bbar">bass</div>';
   for(let st=1;st<=4;st++){h+=`<div class="lab">${BSTR[st-1]}</div>`;for(let i=0;i<16;i++){const x=(tk&&tk[i])||'-',m=/^([1-4]):(\d+)$/.exec(x),on=!!m&&+m[1]===st,sp=x==='X'+st;
-    h+=`<div class="cell bz${i%4==0?' beat':''}${on?' on':sp?' on kx':''}" role="button" tabindex="-1" aria-pressed="${on||sp?'true':'false'}" aria-label="bass, string ${st} ${BSTR[st-1]}, ${nb>1?'bar '+(b+1)+', ':''}step ${i+1}${on?', fret '+m[2]:sp?', stop':''}" data-s="${st}" data-i="${b*16+i}">${on?m[2]:sp?'×':''}</div>`}}
+    h+=`<div class="cell bz${i%4==0?' beat':''}${on?' on':sp?' on kx':''}" data-h="${i>>3}" role="button" tabindex="-1" aria-pressed="${on||sp?'true':'false'}" aria-label="bass, string ${st} ${BSTR[st-1]}, ${nb>1?'bar '+(b+1)+', ':''}step ${i+1}${on?', fret '+m[2]:sp?', stop':''}" data-s="${st}" data-i="${b*16+i}">${on?m[2]:sp?'×':''}</div>`}}
   return h}
 function gSongOf(u){const nb=u.bars.length,k=u.d?P.findIndex(p=>p[0]===u.d):-1,db=k>=0?plen(k)/16:1;let L=nb;for(let i=0;i<64&&L%db;i++)L+=nb;if(L%db||L>48)L=nb;while(L<4)L*=2;
   return{name:u.id,g:'riffs · my riffs',own:true,user:u.id,loop:true,kit:u.kit||'moderne',kx:u.kit||'moderne',k1:true,key:'D',tabr:{def:u.id},har:{def:'off'},hz:'none',mix:{drone:-8,bass:-5,gtr:6,str:-3,hpDrone:110,hpStr:90,wide:1},bpm:u.b,desc:'',
@@ -2270,10 +2413,10 @@ function ggDraw(){const el=$('ggrid');if(!el)return;const k=GSEL,T=k&&TABR[k]?TA
   for(let b=GPAGE*GPP;b<Math.min(nb,(GPAGE+1)*GPP);b++){const tk=T.bars[b].split(' ').map(gNotes);if(nb>1)h+=`<div class="bar">bar ${b+1}</div>`;
     const gh=tk.map(ns=>{const m={};ns.forEach(n=>{if(n.k==='p'||n.k==='m')gPowPos({s:n.s,f:n.f,pm:n.k==='m'}).slice(1).forEach(([si,f])=>{m[si+1]=f})});return m});
     for(let st=1;st<=6;st++){h+=`<div class="lab">${GSTR[st-1]}</div>`;for(let i=0;i<16;i++){const n=tk[i].find(x=>x.s===st),g=!n&&gh[i][st]!=null;
-      h+=`<div class="cell gz${i%4==0?' beat':''}${n?' on k'+n.k:g?' gh':''}" role="button" tabindex="-1" aria-pressed="${n?'true':'false'}" aria-label="string ${st} ${GSTR[st-1]}, ${nb>1?'bar '+(b+1)+', ':''}step ${i+1}${n?', '+gSay(n):''}" data-s="${st}" data-i="${b*16+i}">${n?(n.k==='x'?'×':n.f):g?gh[i][st]:''}</div>`}}
+      h+=`<div class="cell gz${i%4==0?' beat':''}${n?' on k'+n.k:g?' gh':''}" data-h="${i>>3}" role="button" tabindex="-1" aria-pressed="${n?'true':'false'}" aria-label="string ${st} ${GSTR[st-1]}, ${nb>1?'bar '+(b+1)+', ':''}step ${i+1}${n?', '+gSay(n):''}" data-s="${st}" data-i="${b*16+i}">${n?(n.k==='x'?'×':n.f):g?gh[i][st]:''}</div>`}}
     if(BT)h+=bgRows(BT[b],b,nb)}
   el.innerHTML=h;gCells=[...el.querySelectorAll('.gz')];bCells=[...el.querySelectorAll('.bz')];gLast=-1;if(gCells[0])gCells[0].tabIndex=0;if(bCells[0])bCells[0].tabIndex=0;ggUI()}
-function ggUI(){const k=GSEL,T=k&&TABR[k]?TABR[k]:null,u=T?gUser(k):null,si=u?GIX[k]:(T?GKEYOWN[k]:null),S=si!=null?SONGS[si]:null,nb=T?T.bars.length:0,pages=Math.ceil(nb/GPP);
+function ggUI(){try{WS.pg()}catch(e){}const k=GSEL,T=k&&TABR[k]?TABR[k]:null,u=T?gUser(k):null,si=u?GIX[k]:(T?GKEYOWN[k]:null),S=si!=null?SONGS[si]:null,nb=T?T.bars.length:0,pages=Math.ceil(nb/GPP);
   $('ggnm').textContent=T?(u?u.n:(S&&S.t1)||'riff'):'guitar';
   $('ggds').textContent=T?(u?'your riff · '+u.b+' bpm':(S&&S.t2)||'')+' · '+nb+' bar'+(nb>1?'s':'')+' · '+(T.clean?'clean notes':'distorted'):'';
   $('ggempty').hidden=!!T;$('ggcopy').hidden=!T;$('ggcopy').textContent=u?'copy':'save as my riff';{const tc=$('ggtoc');if(tc)tc.hidden=!T}$('ggclear').hidden=!u;if(!u){GPREV=null;GGU.length=0}else if(!GPREV||GPREV.id!==u.id){GPREV=gSnap(u);GGU.length=0}{const ub=$('ggundo');if(ub)ub.hidden=!(u&&GGU.length)}$('ggown').hidden=!u;$('ggdrw').hidden=!u;$('ggclose').hidden=!T;{const bs=$('bgshow');bs.hidden=!T||/^bs\d{3}$/.test(GSEL||'');bs.textContent=BSHOW?'hide the bass rows':'show the bass rows'}$('ggdl').hidden=!T;{const sb=$('ggsend');if(sb)sb.hidden=!(SENDRIFF&&rdyOwn(GSEL))}{const u=GSEL?gUser(GSEL):null,own=rdyOwn(GSEL);['ggmid','ggtab','ggwav','ggzip'].forEach(id=>{const b=$(id);if(b)b.hidden=!own});const dn=$('ggdln');if(dn){dn.hidden=own||!T;dn.textContent=u?'This riff started as a ready riff, so it stays inside Kayra too. “new empty riff” starts one of your own.':'The ready riffs stay inside Kayra: they play here and are left out of your downloads until you put your own in their place.'}}
@@ -2667,7 +2810,7 @@ function draw(){
   if(!playing)return;
   const now=ctx.currentTime;let cur=null;
   while(queue.length&&queue[0][0]<=now)cur=queue.shift()[1];
-  if(cur!==null&&cur!==lastDrawn){lastDrawn=cur;cells.forEach(el=>el.classList.toggle('cur',+el.dataset.i===cur));if(cur>=0&&cur%16===0){while(VQ.length&&VQ[0].t<=now+.02)VSHOW=VQ.shift()}try{vizRender(cur>=0?cur%16:-1)}catch(e){}fretDots(cur>=0?cur%16:-1);bassDots(cur>=0?cur%16:-1)}
+  if(cur!==null&&cur!==lastDrawn){lastDrawn=cur;cells.forEach(el=>el.classList.toggle('cur',+el.dataset.i===cur));if(cur>=0)WS.at('d',cur>>4);if(cur>=0&&cur%16===0){while(VQ.length&&VQ[0].t<=now+.02)VSHOW=VQ.shift()}try{vizRender(cur>=0?cur%16:-1)}catch(e){}fretDots(cur>=0?cur%16:-1);bassDots(cur>=0?cur%16:-1)}
   requestAnimationFrame(draw);
 }
 // stop retient la mesure qu'on entendait ; play repart du début de cette mesure (RESW : cette demande de lecture y a droit)
@@ -4286,7 +4429,7 @@ try{(function(){
   if(TLS&&TLS.k==='x'){const t=tzT(TLS.id),what=t.k==='d'?'drum pattern':t.k==='k'?'part':t.k==='b'?'bass line or riff':'riff',list=t.k==='d'?cdrs():t.k==='k'?kparts():t.k==='b'?LIBS.filter(x=>x.bass).concat(LIBS.filter(x=>!x.bass)):LIBS.filter(x=>!x.bass);
    return `<b class="tzv">bar ${TLS.bar+1} · ${esc(t.n)}</b><label class="cps"><select class="w" data-tb="add" aria-label="${what} to put at bar ${TLS.bar+1} of ${esc(t.n)}">${grp(list,'','put a '+what+' here…')}</select></label>`+
     (t.k==='k'?'<button class="sm" data-tb="knew">a new part, written in the note grid</button>':'')+
-    `<span class="dll">or press “+ song” on a ${t.k==='d'?'drum pattern':t.k==='k'?'part':'riff'} in the lists: it lands here</span>`}
+    (t.k==='k'?'':'<button class="sm wsonly" data-tb="lib">open the library</button>')+`<span class="dll">or press “+ song” on a ${t.k==='d'?'drum pattern':t.k==='k'?'part':'riff'} in the lists: it lands here</span>`}
   if(TLS&&TLS.k==='p'){const q=CP.p[TLS.i],i=TLS.i;
    return `<label class="cps"><span>part</span><input class="mxname" data-tb="pn" maxlength="24" value="${esc(q.n)}" aria-label="name of the part"></label>`+
     `<label class="cps"><span>tempo</span><input type="number" data-tb="pb" min="40" max="240" step="1" value="${q.b}" aria-label="tempo of the part"> BPM</label>`+
@@ -4302,10 +4445,12 @@ try{(function(){
    return `<div class="wsly cptr${cOff(t)?' off':''}" data-i="${i}"><button class="tzn${cpOpen===i||(B&&B.t===t)?' on':''}" data-a="se" aria-label="${esc(t.n)}: settings of the line">${esc(t.n)}</button><button class="tzm${t.m?' on':''}" data-a="mu" aria-pressed="${!!t.m}" aria-label="${t.m?'unmute':'mute'} ${esc(t.n)}">mute</button><button class="tzm${so?' on':''}" data-a="so" aria-pressed="${so}" aria-label="${so?'every line again':'only '+esc(t.n)}">solo</button><label class="wslv"><input type="range" min="0" max="150" step="5" value="${v}" data-f="v" aria-label="level of ${esc(t.n)}"><output>${v}%</output></label></div>`}).join(''):'<p class="empty">No lines yet. “add a line”, under the timeline, or drag a riff from the library.</p>';
   $('wsside').classList.toggle('nol',!CP.t.length);const ins=$('cptracks').querySelector('.tzins');if(document.body.classList.contains('wsr')){if(ins)S.replaceChildren(ins);else S.replaceChildren()}else S.replaceChildren();
   if(f){const e=L.querySelector('.cptr[data-i="'+f[0]+'"] '+f[1]);if(e)try{e.focus({preventScroll:true})}catch(x){}}
-  if(TLS&&TLS.k==='x'){const t=tzT(TLS.id);if(t&&t.k!=='k'&&WS.lib)WS.lib(t.k==='d'?'d':'g')}};
+  if(TLS&&TLS.k==='x'){const t=tzT(TLS.id);if(t&&t.k!=='k'&&WS.lib)WS.lib(t.k==='d'?'d':'g')}if(WS.size)WS.size()};
  // un riff ou un rythme lâché sur la ligne i, à la mesure bar
  WS.lane=(k,ref,i)=>{const t=CP.t[i],kd=k==='d'?'d':(LIBS.find(x=>x.n===ref)||{}).bass?'b':'g';return{t,kd,ok:!!t&&t.k===kd}};
- WS.redraw=()=>cDraw();WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
+ WS.redraw=()=>cDraw();WS.lines=()=>CP.t.length;
+ WS.aim=w=>{if(!cMode()||playing)return;if(w==='s'){CPF='song';CPA='';cArm()}else if(w==='g'||w==='d'||w==='k'){CPF='sel';CPA=w}};
+WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
  WS.drop=(k,ref,i,bar)=>{const z=WS.lane(k,ref,i);if(!z.ok){toast(z.kd==='d'?'a drum pattern goes on a drums line':z.kd==='b'?'a bass line goes on a bass line':'a riff goes on a guitar line');return}
   if(!(z.t.k==='b'&&z.t.f)&&tzOcc(z.t,bar,1,null)){toast('there is a block here already: drop it on a free bar');return}TLS={k:'x',id:z.t.id,bar};cpLast=z.t.id;libAdd(k,ref)};
  function cDraw(){$('cpbpm').value=CP.b;$('cploop').checked=!!CP.lp;cNorm(CP);tzFix();const box=$('cptracks'),old=$('tzscroll'),sl=old?old.scrollLeft:0;
@@ -4321,7 +4466,7 @@ try{(function(){
   const step=px>=38?1:px>=18?2:4;let ru='';for(let b=0;b<N;b+=step)ru+=`<span style="left:${b*px}px">${b+1}</span>`;
   const parts=CP.p.map((q,i)=>{const e=Math.min(N,i+1<CP.p.length?CP.p[i+1].s:N);return q.s<N?`<button class="tzp${TLS&&TLS.k==='p'&&TLS.i===i?' sel':''}" data-p="${i}" style="left:${q.s*px}px;width:${(e-q.s)*px}px" aria-label="part ${esc(q.n)}, ${q.b} bpm, from bar ${q.s+1}" title="${esc(q.n)} · ${q.b} bpm">${esc(q.n)} · ${q.b}</button>`:''}).join('');
   const rsel=TLS&&TLS.k==='r'&&TLS.bar<N?`<i class="tzrs" style="left:${TLS.bar*px}px;width:${px}px"></i>`:'';
-  box.innerHTML=`<div class="tz" style="--px:${px}px"><div class="tzside"><div class="tzc0"><button class="sm" data-tb="z-" aria-label="zoom out"${TZ<=0?' disabled':''}>−</button><button class="sm" data-tb="z+" aria-label="zoom in"${TZ>=TZPX.length-1?' disabled':''}>+</button></div>${heads}</div><div class="tzscroll" id="tzscroll" tabindex="0" role="group" aria-label="timeline: the parts, the bar numbers, then one row for each line"><div class="tzin" style="width:${W}px"><div class="tzparts">${parts}</div><div class="tzr" id="tzr">${ru}${rsel}</div>${lanes}<i class="tzend" style="left:${T*px}px"></i><i class="tzph" id="tzph" hidden></i></div></div></div><div class="tzins" id="tzins">${tzIns()}</div>`;
+  box.innerHTML=`<div class="tz" style="--px:${px}px"><div class="tzside"><div class="tzc0"><button class="sm" data-tb="z-" aria-label="zoom out"${TZ<=0?' disabled':''}>−</button><button class="sm" data-tb="z+" aria-label="zoom in"${TZ>=TZPX.length-1?' disabled':''}>+</button><button class="sm wsonly" data-tb="zf" aria-label="show the whole song">fit</button></div>${heads}</div><div class="tzscroll" id="tzscroll" tabindex="0" role="group" aria-label="timeline: the parts, the bar numbers, then one row for each line"><div class="tzin" style="width:${W}px"><div class="tzparts">${parts}</div><div class="tzr" id="tzr">${ru}${rsel}</div>${lanes}<i class="tzend" style="left:${T*px}px"></i><i class="tzph" id="tzph" hidden></i></div></div></div><div class="tzins" id="tzins">${tzIns()}</div>`;
   const sc=$('tzscroll');if(sc)sc.scrollLeft=sl;tzBtns();cStat();try{WS.draw()}catch(e){console.error(e)}try{if(cCur)cCur()}catch(e){}}
  const tzFocus=()=>{try{const e=$('cptracks').querySelector('.tzb.sel');if(e)e.focus({preventScroll:true})}catch(x){}};
  const tzBar=(e,el)=>Math.max(0,Math.min(255,Math.floor((e.clientX-el.getBoundingClientRect().left)/tzPx())));
@@ -4367,6 +4512,8 @@ try{(function(){
   tzOn('input',e=>{if(!e.target.dataset||e.target.dataset.tb!=='v')return;const B=tzSel();if(!B)return;if(TZV!==B.c){cKeep();TZV=B.c}const v=cNum(+e.target.value/100,0,1.5,1);if(v===1)delete B.c.v;else B.c.v=v;const o=e.target.parentNode.querySelector('output');if(o)o.textContent=Math.round(v*100)+'%';if(playing&&song===CJ)cLive()})}
  function tzAct(a,b){const B=tzSel();
   if(a==='z-'||a==='z+'){const z=TZ+(a==='z+'?1:-1);if(!TZPX[z])return;const sc=$('tzscroll'),k=sc?sc.scrollLeft/tzPx():0;TZ=z;try{localStorage.setItem('bl_tz',String(TZ))}catch(e){}cDraw();const s2=$('tzscroll');if(s2)s2.scrollLeft=k*tzPx();try{tzQ('[data-tb="'+a+'"]').focus({preventScroll:true})}catch(e){}return}
+  if(a==='zf'){const sc=$('tzscroll');if(!sc)return;const T=Math.max(4,cPlan().T)+1;let z=0;TZPX.forEach((px,i)=>{if(px*T<=sc.clientWidth)z=i});TZ=z;try{localStorage.setItem('bl_tz',String(TZ))}catch(e){}cDraw();const s2=$('tzscroll');if(s2)s2.scrollLeft=0;return}
+  if(a==='lib'){WS.peek('l');return}
   if(a==='eclr'){if(CP.e){cKeep();delete CP.e;cSave();cDraw()}return}
   if(a==='padd'&&TLS&&TLS.k==='r'){const bar=TLS.bar;if(bar<=0||CP.p.length>=64||CP.p.some(q=>q.s===bar))return;cKeep();const prev=CP.p.reduce((m,q)=>q.s<bar?q:m,CP.p[0]);CP.p.push({s:bar,n:'',b:prev.b});CP.p.sort((x,y)=>x.s-y.s);CP.p.forEach((q,i)=>{if(!q.n){let k=CP.p.length;while(CP.p.some(z=>z.n==='part '+k))k++;q.n='part '+k}});TLS={k:'p',i:CP.p.findIndex(q=>q.s===bar)};cSave();cDraw();return}
   if(TLS&&TLS.k==='p'){const i=TLS.i,q=CP.p[i];if(!q)return;
@@ -4562,11 +4709,12 @@ try{(function(){
  const KJ=SONGS.length;SONGS.push(Object.assign({},SONGS[CJ],{name:'your part'}));
  const KSC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],pmin:[0,3,5,7,10],pmaj:[0,2,4,7,9],blues:[0,3,5,6,7,10],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10],hmin:[0,2,3,5,7,8,11],mix:[0,2,4,5,7,9,10]};
  const KSCN=[['','every note'],['min','minor'],['maj','major'],['pmin','minor pentatonic'],['pmaj','major pentatonic'],['blues','blues'],['dor','dorian'],['phr','phrygian'],['hmin','harmonic minor'],['mix','mixolydian']];
- const KSPAN=25,KLOMIN=12,KLOMAX=96;let KSEL=null,kgCells={},kgHeadPos=-1;const KG={len:4,lo:48,root:2,sc:'',only:0};
+ const KLOMIN=12,KLOMAX=96;let KSPAN=25,KSEL=null,kgCells={},kgHeadPos=-1;const KG={len:4,lo:48,root:2,sc:'',only:0};
  try{const o=JSON.parse(localStorage.getItem('bl_kg')||'null');if(o){if([1,2,4,8,16].includes(+o.len))KG.len=+o.len;if(o.root>=0&&o.root<12)KG.root=Math.round(+o.root);if(typeof o.sc==='string'&&(o.sc===''||KSC[o.sc]))KG.sc=o.sc;KG.only=o.only&&KG.sc?1:0}}catch(e){}
  const kgKeep=()=>{try{localStorage.setItem('bl_kg',JSON.stringify({len:KG.len,root:KG.root,sc:KG.sc,only:KG.only}))}catch(e){}};
  const kU=()=>KSEL?kFind(KSEL):null,kSay=t=>{$('kgst').textContent=t||''};
  const kparts=()=>KUS.map(u=>({n:u.id,l:u.n,f:'my parts'})).concat(KLIBP.map(u=>({n:u.id,l:u.n,f:u.f||'ready parts'})));
+ WS.kspan=n=>{if(n!==KSPAN){KSPAN=n;kgDraw()}};
  const kRows=()=>{const sc=KSC[KG.sc]||null,out=[];for(let m=KG.lo+KSPAN-1;m>=KG.lo;m--){const inS=!sc||sc.includes(((m-KG.root)%12+12)%12);if(KG.only&&sc&&!inS)continue;out.push([m,inS])}return out};
  const kUsed=id=>CP.t.some(t=>t.k==='k'&&t.c.some(c=>c.r===id));
  // the part alone, as a song of one line : the clock, the tempo, the loop and « I play » work as for anything else
@@ -4586,15 +4734,15 @@ try{(function(){
   document.querySelectorAll('#kg [data-kl]').forEach(b=>{const on=+b.dataset.kl===KG.len;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   $('kgroot').value=String(KG.root);$('kgscale').value=KG.sc;$('kgonly').checked=!!KG.only;$('kgonly').disabled=!KG.sc;$('kgup').disabled=KG.lo>=KLOMAX;$('kgdn').disabled=KG.lo<=KLOMIN;
   g.style.gridTemplateColumns='var(--kl) repeat('+N+',var(--kc))';
-  let h='<div class="klab khd">bar</div>'+Array.from({length:N},(_,i)=>`<div class="khead${i%16===0?' b1':''}">${i%16===0?i/16+1:i%4===0?'·':''}</div>`).join('');
-  rows.forEach(([m,inS])=>{const bk=[1,3,6,8,10].includes(m%12),nm=kNm(m);h+=`<div class="klab${bk?' bk':''}${m%12===0?' kc0':''}" data-kn="${m}">${nm}</div>`+Array.from({length:N},(_,i)=>`<div class="cell kc${i%4===0?' beat':''}${i%16===0?' b1':''}${bk?' bk':''}${inS?'':' out'}" role="checkbox" aria-checked="false" tabindex="-1" aria-label="${nm}, ${u.bars>1?'bar '+((i>>4)+1)+', ':''}step ${(i&15)+1}" data-m="${m}" data-i="${i}"></div>`).join('')});
-  g.innerHTML=h+'<div id="kghead" hidden></div>';kgCells={};g.querySelectorAll('.kc').forEach(c=>{kgCells[c.dataset.m+':'+c.dataset.i]=c});const f=g.querySelector('.kc');if(f)f.tabIndex=0;kgPaint()}
+  let h='<div class="klab khd">bar</div>'+Array.from({length:N},(_,i)=>`<div class="khead${i%16===0?' b1':''}" data-b="${i>>4}" data-h="${(i&15)>>3}">${i%16===0?i/16+1:i%4===0?'·':''}</div>`).join('');
+  rows.forEach(([m,inS])=>{const bk=[1,3,6,8,10].includes(m%12),nm=kNm(m);h+=`<div class="klab${bk?' bk':''}${m%12===0?' kc0':''}" data-kn="${m}">${nm}</div>`+Array.from({length:N},(_,i)=>`<div class="cell kc${i%4===0?' beat':''}${i%16===0?' b1':''}${bk?' bk':''}${inS?'':' out'}" data-b="${i>>4}" data-h="${(i&15)>>3}" role="checkbox" aria-checked="false" tabindex="-1" aria-label="${nm}, ${u.bars>1?'bar '+((i>>4)+1)+', ':''}step ${(i&15)+1}" data-m="${m}" data-i="${i}"></div>`).join('')});
+  g.innerHTML=h+'<div id="kghead" hidden></div>';kgCells={};g.querySelectorAll('.kc').forEach(c=>{kgCells[c.dataset.m+':'+c.dataset.i]=c});const f=g.querySelector('.kc');if(f)f.tabIndex=0;kgPaint();try{WS.pg()}catch(e){}}
  function kgPaint(){const u=kU();if(!u)return;$('kgrid').querySelectorAll('.kc.on,.kc.held').forEach(c=>{c.classList.remove('on','held');c.setAttribute('aria-checked','false')});
   let hi=0,lo=0,hid=0;const top=KG.lo+KSPAN-1;u.t.forEach(([i,m,l])=>{if(!kgCells[m+':'+i]){if(m>top)hi++;else if(m<KG.lo)lo++;else hid++;return}for(let j=0;j<l;j++){const c=kgCells[m+':'+(i+j)];if(c){c.classList.add(j?'held':'on');if(!j)c.setAttribute('aria-checked','true')}}});
   $('kgds').textContent=(kOwn(u.id)?'':'from the library · ')+u.bars+' bar'+(u.bars>1?'s':'')+' · '+u.t.length+' note'+(u.t.length===1?'':'s')+' · '+u.b+' bpm';
   $('kgout').textContent=[hi&&hi+' higher than these rows',lo&&lo+' lower',hid&&hid+' outside the scale'].filter(Boolean).join(' · ');$('kgclear').hidden=!u.t.length;$('kgtoc').hidden=!u.t.length;kgBtn()}
  function kgBtn(){const on=playing&&song===KJ,b=$('kglisten');if(b){b.textContent=on?'stop':'listen';b.classList.toggle('on',on)}if(!playing)kgHead(-1)}
- function kgHead(pos){const h=$('kghead');if(!h)return;if(pos===kgHeadPos)return;kgHeadPos=pos;const r=kRows(),c=pos>=0&&r.length?kgCells[r[0][0]+':'+pos]:null;if(!c){h.hidden=true;return}h.hidden=false;h.style.transform='translateX('+c.offsetLeft+'px)';
+ function kgHead(pos){const h=$('kghead');if(!h)return;if(pos===kgHeadPos)return;kgHeadPos=pos;const r=kRows(),c=pos>=0&&r.length?kgCells[r[0][0]+':'+pos]:null;if(pos>=0)WS.at('k',pos>>4);if(!c||!c.offsetParent){h.hidden=true;return}h.hidden=false;h.style.transform='translateX('+c.offsetLeft+'px)';
   const w=$('kgw'),lab=(h.parentNode.querySelector('.klab')||{}).offsetWidth||0;if(w.scrollWidth>w.clientWidth+4&&(c.offsetLeft<w.scrollLeft+lab||c.offsetLeft+c.offsetWidth>w.scrollLeft+w.clientWidth))w.scrollLeft=Math.max(0,c.offsetLeft-lab-4)}
  kgCurFn=(id,pos,t)=>{if(id!==KSEL)return;setTimeout(()=>{if(playing)kgHead(pos)},Math.max(0,(t-ctx.currentTime)*1000))};
  // a change of a part : it is kept, drawn, and heard at once where it plays ; a song that holds it is counted again when its length changes
@@ -4711,7 +4859,7 @@ try{(function(){
  function setMode(m){try{askOff('toc')}catch(e){}const xp=m==='experiment';m=m==='now'?'now':(m==='compose'||xp)?'compose':'ready';try{cSlot(xp?'x':'c')}catch(e){console.error(e)}document.body.dataset.mode=m;if(xp)document.body.dataset.xp='1';else delete document.body.dataset.xp;try{if(pnTab)pnTab(m)}catch(e){}const tab=xp?'experiment':m;try{localStorage.setItem('bl_mode',tab)}catch(e){}try{sessionStorage.setItem('bl_tab',tab)}catch(e){}try{if(blLayout)blLayout(tab)}catch(e){}try{if(cLeft)cLeft()}catch(e){}try{pnDraw()}catch(e){}
   document.querySelectorAll('.mode').forEach(b=>{const on=b.dataset.mode===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
   const au=$('au');if(m==='compose'){CPF='song';CPA='';$('cpau').appendChild(au);AULOCK=CAU;mixSave=()=>{cStore()};cAu();if(!playing)cArm()}
-  else{auHome.insertBefore(au,auNext);AULOCK=null;mixSave=save;auSync(MX);if(!playing&&song===CJ){if(MX.p.length){build();pick()}else cOut()}}}
+  else{auHome.insertBefore(au,auNext);AULOCK=null;mixSave=save;auSync(MX);if(!playing&&song===CJ){if(MX.p.length){build();pick()}else cOut()}}try{if(WS.au)WS.au()}catch(e){}}
  document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(b)setMode(b.dataset.mode)});
  {const r0=mixRefresh;mixRefresh=()=>{r0();try{const D=cdrs();CP.t.forEach(t=>t.c.forEach(c=>{if(c.r&&!(t.k==='d'?D.some(x=>x.n===c.r):t.k==='k'?!!kFind(c.r):LIBS.some(x=>x.n===c.r)))c.r=''}));cDraw();cStore();if(!cLive())setTimeout(cArm,0)}catch(e){}}}
  const cLinkOf=o=>{const k=CP;CP=o;try{return JSON.stringify(cPack(true))}finally{CP=k}};
@@ -5324,60 +5472,130 @@ try{(function(){
   const all=o=>{SECS.forEach(([id])=>{const b=$(id);if(b&&b.querySelector('.btb'))set(b,o,true)});keep()};
   $('secopen').addEventListener('click',()=>all(true));$('secshut').addEventListener('click',()=>all(false));
   // going to a section opens it: a link of the page, a shortcut, “open compose”, a shared link, an edit that leads to a grid
-  const siv=Element.prototype.scrollIntoView;if(siv)Element.prototype.scrollIntoView=function(){try{blSee(this)}catch(e){}try{if(WS.on&&WS.to&&WS.to(this))return}catch(e){}return siv.apply(this,arguments)};
+  const siv=Element.prototype.scrollIntoView;if(siv)Element.prototype.scrollIntoView=function(){try{blSee(this)}catch(e){}try{if(WS.on&&WS.to){const r=WS.to(this);if(r===1)return;if(r===2)return siv.call(this,{block:'nearest'})}}catch(e){}return siv.apply(this,arguments)};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(t)blSee(t)},true);
   try{const h=location.hash;if(/#m=/.test(h))blSee($('mixsec'));else if(/#c=/.test(h))blSee($('cpsec'));else if(h.length>1){const t=document.getElementById(decodeURIComponent(h.slice(1)));if(t&&t.closest('#flow>.blk')){blSee(t);setTimeout(()=>{try{siv.call(t)}catch(e){}},0)}}}catch(e){}
  }catch(e){console.error(e)}
- // pub51 — l'écran de travail : la bibliothèque, la ligne de temps et les notes, les lignes et le choix
- try{const PIN='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 2.5h6l-.8 6 2.8 3H5l2.8-3z"/><path d="M10 11.5V18"/></svg>',ws=mk('div','ws'),B=document.body,side=$('wsside'),lib=$('blklib'),now=$('blknow'),song=$('blksong');let ST={l:1,r:1,ed:'g',lib:'g'},SH=null,FIT=false;
-  try{Object.assign(ST,JSON.parse(localStorage.getItem('bl_ws')||'{}'))}catch(e){}
-  const keepS=()=>{try{localStorage.setItem('bl_ws',JSON.stringify(ST))}catch(e){}},btn=(tx,cls,d)=>{const b=mk('button','',cls);b.type='button';b.textContent=tx;Object.assign(b.dataset,d||{});return b};
-  // les en-têtes des panneaux
-  const lh=mk('div','','wsh'),lt=mk('b'),lg=btn('riffs','sm',{lib:'g'}),ld=btn('drums','sm',{lib:'d'}),lp=btn('','wspin',{p:'l'});lt.textContent='library';lh.append(lt,lg,ld,lp);lib.insertBefore(lh,lib.firstChild);
-  const nh=mk('div','','wsh'),nt=mk('b');nt.textContent='notes';nh.append(nt,...[['g','guitar, bass'],['d','drums'],['k','keys, strings'],['v','volume lines']].map(([k,t])=>btn(t,'sm',{ed:k})));now.insertBefore(nh,now.firstChild);
-  const sl=btn('library','wsstrip',{p:'l'}),sr=btn('layers','wsstrip',{p:'r'}),pins=[lp,side.querySelector('.wspin')];pins.forEach(b=>{b.innerHTML=PIN});ws.append(sl,sr);
-  const fb=btn('file ▾','sm');fb.id='wsfile';const fm=$('cpfsave').parentNode;fm.classList.add('wsfmenu');$('cpsec').appendChild(fb);fb.setAttribute('aria-expanded','false');
-  const press=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')};
-  const peek=p=>{B.classList.toggle('wspl',p==='l');B.classList.toggle('wspr',p==='r');sl.setAttribute('aria-expanded',p==='l'?'true':'false');sr.setAttribute('aria-expanded',p==='r'?'true':'false')};
-  const menu=o=>{fm.classList.toggle('open',o);fb.setAttribute('aria-expanded',o?'true':'false')};
-  const high=()=>{if(!WS.on)return;const c=q('section.ctl').offsetHeight,t=Math.max(c,ws.getBoundingClientRect().top);B.style.setProperty('--wst',c+'px');B.style.setProperty('--wsh',Math.max(280,innerHeight-t-6)+'px')};
-  WS.lib=k=>{lib.dataset.lib=k;press(lg,k==='g');press(ld,k==='d');if(ST.lib!==k){ST.lib=k;keepS()}};
-  WS.ed=k=>{now.dataset.ed=k;nh.querySelectorAll('[data-ed]').forEach(b=>press(b,b.dataset.ed===k));if(ST.ed!==k){ST.ed=k;keepS()}if(k==='g')try{fretBoard();bassBoard()}catch(e){}if(k==='v'&&!FIT)try{dispatchEvent(new Event('resize'))}catch(e){}};
-  const pinsUI=()=>{const mid=innerWidth<1240;B.classList.toggle('wsmid',WS.on&&mid);B.classList.toggle('wsl',WS.on&&!mid&&!!ST.l);B.classList.toggle('wsr',WS.on&&!mid&&!!ST.r);
-   pins.forEach(b=>{const k=b.dataset.p,on=!!ST[k];b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'pinned: the panel stays open. press to fold it':'pin the panel: it stays open')})};
-  const redraw=()=>{try{WS.redraw&&WS.redraw()}catch(e){console.error(e)}high();try{fretBoard();bassBoard()}catch(e){}};
-  WS.fit=()=>{if(FIT)return;FIT=true;try{const on=B.dataset.mode==='compose'&&!B.dataset.xp&&innerWidth>=820,was=WS.on;WS.on=on;B.classList.toggle('ws',on);
-    if(on){if(!was)SH=[lib,now,song].filter(b=>b.classList.contains('shut'));[lib,now,song].forEach(b=>b.classList.remove('shut'));const o=$('ctlopts');if(ws.previousElementSibling!==o)o.after(ws);const cl=$('cpleft');if(cl&&cl.parentNode!==ws)ws.appendChild(cl);[song,now,lib,side].forEach(e=>{if(e.parentNode!==ws)ws.appendChild(e)});if($('cpau').parentNode!==now)now.appendChild($('cpau'));WS.lib(ST.lib);WS.ed(ST.ed)}
-    else if(was){$('cpsec').insertBefore($('cpau'),$('cpplay'));peek('');menu(false);if(SH)SH.forEach(b=>b.classList.add('shut'));SH=null;ws.remove();B.appendChild(side);if($('wssel').firstChild||!$('cptracks').querySelector('.tzins'))$('wssel').replaceChildren()}
-    pinsUI();if(on||was)redraw()}catch(e){console.error(e)}finally{FIT=false}};
-  WS.to=el=>{if(!el.matches||!el.matches('#gg,#grid,#kg,#ped'))return false;const c=q('section.ctl').offsetHeight,a=$('cptracks').getBoundingClientRect().top,n=nh.getBoundingClientRect().top;scrollTo({top:Math.max(0,scrollY+(n-a<innerHeight*.55?a:n)-c-10),behavior:'smooth'});return true};
-  const lay0=blLayout;blLayout=m=>{lay0(m);WS.fit()};
-  const see0=blSee;blSee=el=>{see0(el);if(!WS.on||!el||!el.closest)return;const k=el.closest('#gg,#fretd')?'g':el.closest('#kg')?'k':el.closest('#grid,#ped')?'d':el.closest('#cpau')?'v':'';if(k)WS.ed(k);if(el.closest('#blklib')&&!B.classList.contains('wsl'))peek('l')};
-  let RT=0;addEventListener('resize',()=>{if(FIT)return;clearTimeout(RT);RT=setTimeout(()=>{const want=B.dataset.mode==='compose'&&!B.dataset.xp&&innerWidth>=820,mid=innerWidth<1240;if(want!==WS.on){blLayout(B.dataset.xp?'experiment':B.dataset.mode);try{if(cLeft)cLeft()}catch(e){}}else if(WS.on){const m0=B.classList.contains('wsmid');if(m0!==mid){peek('');pinsUI();redraw()}else high()}},80)});
-  let RF=0;addEventListener('scroll',()=>{if(WS.on&&!RF)RF=requestAnimationFrame(()=>{RF=0;high()})},{passive:true});
-  try{new ResizeObserver(high).observe(q('section.ctl'));new ResizeObserver(high).observe(q('header.band'))}catch(e){}
-  // gestes : épingles, bandes, onglets, menu ; un clic ailleurs ou échap referme
-  pins.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;ST[k]=ST[k]?0:1;keepS();peek('');pinsUI();redraw()}));
-  [sl,sr].forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;peek(B.classList.contains('wsp'+k)?'':k)}));
-  lh.addEventListener('click',e=>{const b=e.target.closest('[data-lib]');if(b){WS.lib(b.dataset.lib);lib.scrollTop=0}});
-  nh.addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)WS.ed(b.dataset.ed)});
-  fb.addEventListener('click',e=>{e.stopPropagation();menu(!fm.classList.contains('open'))});fm.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>menu(false),0)});
-  document.addEventListener('pointerdown',e=>{if(!WS.on||!e.target.closest)return;if(!e.target.closest('#wsfile,.wsfmenu'))menu(false);if(!e.target.closest('#blklib,#wsside,.wsstrip,#ask,#toast,dialog,#fplay,section.ctl'))peek('')},true);
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!WS.on||document.querySelector('dialog[open]'))return;const m=fm.classList.contains('open'),p=B.classList.contains('wspl')?sl:B.classList.contains('wspr')?sr:null;if(!m&&!p)return;e.preventDefault();e.stopPropagation();menu(false);peek('');(m?fb:p).focus()},true);
-  // ce qu'on touche dans la bibliothèque se montre dans la bonne grille
+ // pub53 — l'écran de travail : tout dans une fenêtre. La bibliothèque, le morceau ou les notes, les lignes et le choix ; au téléphone, des tiroirs et des fenêtres
+ try{const PIN='<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true" focusable="false"><path d="M7 2.5h6l-.8 6 2.8 3H5l2.8-3z"/><path d="M10 11.5V18"/></svg>',
+   B=document.body,flow=$('flow'),hdr=q('header.band'),ctl=q('section.ctl'),ws=mk('div','ws'),mid=mk('div','wsmid'),tabs=mk('div','wstabs'),back=mk('div','wsback'),
+   side=$('wsside'),lib=$('blklib'),now=$('blknow'),song=$('blksong'),mix=$('blkmix'),cols=lib.querySelector('.libcols');
+  let ST={l:1,r:1,ed:'g',win:'s',lib:'g',half:'0'},FIT=false,POP=null,WIN=null,PH=false,ARR=[];
+  try{Object.assign(ST,JSON.parse(localStorage.getItem('bl_ws')||'{}'))}catch(e){}if(!'sgdknv'.includes(ST.win))ST.win='s';if(!'gdknv'.includes(ST.ed))ST.ed='g';
+  const keepS=()=>{try{localStorage.setItem('bl_ws',JSON.stringify(ST))}catch(e){}},
+   btn=(tx,cls,d)=>{const b=mk('button','',cls);b.type='button';b.innerHTML=tx;Object.assign(b.dataset,d||{});return b},say=(b,t)=>{b.setAttribute('aria-label',t);return b},
+   press=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')},isC=()=>B.dataset.mode==='compose';
+  // une liste plus longue que son panneau : deux flèches tournent les pages
+  const arrows=el=>{const d=mk('div','','wsarr'),u=say(btn('▲','sm'),'previous page of the list'),n=say(btn('▼','sm'),'next page of the list'),go=k=>el.scrollBy({top:k*Math.max(60,el.clientHeight-56),behavior:'smooth'});d.append(u,n);d.hidden=true;
+   u.addEventListener('click',()=>go(-1));n.addEventListener('click',()=>go(1));let R=0;
+   const st=()=>{R=0;const o=WS.on&&el.scrollHeight>el.clientHeight+6;if(d.hidden!==!o)d.hidden=!o;u.disabled=el.scrollTop<4;n.disabled=el.scrollTop+el.clientHeight>el.scrollHeight-4},as=()=>{if(!R)R=requestAnimationFrame(st)};
+   el.addEventListener('scroll',as,{passive:true});try{new ResizeObserver(as).observe(el);new MutationObserver(as).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']})}catch(e){}ARR.push(as);return d};
+
+  // ── ce qui se range une fois pour toutes (« play now » ne montre aucun de ces blocs)
+  const lh=mk('div','','wsh'),lt=mk('b'),lg=btn('riffs','sm',{lib:'g'}),ld=btn('drums','sm',{lib:'d'}),lp=btn(PIN,'wspin',{p:'l'}),lx=say(btn('×','sm wsshut'),'close the library');lt.textContent='library';lh.append(lt,lg,ld,lp,lx);lib.insertBefore(lh,lib.firstChild);cols.after(arrows(cols));
+  const rp=side.querySelector('.wspin'),rx=say(btn('×','sm wsshut'),'close the layers');rp.innerHTML=PIN;rp.after(rx);$('wssel').after(arrows($('wssel')));
+  const sl=btn('library','wsstrip',{p:'l'}),sr=btn('layers','wsstrip',{p:'r'}),pins=[lp,rp];ws.append(sl,sr,mid);
+  const bl=btn('library','sm wsonly',{p:'l'}),br=btn('layers','sm wsonly',{p:'r'}),mb=btn('menu ▾','sm wsonly'),mbox=mk('div','wsmbox'),thr=hdr.querySelector('.throw');bl.id='wsbl';br.id='wsbr';mb.id='wsmenu';hdr.append(bl,br,mb,mbox);
+  const ob=btn('options ▾','sm wsonly'),ub0=btn('mute ▾','sm wsonly');ob.id='wsopt';ub0.id='wsmut';ub0.classList.remove('wsonly');ub0.style.display='';ctl.append(ub0,ob);
+  [['blksup','support my work'],['@fb',''],['help','how to use'],['@info','explanations'],['gtrsec','sound'],['blkmet','metronome'],['recsec','MIDI'],['blkmax','what is kayra max?'],['blkend','about kayra, your riffs are yours']].forEach(([id,t])=>{
+   if(id==='@fb'){const a=hdr.querySelector('a[href^="mailto"]');if(a){const c=a.cloneNode(true);c.className='sm';mbox.append(c)}return}mbox.append(btn(t,'sm',{w:id}))});
+  tabs.setAttribute('role','group');tabs.setAttribute('aria-label','windows');[['s','song'],['g','guitar<span class="xp">, bass</span>'],['d','drums'],['k','keys<span class="xp">, strings</span>'],['n','neck'],['v','volume']].forEach(([k,t])=>tabs.append(btn(t,'sm',{win:k})));
+  // le morceau : une rangée de boutons, et trois menus
+  const cp=$('cpsec'),tb=mk('div','wstb'),pops=[['cpaddd','+ line ▾'],['cpsd','suggest ▾'],['cpfsave','file ▾']].map(([id,t])=>{const m=$(id).parentNode,b=btn(t,'sm');m.classList.add('wspop');b.setAttribute('aria-expanded','false');return[b,m]});pops[2][0].id='wsfile';
+  tb.append(cp.querySelector('.mxtempo'),...pops.map(z=>z[0]),$('cpundo'),$('cpst'),$('cpsst'),$('cpplay'),...pops.map(z=>z[1]));cp.insertBefore(tb,$('cptracks'));$('mxparts').after(arrows($('mxparts')));$('mxadd').parentNode.prepend($('mixsec').querySelector('.mxtempo'));
+  // les notes : un titre, « undo », les outils, la mesure
+  const nh=mk('div','wsnh'),nt=mk('b','wsnt'),nd=mk('span','wsnd'),toc=btn('→ my songs','sm'),un=btn('undo','sm'),tl=btn('tools ▾','sm'),pg=mk('span','wspg'),pcss=mk('style','wspgcss');nh.append(nt,nd,toc,un,tl,pg);now.insertBefore(nh,now.firstChild);document.head.append(pcss);now.appendChild($('cpau'));
+  const gm=mk('div','ggmore'),gd=$('gged');gm.append($('ggown'),$('ggclear').parentNode,$('ggdrw'),$('ggnewr'),...gd.querySelectorAll(':scope>.pedh,:scope>details.more'));gd.append(gm);
+  const km=mk('div','kgmore'),kb0=$('kgbody');km.append($('kglist'),$('kgown'),$('kgsc'),$('kglisten').parentNode,...[...kb0.querySelectorAll(':scope>.pedh')].filter(e=>e.id!=='kgout'));kb0.after(km);
+  [['kgup','▲','higher notes'],['kgdn','▼','lower notes']].forEach(([id,t,l])=>{const b=say(btn(t,'sm wsonly'),l);b.addEventListener('click',()=>$(id).click());$('kglen').append(b)});
+  const SRC={d:['nm','ds','pedundo','pedtoc'],g:['ggnm','ggds','ggundo','ggtoc'],k:['kgnm','kgds','kgundo','kgtoc']},BOX={d:$('ped'),g:gm,k:km};
+  Object.values(BOX).forEach(el=>{const x=say(btn('×','sm wssx'),'close the tools');x.addEventListener('click',()=>pop(null));el.prepend(x);el.addEventListener('click',e=>{if(e.target.closest('[data-nb]')&&el.classList.contains('open'))setTimeout(()=>pop(null),0)})});
+  const head=()=>{if(!WS.on)return;const z=SRC[ST.ed],set=(e,t)=>{if(e.textContent!==t)e.textContent=t};set(nt,z?$(z[0]).textContent:ST.ed==='n'?'neck':'volume lines');set(nd,z?$(z[1]).textContent:'');
+   un.hidden=!z||$(z[2]).hidden;toc.hidden=!z||B.dataset.mode!=='ready'||$(z[3]).hidden;tl.hidden=!z||(ST.ed==='g'?!$('ggempty').hidden:!PH||(ST.ed==='k'&&$('kgbody').hidden))};
+  {const mo=new MutationObserver(head);Object.values(SRC).flat().concat('ggempty','kgbody').forEach(id=>mo.observe($(id),{childList:true,characterData:true,subtree:id!=='kgbody',attributes:true,attributeFilter:['hidden']}))}
+  un.addEventListener('click',()=>{const z=SRC[ST.ed];if(z)$(z[2]).click()});toc.addEventListener('click',()=>{const z=SRC[ST.ed];if(z)$(z[3]).click()});tl.addEventListener('click',()=>pop(BOX[ST.ed],tl));
+
+  // ── la mesure montrée : une à la fois, et au téléphone deux temps à la fois pour de grandes cases
+  const PG={d:0,k:0},HD={d:0,k:0};let pid='';
+  const nBars=()=>ST.ed==='d'?gridLen/16:ST.ed==='g'?(GSEL&&TABR[GSEL]?TABR[GSEL].bars.length:0):ST.ed==='k'?$('kgrid').querySelectorAll('.khead').length/16:0,half=()=>PH&&innerWidth<600&&ST.half!=='a';
+  const pageCss=()=>{const h=half();const t=WS.on?'#grid [data-b]:not([data-b="'+PG.d+'"]),#kgrid [data-b]:not([data-b="'+PG.k+'"])'+(h?',:is(#grid,#ggrid,#kgrid) [data-h]:not([data-h="'+ST.half+'"])':'')+'{display:none!important}body.ws{--gn:'+(h?8:16)+'}':'';if(pcss.textContent!==t)pcss.textContent=t};
+  WS.pg=()=>{if(!WS.on)return;const id=P[sel]&&P[sel][0];if(id!==pid){pid=id;PG.d=0}if(PG.d>=gridLen/16)PG.d=0;const kn=$('kgrid').querySelectorAll('.khead').length/16;if(PG.k>=kn)PG.k=0;pageCss();
+   const n=nBars(),c=ST.ed==='g'?GPAGE:PG[ST.ed]||0;let h='';if(n>1){h+='<button type="button" class="sm" data-pg="-1" aria-label="previous bar"'+(c<=0?' disabled':'')+'>‹</button>';
+    if(!PH&&n<=8)for(let i=0;i<n;i++)h+='<button type="button" class="sm'+(i===c?' on':'')+'" data-pb="'+i+'" aria-label="bar '+(i+1)+'" aria-pressed="'+(i===c)+'">'+(i+1)+'</button>';else h+='<span>bar '+(c+1)+' of '+n+'</span>';
+    h+='<button type="button" class="sm" data-pg="1" aria-label="next bar"'+(c>=n-1?' disabled':'')+'>›</button>'}
+   if(PH&&n&&innerWidth<600)h+='<span class="wshf" role="group" aria-label="beats shown">'+[['0','1 2','beats 1 and 2'],['1','3 4','beats 3 and 4'],['a','all','the whole bar']].map(([v,t,l])=>'<button type="button" class="sm'+(ST.half===v?' on':'')+'" data-hf="'+v+'" aria-label="'+l+'" aria-pressed="'+(ST.half===v)+'">'+t+'</button>').join('')+'</span>';
+   if(pg._h!==h){const f=pg.contains(document.activeElement)?document.activeElement:null,k=f&&(f.dataset.pb!=null?'[data-pb="'+f.dataset.pb+'"]':f.dataset.pg?'[data-pg="'+f.dataset.pg+'"]':'[data-hf="'+f.dataset.hf+'"]');pg._h=h;pg.innerHTML=h;if(k){const e=pg.querySelector(k);if(e&&!e.disabled)e.focus({preventScroll:true})}}if(ST.ed==='k'&&WS.size)WS.size()};
+  const goBar=c=>{const n=nBars();c=Math.max(0,Math.min(n-1,c));if(ST.ed==='g'){GPAGE=c;GHOLD=Date.now();ggDraw()}else{PG[ST.ed]=c;HD[ST.ed]=Date.now();WS.pg()}};
+  // pendant la lecture la grille suit la mesure jouée ; six secondes de répit quand on y touche (comme la grille de guitare)
+  WS.at=(k,b)=>{if(!WS.on||PG[k]===b||Date.now()-HD[k]<6000)return;PG[k]=b;WS.pg()};
+  ['grid','kgrid'].forEach((id,i)=>$(id).addEventListener('pointerdown',()=>{HD[i?'k':'d']=Date.now()},true));
+  pg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.hf){ST.half=b.dataset.hf;keepS();WS.pg()}else goBar(b.dataset.pb!=null?+b.dataset.pb:(ST.ed==='g'?GPAGE:PG[ST.ed])+ +b.dataset.pg)});
+
+  // ── ouvrir, fermer : menus, tiroirs, fenêtres
+  const veil=()=>{back.hidden=!(WIN||(PH&&(B.classList.contains('wspl')||B.classList.contains('wspr')||(POP&&Object.values(BOX).includes(POP.el)))))};
+  const pop=(el,by)=>{const was=POP&&POP.el;if(POP){POP.el.classList.remove('open');if(POP.by)POP.by.setAttribute('aria-expanded','false');POP=null}if(el&&el!==was){el.classList.add('open');POP={el,by};if(by)by.setAttribute('aria-expanded','true');if(el.classList.contains('wspop'))el.style.left=Math.max(0,Math.min(by.offsetLeft,tb.clientWidth-232))+'px'}veil()};
+  const peek=WS.peek=p=>{if(p==='l'&&B.classList.contains('wsl'))p='';if(p&&POP)pop(null);B.classList.toggle('wspl',p==='l');B.classList.toggle('wspr',p==='r');[sl,bl].forEach(b=>b.setAttribute('aria-expanded',p==='l'?'true':'false'));[sr,br].forEach(b=>b.setAttribute('aria-expanded',p==='r'?'true':'false'));veil();ARR.forEach(f=>f())};
+  const closeWin=()=>{if(!WIN)return;const {b,sh,f}=WIN;WIN=null;const h=$('wswh');if(h)h.remove();b.classList.remove('wswin');b.removeAttribute('role');if(sh)b.classList.add('shut');if(b.id==='blkend')flow.after($('ainote'));veil();try{(f||mb).focus({preventScroll:true})}catch(e){}};
+  const openWin=b=>{if(!b)return;if(WIN&&WIN.b===b)return;closeWin();pop(null);peek('');WIN={b,sh:b.classList.contains('shut'),f:document.activeElement};b.classList.remove('shut');if(b.id==='blkend')b.appendChild($('ainote'));const h=mk('div','wswh'),x=say(btn('×','sm'),'close this window');x.addEventListener('click',closeWin);h.append(x);b.insertBefore(h,b.firstChild);b.classList.add('wswin');b.setAttribute('role','dialog');b.scrollTop=0;veil();try{x.focus({preventScroll:true})}catch(e){}};
+  flow.appendChild(back);back.hidden=true;back.addEventListener('click',()=>{if(WIN)closeWin();else{pop(null);peek('')}});
+  mb.addEventListener('click',()=>pop(mbox,mb));ob.addEventListener('click',()=>pop($('ctlopts'),ob));ub0.addEventListener('click',()=>pop(ctl.querySelector('.mut'),ub0));pops.forEach(([b,m])=>b.addEventListener('click',()=>pop(m,b)));
+  tb.addEventListener('click',e=>{const m=e.target.closest('.wspop');if(m&&e.target.closest('button'))setTimeout(()=>pop(null),0)});
+  mbox.addEventListener('click',e=>{const b=e.target.closest('[data-w]'),a=e.target.closest('a');if(a){pop(null);return}if(!b)return;const w=b.dataset.w;pop(null);if(w==='@info'){const i=hdr.querySelector('a[href="#info"]');if(i)i.click()}else openWin($(w))});
+  [sl,sr,bl,br].forEach(b=>b.addEventListener('click',()=>peek(B.classList.contains('wsp'+b.dataset.p)?'':b.dataset.p)));[lx,rx].forEach(b=>b.addEventListener('click',()=>peek('')));
+  pins.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;ST[k]=ST[k]?0:1;keepS();peek('');WS.fit()}));
+  document.addEventListener('pointerdown',e=>{const t=e.target;if(!WS.on||!t.closest||t.closest('#ask,#toast,dialog,#ktip'))return;if(POP&&!t.closest('.open')&&!(POP.by&&POP.by.contains(t))&&t!==back)pop(null);if(!PH&&!t.closest('#blklib,#wsside,.wsstrip,section.ctl'))peek('')},true);
+  document.addEventListener('click',e=>{if(WIN&&e.target.closest&&e.target.closest('.wswin .btb')){e.preventDefault();e.stopPropagation();closeWin()}},true);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!WS.on||document.querySelector('dialog[open]'))return;const p=B.classList.contains('wspl')||B.classList.contains('wspr');if(!WIN&&!POP&&!p)return;e.preventDefault();e.stopPropagation();if(WIN)closeWin();else if(POP){const b=POP.by;pop(null);if(b)b.focus()}else peek('')},true);
+
+  // ── quelle fenêtre au milieu
+  const show=()=>{const sp=B.classList.contains('wssp');mid.dataset.win=ST.win;now.dataset.ed=ST.ed;tabs.querySelectorAll('[data-win]').forEach(b=>press(b,b.dataset.win===(sp?ST.ed:ST.win)));
+   if(ST.ed==='n'){const f=$('fretd');if(f&&!f.open)f.open=true;try{fretBoard();bassBoard()}catch(e){}}head();WS.pg();if(ST.ed==='v')try{dispatchEvent(new Event('resize'))}catch(e){}};
+  WS.win=w=>{if(w!=='s')ST.ed=w;ST.win=w;keepS();if(POP&&Object.values(BOX).includes(POP.el))pop(null);show();if(!B.classList.contains('wssp')&&WS.aim)WS.aim(w);setTimeout(size,0)};
+  WS.ed=k=>{ST.ed=k;if(ST.win!=='s')ST.win=k;keepS();show()};
+  tabs.addEventListener('click',e=>{const b=e.target.closest('[data-win]');if(b)WS.win(b.dataset.win)});
+  WS.lib=k=>{lib.dataset.lib=k;press(lg,k==='g');press(ld,k==='d');if(ST.lib!==k){ST.lib=k;keepS()}ARR.forEach(f=>f())};
+  lh.addEventListener('click',e=>{const b=e.target.closest('[data-lib]');if(b){WS.lib(b.dataset.lib);cols.scrollTop=0}});
+  // un seul groupe ouvert à la fois ; son titre ramène à la liste des groupes
+  [$('rifflib'),$('list')].forEach(box=>{const one=d=>box.querySelectorAll('details.grp[open]').forEach(x=>{if(x!==d)x.open=false});
+   box.addEventListener('toggle',e=>{const d=e.target;if(WS.on&&d.open&&d.matches('details.grp')){one(d);cols.scrollTop=0}},true);
+   new MutationObserver(()=>{const o=[...box.querySelectorAll('details.grp[open]')];if(WS.on&&o.length>1)one(o.find(x=>x.querySelector('.sel'))||o[0])}).observe(box,{childList:true})});
   lib.addEventListener('click',e=>{if(!WS.on||!e.target.closest)return;if(e.target.closest('.srow .song'))WS.ed('g');else if(e.target.closest('.row .pt'))WS.ed('d')});
-  // glisser de la bibliothèque à la ligne de temps, à la souris ; un simple clic garde son sens
+
+  // ── les hauteurs
+  function size(){if(!WS.on)return;const sp=!PH&&mid.clientHeight>=(isC()&&!B.classList.contains('wsr')?680:600);if(B.classList.contains('wssp')!==sp){B.classList.toggle('wssp',sp);show()}
+   const H=mid.clientHeight,n=Math.max(1,WS.lines?WS.lines():1),t=(isC()?tb.offsetHeight:0)||36,lft=$('cpleft').offsetHeight,room=PH?H-tabs.offsetHeight-t-lft-58-190:sp?H*.52-t-62-(B.classList.contains('wsr')?0:96):H-tabs.offsetHeight-t-70-(B.classList.contains('wsr')?0:96);
+   mid.style.setProperty('--wslh',Math.round(Math.max(PH?30:26,Math.min(PH?42:44,room/n)))+'px');
+   if(WS.kspan&&ST.ed==='k'&&!$('kgbody').hidden){const h=$('kgw').clientHeight;if(h>0)WS.kspan((h-18)/25>=(PH?24:13)?25:13)}ARR.forEach(f=>f())}
+  let SZ=0;WS.size=()=>{if(!SZ)SZ=requestAnimationFrame(()=>{SZ=0;size()})};
+  WS.au=()=>{if($('au').parentNode!==$('cpau'))$('cpau').appendChild($('au'))};
+  WS.fit=()=>{if(FIT)return;FIT=true;try{const m=B.dataset.mode,on=m!=='now',was=WS.on;WS.on=on;PH=on&&innerWidth<820;const str=on&&!PH&&innerWidth<1240,c=(k,v)=>B.classList.toggle(k,!!v);
+    c('ws',on);c('wsph',PH);c('wsstr',str);c('wsrd',on&&m==='ready');c('wsl',on&&!PH&&!str&&ST.l);c('wsr',on&&!PH&&!str&&ST.r&&m==='compose');c('wsup',on&&!PH&&(str||!ST.l));c('wsur',on&&!PH&&(str||!ST.r));
+    pins.forEach(b=>{const v=!!ST[b.dataset.p];b.setAttribute('aria-pressed',v?'true':'false');say(b,v?'pinned: the panel stays open. press to fold it':'pin the panel: it stays open')});
+    if(on){closeWin();[lib,now,song,mix].forEach(b=>b.classList.remove('shut'));if(ws.parentNode!==flow)flow.appendChild(ws);if(ctl.nextElementSibling!==$('prhi')&&$('prhi').parentNode!==flow)ctl.after($('prhi'));
+     [lib,side].forEach(e=>{if(e.parentNode!==ws)ws.appendChild(e)});[$('cpleft'),song,mix,tabs,now].forEach(e=>{if(e&&e.parentNode!==mid)mid.appendChild(e)});if(thr.parentNode!==mbox)mbox.append(thr);if(GPP!==1){GPP=1;GPAGE=0;ggDraw()}
+     tabs.querySelector('[data-win="s"]').textContent=m==='ready'?'mix':'song';{const t=cp.querySelector('.mxtempo'),[b,box]=pops[2];if(PH){if(t.parentNode!==box)box.prepend(t)}else if(t.parentNode!==tb)tb.prepend(t);b.textContent=PH?'song ▾':'file ▾'}WS.lib(ST.lib);if(!was)scrollTo(0,0)}
+    else{pop(null);peek('');closeWin();if(thr.parentNode===mbox)hdr.insertBefore(thr,$('kmq'));B.classList.remove('wssp');pageCss();ws.remove();B.appendChild(side)}
+    if(on){WS.au();show();size();try{WS.redraw&&WS.redraw()}catch(e){console.error(e)}size()}}catch(e){console.error(e)}finally{FIT=false}};
+  const lay0=blLayout;let LM='';blLayout=m=>{lay0(m);WS.fit();const k=B.dataset.mode+(B.dataset.xp||'');if(k!==LM){LM=k;pop(null);peek(PH&&B.dataset.mode==='ready'?'l':'')}};
+  const see0=blSee;blSee=el=>{if(!WS.on||!el||!el.closest){see0(el);return}const w=el.closest('#gg')?'g':el.closest('#fretd')?'n':el.closest('#kg')?'k':el.closest('#dred')?'d':el.closest('#cpau')?'v':el.closest('#cpsec,#mixsec')?'s':'';
+   if(w){if(w==='s'&&B.classList.contains('wssp'))return;if((w==='s'?ST.win:ST.ed)!==w||ST.win!==w)WS.win(w);if(PH)peek('');return}
+   if(el.closest('#blklib')){if(!B.classList.contains('wsl'))peek('l');return}const b=el.closest('#flow>.blk');if(b&&b!==ctl)openWin(b)};
+  WS.to=el=>{if(!el.closest)return 0;if(el.closest('.libcols,#mxparts,#wssel'))return 2;return el.closest('dialog,.wswin')?0:1};
+  let RT=0;addEventListener('resize',()=>{if(FIT||!WS.on)return;clearTimeout(RT);RT=setTimeout(()=>{const ph=innerWidth<820,str=!ph&&innerWidth<1240;if(ph!==PH||str!==B.classList.contains('wsstr')){pop(null);peek('');WS.fit()}else{WS.pg();size()}},90)});
+  addEventListener('scroll',()=>{if(WS.on&&scrollY)scrollTo(0,0)},{passive:true});
+
+  // ── glisser de la bibliothèque à la ligne de temps, à la souris ; un simple clic garde son sens
   let DG=null,DGE=0;const what=r=>{const a=r.querySelector('[data-addr]'),d=r.querySelector('[data-add]');if(a){const z=SONGS[+a.dataset.addr];return z?{k:'g',ref:z.user||z.name,n:z.t1||z.name}:null}return d?{k:'d',ref:P[+d.dataset.add][0],n:PNAME(P[+d.dataset.add][0])}:null};
   const clr=()=>{document.querySelectorAll('.wsgh').forEach(x=>x.remove());document.querySelectorAll('.wsdrop').forEach(x=>x.classList.remove('wsdrop'))};
   const at=(x,y)=>{const el=document.elementFromPoint(x,y),l=el&&el.closest('#cptracks .tzl');return l?{l,i:+l.dataset.i,bar:Math.max(0,Math.min(255,Math.floor((x-l.getBoundingClientRect().left)/WS.px())))}:{el}};
   const stopD=()=>{clr();const g=$('wsdrag');if(g)g.remove();B.classList.remove('wsdg');DG=null};
-  lib.addEventListener('pointerdown',e=>{if(!WS.on||e.pointerType!=='mouse'||e.button)return;const r=e.target.closest('.srow,.row');if(!r||e.target.closest('.acts'))return;const w=what(r);if(w)DG={w,x:e.clientX,y:e.clientY,go:false}});
-  document.addEventListener('pointermove',e=>{if(!DG)return;if(!(e.buttons&1)){stopD();return}if(!DG.go){if(Math.hypot(e.clientX-DG.x,e.clientY-DG.y)<8)return;DG.go=true;const g=mk('div','wsdrag');g.textContent=DG.w.n;B.appendChild(g);B.classList.add('wsdg');peek('')}
+  lib.addEventListener('pointerdown',e=>{if(!WS.on||!isC()||e.pointerType!=='mouse'||e.button)return;const r=e.target.closest('.srow,.row');if(!r||e.target.closest('.acts'))return;const w=what(r);if(w)DG={w,x:e.clientX,y:e.clientY,go:false}});
+  document.addEventListener('pointermove',e=>{if(!DG)return;if(!(e.buttons&1)){stopD();return}if(!DG.go){if(Math.hypot(e.clientX-DG.x,e.clientY-DG.y)<8)return;DG.go=true;const g=mk('div','wsdrag');g.textContent=DG.w.n;B.appendChild(g);B.classList.add('wsdg');peek('');if(!B.classList.contains('wssp')&&ST.win!=='s')WS.win('s')}
    e.preventDefault();const g=$('wsdrag');g.style.transform='translate('+(e.clientX+12)+'px,'+(e.clientY+12)+'px)';clr();const z=at(e.clientX,e.clientY);if(z.l&&WS.lane(DG.w.k,DG.w.ref,z.i).ok&&!WS.taken(z.i,z.bar)){z.l.classList.add('wsdrop');const h=mk('i','','wsgh');h.style.left=z.bar*WS.px()+'px';h.style.width=Math.max(22,WS.px())+'px';z.l.appendChild(h)}});
   document.addEventListener('pointerup',e=>{if(!DG)return;const d=DG;stopD();if(!d.go)return;DGE=performance.now();const z=at(e.clientX,e.clientY);if(z.l)WS.drop(d.w.k,d.w.ref,z.i,z.bar);else if(z.el&&z.el.closest('#cptracks')&&!$('tzscroll')&&libAdd)libAdd(d.w.k,d.w.ref)});
   document.addEventListener('pointercancel',stopD);document.addEventListener('click',e=>{if(performance.now()-DGE<250){DGE=0;e.preventDefault();e.stopPropagation()}},true);
   lib.addEventListener('dragstart',e=>e.preventDefault());
-  WS.fit()}catch(e){console.error(e)}
+  WS.fit();LM=B.dataset.mode+(B.dataset.xp||'')}catch(e){console.error(e)}
  const kb=$('kbon');kb.checked=KBON;kb.addEventListener('change',()=>{KBON=kb.checked;try{localStorage.setItem('bl_kb',KBON?'1':'0')}catch(e){}});
  // sur téléphone, « bigger boxes » agrandit les cases des deux grilles (la mesure défile alors sur le côté) ; le choix est gardé
  let BIG=false;try{BIG=localStorage.getItem('bl_big')==='1'}catch(e){}
