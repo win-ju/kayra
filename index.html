@@ -969,7 +969,7 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
   <p class="srer" id="sxer" aria-live="polite"></p>
   <div class="tiprow"><button class="play" id="sxgo">open my mail</button><button class="sm" data-sxno>close</button></div>
   </div>
-  <div id="sxafter" hidden><p id="sxsay" aria-live="polite">Your mail opens with this text. <b>Add your recording to it</b>, then press send there: wav or mp3, up to 20 MB, or a link for a bigger one. This page sends nothing by itself. No mail? Copy everything and send it to winju.contact@gmail.com.</p><textarea id="sxtext" readonly rows="9" aria-label="everything, to copy"></textarea><div class="tiprow"><button class="play" id="sxcopy">copy everything</button><button class="sm" id="sxback">back</button><button class="sm" data-sxno>close</button></div></div>
+  <div id="sxafter" hidden><p id="sxsay" aria-live="polite">Your mail opens with this text. <b>Add your recording to it</b>, then press send there. Audio files only: wav, mp3 or m4a, up to 20 MB, or a link for a bigger one. This page sends nothing by itself. No mail? Copy everything and send it to winju.contact@gmail.com.</p><textarea id="sxtext" readonly rows="9" aria-label="everything, to copy"></textarea><div class="tiprow"><button class="play" id="sxcopy">copy everything</button><button class="sm" id="sxback">back</button><button class="sm" data-sxno>close</button></div></div>
 </dialog>
 <dialog id="midlg" aria-labelledby="midh">
   <h2 id="midh">open a midi file</h2>
@@ -1867,6 +1867,15 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 <script>
 // ── the address of this page. “share kayra” and the tip line in downloaded files use it: change it here, nowhere else.
 const KAYRA_URL='https://kayra.win-ju.com/';
+// ── pub62: the page locks itself. This script is already running; from here on no other script can, and nothing can be sent anywhere else.
+const LOCK=(()=>{try{const L=location,H=L.hostname,own=new URL(KAYRA_URL).hostname,me=H===own;if(!me&&H!=='localhost'&&H!=='127.0.0.1')return 0;
+ // another site shows this page inside its own: only a link stays. win-ju.com may.
+ if(me&&self!==top){let ok=false;try{ok=/(^|\.)win-ju\.com$/.test(new URL(document.referrer).hostname)}catch(e){}
+  if(!ok){const a=document.createElement('a');a.href=KAYRA_URL;a.target='_top';a.textContent='open kayra at '+own;a.style.cssText='display:block;padding:24px;font:18px sans-serif;color:inherit';document.body.replaceChildren(a);return 2}}
+ // http: go to https, unless songs were saved at the http address (the browser keeps the two apart)
+ if(me&&L.protocol==='http:'&&self===top){let kept=false;try{kept=!!(localStorage.getItem('bl_songs')||localStorage.getItem('bl_cp1')||localStorage.getItem('bl_pubmix2'))}catch(e){}if(!kept){L.replace('https:'+L.href.slice(5));return 3}}
+ const m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'";document.head.appendChild(m);return 1}catch(e){console.error(e);return 0}})();
+if(LOCK>1)throw new Error(LOCK===2?'kayra is inside another page':'kayra is going to https');
 
 {
 const CH=['kick','snare','rim','hat','hatO','ride','crash','tomL','tomR','base'];
@@ -2490,6 +2499,7 @@ const GT={},GTP={
  sombre:{g1:3,cv:24,tight:[700,3],body:[420,2.5],thump:[130,5],pres:[1700,2],cab1:[3900,1],cab2:4600,sd:.1,o:.3,hd:.3,lc:3200,csd:.45,co:.6,hc:.7,dl:.22,nd:4600,nc:1700,oct:.14,pk:.14,fe:3600,nas:1.5,ccv:3,ch:.3},
  noir:{g1:3.6,cv:30,tight:[600,3],body:[350,4],thump:[120,6],pres:[1300,2],cab1:[3000,1.1],cab2:3600,sd:.08,o:.28,hd:.42,lc:2700,csd:.35,co:.64,hc:.9,dl:.3,nd:3600,nc:1400,oct:.22,pk:.1,fe:2900,nas:1,ccv:4,ch:.35}};
 let GTN='sombre',GTV=GTP.sombre,GPK=50,GBR=50,GTNU=false;try{GTNU=localStorage.getItem('bl_gtnu')==='1'}catch(e){}
+Object.setPrototypeOf(GTP,null);Object.setPrototypeOf(KITS,null);
 const gtnEff=()=>{try{if(!GTNU&&song!==null&&SONGS[song]&&SONGS[song].gtn)return SONGS[song].gtn}catch(e){}return GTN};
 try{const k=JSON.parse(localStorage.getItem('bl_gk')||'{}');if(k.p>=0&&k.p<=100)GPK=+k.p;if(k.b>=0&&k.b<=100)GBR=+k.b}catch(e){}
 function gtrV(){const b=GTP[gtnEff()]||GTP.sombre;GTV=Object.assign({},b);if(b.fe>0){GTV.pk=b.pk*GPK/50;GTV.fe=b.nc+(b.fe-b.nc)*GBR/50;GTV.lc=b.lc*(.7+.6*GBR/100)}}
@@ -3864,6 +3874,7 @@ function grpBox(id,title,n,inner,open,cls){return `<details class="grp" data-gid
 document.addEventListener('toggle',e=>{const dt=e.target;if(!dt||!dt.matches||!dt.matches('details.grp'))return;const op=grpOpen();if(dt.open)op.add(dt.dataset.gid);else op.delete(dt.dataset.gid);try{localStorage.setItem('bl_open',JSON.stringify([...op]))}catch(x){}},true);
 function renderSongs(){const op=grpOpen();const mk=(gs,one,many)=>gs.map(g=>{let n=0;const it=SONGS.map((s,i)=>{if(s.g!==g||(s.genre&&s.genre!==GENRE))return'';n++;return `<div class="srow${song===i?' sel':''}"><button class="song${song===i?' sel':''}" data-song="${i}"><b>${s.t1||s.name}</b><i>${s.t2||''}</i><i>${s.desc}</i>${s.user&&rdyU(gUser(s.user))?'<i class="stay">from a ready riff · stays in kayra</i>':''}</button><span class="acts"><button class="add" data-addr="${i}" aria-label="add ${s.t1||s.name} to what you are building">+</button>${s.user?`<button class="del" data-delr="${i}" aria-label="delete ${s.t1||s.name}">✕</button>`:''}<button class="toc" data-tocr="${i}" aria-label="send ${s.t1||s.name} to my songs">→ my songs</button></span></div>`}).join('');return n?grpBox('s:'+g,g.replace('riffs · ',''),n+' '+(g==='riffs · bass lines'?(n>1?'lines':'line'):(n>1?many:one)),it+(g==='riffs · my riffs'?'<div class="gact"><button class="sm" data-delall="r">delete all my riffs</button></div>':''),op.has('s:'+g)||(song!==null&&SONGS[song].g===g),'songs'):''}).join('');
   $('songs').innerHTML=mk(SG,'morceau','morceaux');const L=$('rifflib');if(L)L.innerHTML=mk(LIBG,'riff','riffs')}
+function xEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
 const LAB=l=>{try{const z=song!==null?SONGS[song]:null;return(z&&z.lab&&z.lab[l])||l}catch(e){return l}};
 function secText(){if(song===null||!chain[ci]||!chain[ci].label){$('sec').textContent='';$('ly').textContent='';return}const c=chain[ci];const st=c.riff!==null?(P[c.k][0]==='_SUS'?' · riff alone':' · riff + drums'):(SONGS[song].secs.some(x=>x[4]!=null)?' · drums alone':'');$('sec').textContent=LAB(c.label)+' · bar '+(c.off+barCount+1)+' of '+c.len+st;lyText()}
 function lyText(){try{melPanel()}catch(e){}const el=$('ly');el.textContent='';if(song===null||!chain[ci])return;const S=SONGS[song].secs,sid=chain[ci].sid,cur=S[sid]&&S[sid][7];if(!S.some(x=>x[7]))return;
@@ -3957,7 +3968,7 @@ function tlPos(){if(!chain[ci])return[0,0];if(song!==null)return[chain[ci].sid,c
 function tlTarget(pi,b){if(song!==null){for(let i=0;i<chain.length;i++){const c=chain[i];if(c.sid===pi&&b>=c.off&&b<c.off+c.bars)return{ci:i,bc:b-c.off}}return{ci:0,bc:0}}const i=Math.min(pi,chain.length-1);return{ci:i,bc:Math.min(b,chain[i].bars-1)}}
 function tlDraw(){try{if(pnMap)pnMap()}catch(e){}const ps=tlParts();$('tlwrap').style.display=ps&&!(song!==null&&SONGS[song]&&SONGS[song].cp)?'':'none';if(!ps)return;
   const [pi,b]=playing?tlPos():(tlSel?[tlSel.pi,tlSel.b]:[-1,0]);
-  $('tl').innerHTML=ps.map((p,i)=>`<button data-tl="${i}" style="flex:${p.bars} 1 0" title="${LAB(p.label)} · ${p.bars} bars" class="${i===pi?'cur':''}"><span style="width:${i===pi?Math.round(100*b/p.bars):(i<pi?100:0)}%"></span><em>${LAB(p.label)}</em></button>`).join('')}
+  $('tl').innerHTML=ps.map((p,i)=>`<button data-tl="${i}" style="flex:${p.bars} 1 0" title="${xEsc(LAB(p.label))} · ${p.bars} bars" class="${i===pi?'cur':''}"><span style="width:${i===pi?Math.round(100*b/p.bars):(i<pi?100:0)}%"></span><em>${xEsc(LAB(p.label))}</em></button>`).join('')}
 function seekTo(pi,b){const t=tlTarget(pi,b);seekReq=t;if(playing){stop();start()}else{RES=null;tlSel={pi,b};tlDraw();resShow()}}
 function absNow(){const ps=tlParts(),[pi,b]=tlPos();let a=b;for(let i=0;i<pi;i++)a+=ps[i].bars;return a}
 function absTo(a){const ps=tlParts();for(let i=0;i<ps.length;i++){if(a<ps[i].bars)return[i,a];a-=ps[i].bars}return[0,0]}
@@ -4601,7 +4612,7 @@ try{(function(){
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const grp=(arr,sel,none)=>{const fs=[...new Set(arr.map(x=>x.f))];return `<option value="">${none}</option>`+fs.map(f=>`<optgroup label="${esc(f)}">`+arr.filter(x=>x.f===f).map(x=>`<option value="${esc(x.n)}"${x.n===sel?' selected':''}>${esc(x.l)}</option>`).join('')+'</optgroup>').join('')};
  let MX={b:120,p:[]};
- const clean=t=>String(t==null?'':t).replace(/[\u0000-\u001f<>]/g,'').slice(0,24);
+ const clean=t=>String(t==null?'':t).replace(/[\u0000-\u001f<>]/g,'').replace(/"/g,'”').replace(/`/g,'’').slice(0,24);
  const ok=m=>m&&Array.isArray(m.p)&&m.p.length<=64;
  // motifs à soi dans un lien : identifiant tiré du contenu, jamais d'écrasement d'un motif local
  const h32=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
