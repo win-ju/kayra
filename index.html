@@ -382,7 +382,7 @@ section.ctl .tog{gap:6px}section.ctl .bpm input[type=range]{min-width:56px}@medi
 /* pub48 : le merci, sur le modèle de la fenêtre du pourboire */
 #thxdlg{border:1px solid #000;border-radius:6px;padding:22px 24px 20px;max-width:min(420px,92vw);box-sizing:border-box;background:#fff;color:#000;text-align:center}
 #thxdlg::backdrop{background:rgba(0,0,0,.5)}
-#thxdlg h2{margin:8px 0 16px;font-size:34px}
+#thxdlg h2{margin:8px 0 16px;font-size:34px;line-height:1.1;text-wrap:balance}
 #thxdlg .tiprow{justify-content:center;margin:0}
 </style>
 <style id="ktips">
@@ -1639,7 +1639,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
   <p class="empty">To hear a click in time with a riff or with your mix, tick “click with the music” next to the play button. It has the same volume as this metronome.</p>
   </div>
   <div id="soutien"><h2>please tip me</h2>
-  <p class="tlead">I am an artist and Kayra comes out of my studio. Pick a card, you pay once.</p>
+  <p class="tlead"><b style="display:block">Tired of the dark side? Tip and see the light.</b> I am an artist and Kayra comes out of my studio. Pick a card, you pay once.</p>
   <div class="tcards" id="tcards"><button type="button" class="tcard" data-i="0" aria-pressed="false"><span class="tcin"><span class="tcp">3 €</span><span class="tci"><img src="cards/robot-drums.png" width="520" height="517" alt="" loading="lazy" decoding="async"></span><span class="tcl">a coffee</span></span></button><button type="button" class="tcard" data-i="1" aria-pressed="false"><span class="tcin"><span class="tcp">5 €</span><span class="tci"><img src="cards/spiculum-murex.png" width="520" height="779" alt="" loading="lazy" decoding="async"></span><span class="tcl">a pack of picks</span></span></button><button type="button" class="tcard" data-i="2" aria-pressed="false"><span class="tcin"><span class="tcp">10 €</span><span class="tci"><img src="cards/fantome-hands.png" width="520" height="550" alt="" loading="lazy" decoding="async"></span><span class="tcl">a set of strings</span></span></button><button type="button" class="tcard" data-i="3" aria-pressed="true"><span class="tcin"><span class="tcp">25 €</span><span class="tci"><img src="cards/guard-dog.png" width="505" height="780" alt="" loading="lazy" decoding="async"></span><span class="tcl">a robot motor</span></span></button><button type="button" class="tcard" data-i="4" aria-pressed="false"><span class="tcin"><span class="tcp">50 €</span><span class="tci"><img src="cards/spine.png" width="244" height="780" alt="" loading="lazy" decoding="async"></span><span class="tcl">one hour of freelance work</span></span></button><button type="button" class="tcard" data-i="5" aria-pressed="false"><span class="tcin"><span class="tcp">? €</span><span class="tci"><img src="cards/aigu-heart.png" width="428" height="780" alt="" loading="lazy" decoding="async"></span><span class="tcl">any amount</span></span></button></div>
   <div class="tpay"><p id="tline" aria-live="polite">One motor for my robots. I use more than 100.</p><div class="tbtns"><a class="tip" id="tpp" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=winju.contact%40gmail.com&amp;item_name=Support%20for%20Winju%27s%20work&amp;currency_code=EUR&amp;no_shipping=1&amp;charset=utf-8&amp;amount=25.00" target="_blank" rel="noopener">PayPal · 25 €</a><a class="tip alt" id="tsu" href="https://pay.sumup.com/r/s/QT9JGN82" target="_blank" rel="noopener">bank card · 25 €</a></div></div>
   <div class="treg"><div><h3>or do you want to be my regular supporter?</h3><p>Forget the monthly subscription. Share Kayra with people who play, film yourself with it now and then and tag @vvvwinjuvvv. That would be super &lt;3</p></div><button type="button" id="tshare">share kayra</button></div>
@@ -1855,7 +1855,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 <dialog id="iosdlg" aria-label="saved in your browser"><p id="iosp">Your riffs and songs are saved in your own browser. If you clear your browser data they are gone, and on iPhone Safari can delete them after a week without a visit. Save what you want to keep as a file.</p><button class="sm" id="iosok" type="button">ok</button></dialog>
 <dialog id="thxdlg" aria-labelledby="thxh">
   <div class="tipcat"><img src="cats/kayra.jpg" width="720" height="720" alt="Kayra, a white and tabby cat with green eyes, standing on a shoulder"><span class="tipcap">Kayra, 2022</span></div>
-  <h2 id="thxh">thank you &lt;3</h2>
+  <h2 id="thxh">you have seen the light &lt;3</h2>
   <div class="tiprow"><button class="sm" id="thxok" type="button">close</button></div>
 </dialog>
 <input type="file" id="kfile" accept=".json,application/json" tabindex="-1" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
