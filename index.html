@@ -874,7 +874,10 @@ body.wsph #ws .tzst :is(.sm,.tznum){height:34px;min-height:0}
 body.wsph #ws #cptracks>.tzins .cps>.sm{height:34px}
 body.wsph[data-mode="compose"]:not([data-xp]) #ws #slb{padding-bottom:4px}
 
-.ecr{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}#ctlopts .ecr{margin-left:8px}</style>
+.ecr{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}#ctlopts .ecr{margin-left:8px}
+.tzb.ms{background:#000;color:#fff}.tzb.ms.drag{box-shadow:0 2px 0 #000}.tzmq{position:absolute;z-index:3;border:1.5px dashed #000;background:rgba(0,0,0,.09);pointer-events:none;box-sizing:border-box}
+#mssel.on{background:#000;color:#fff}.msn{font-size:17px}
+</style>
 </head>
 <body data-mode="now">
 <style>
@@ -934,7 +937,7 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
 </style>
 <dialog id="srdlg" aria-labelledby="srh">
   <h2 id="srh">send your riff</h2>
-  <p class="srtop">Kayra Max does not exist yet: I am building its library now, only with riffs from real people. Other musicians will rehearse with yours inside the program; they cannot download or export it. As long as it is in there, Max is free for you.</p>
+  <p class="srtop">Kayra Max does not exist yet: I am building its library now, only with riffs from real people. There is a selection: I choose what goes in. Other musicians will rehearse with yours inside the program; they cannot download or export it. If I choose it, Max is free for you as long as it stays in there.</p>
   <p class="srwhat" id="srwhat"></p>
   <p class="srl" id="srshl">its shelf</p>
   <div class="srshelf" id="srshelf" role="group" aria-labelledby="srshl"><button type="button" class="sm" data-v="metal" aria-pressed="false">metal</button><button type="button" class="sm" data-v="punk" aria-pressed="false">punk</button><button type="button" class="sm" data-v="rock" aria-pressed="false">rock</button><button type="button" class="sm" data-v="funk" aria-pressed="false">funk</button><button type="button" class="sm" data-v="blues" aria-pressed="false">blues</button><button type="button" class="sm" data-v="jazz" aria-pressed="false">jazz</button><button type="button" class="sm" data-v="dub" aria-pressed="false">dub</button><button type="button" class="sm" data-v="not sure" aria-pressed="false">not sure</button></div>
@@ -950,15 +953,19 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
 </dialog>
 <dialog id="sxdlg" aria-labelledby="sxh">
   <h2 id="sxh">send a recording to kayra max</h2>
-  <div id="sxform">
-  <p class="srtop">Kayra Max does not exist yet: I am building its library now, only with riffs and sounds from real people. Other musicians will rehearse with yours inside the program; they cannot download or export it. As long as it is in there, Max is free for you. A phone recording is fine to start.</p>
+  <div id="sxboard">
+  <p class="srtop">Kayra Max does not exist yet: I am building its library now, starting with 50 riffs from real people. There is a selection: I choose what goes in. <b>An empty box is a riff I still need.</b> Tap a style to send one.</p>
+  <div id="kmx"></div>
+  <div class="tiprow"><button type="button" class="sm" data-kv="a sound of my instrument">a sound of my instrument</button><button type="button" class="sm" data-kv="something else">something else</button><button class="sm" data-sxno>close</button><span class="kmn" id="kmxn"></span></div>
+  </div>
+  <div id="sxform" hidden>
+  <p class="srtop">Other musicians will rehearse with yours inside the program; they cannot download or export it. If I choose it, your name goes next to it<span class="sxr"> and Max is free for you as long as it stays in there</span>. A phone recording is fine to start.</p>
   <div class="sxc"><div>
-  <p class="srl" id="sxwl">what is it</p>
-  <div id="sxwhat" role="group" aria-labelledby="sxwl"><button type="button" class="sm" data-v="a riff" aria-pressed="false">a riff</button><button type="button" class="sm" data-v="a sound of my instrument" aria-pressed="false">a sound of my instrument</button><button type="button" class="sm" data-v="something else" aria-pressed="false">something else</button></div>
-  <label class="srl" for="sxin">instrument, style, tempo</label><input type="text" id="sxin" maxlength="90" placeholder="electric guitar, rainy doom, 60 bpm" autocomplete="off">
+  <p class="srl sxfor"><b id="sxfor"></b> <button type="button" class="sm" id="sxchg">change</button></p>
+  <label class="srl" for="sxin">instrument, tempo</label><input type="text" id="sxin" maxlength="90" placeholder="electric guitar, 60 bpm" autocomplete="off">
   <label class="srl" for="sxname">name shown next to it</label><input type="text" id="sxname" maxlength="40" autocomplete="off">
   <label class="srl" for="sxlink">your link, if you want one</label><input type="text" id="sxlink" maxlength="120" placeholder="instagram, bandcamp" autocomplete="off">
-  </div><div class="srcks"><label class="srck"><input type="checkbox" class="sxk"><span>I played and recorded it myself, without AI</span></label><label class="srck"><input type="checkbox" class="sxk"><span>It comes from no existing song, no sample pack and no ready riff of Kayra</span></label><label class="srck"><input type="checkbox" class="sxk"><span>Kayra Max can play and show it online for as long as I leave it there. Other people can rehearse with it and change it inside the program, but not download or export it. It stays mine. If I take it out or delete my account, my free Max ends too</span></label><label class="srck"><input type="checkbox" class="sxk"><span>I am not a member of Sabam or another authors' society</span></label></div></div>
+  </div><div class="srcks"><label class="srck"><input type="checkbox" class="sxk"><span>I played and recorded it myself, without AI</span></label><label class="srck"><input type="checkbox" class="sxk"><span>It comes from no existing song, no sample pack and no ready riff of Kayra</span></label><label class="srck"><input type="checkbox" class="sxk"><span>Kayra Max can play and show it online for as long as I leave it there. Other people can rehearse with it and change it inside the program, but not download or export it. It stays mine.<span class="sxr"> If I take it out or delete my account, my free Max ends too</span></span></label><label class="srck"><input type="checkbox" class="sxk"><span>I am not a member of Sabam or another authors' society</span></label></div></div>
   <p class="srer" id="sxer" aria-live="polite"></p>
   <div class="tiprow"><button class="play" id="sxgo">open my mail</button><button class="sm" data-sxno>close</button></div>
   </div>
@@ -1597,7 +1604,11 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
  .grid.big .bar{position:sticky;left:0;width:max-content}
  .ggrid.big .gz,.ggrid.big .bz{height:32px;font-size:13px}}
 
-#sxdlg{width:min(780px,94vw);max-height:96vh}#sxform[hidden],#sxafter[hidden]{display:none}
+#sxdlg{width:min(780px,94vw);max-height:96vh}#sxboard[hidden],#sxform[hidden],#sxafter[hidden],#sxdlg .sxr[hidden]{display:none}
+#kmx{border-top:1px solid #000;margin:4px 0 0}.kmr{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:5px 0}.kmr>b{flex:0 0 74px;font:400 21px/1 Trickster,'Happy Times',Georgia,serif}.kmr>span{display:flex;flex-wrap:wrap;gap:6px}
+.kmc{display:inline-flex!important;align-items:center;gap:9px}.kmc i{display:inline-flex;gap:3px}.kmc u{width:11px;height:15px;border:1.3px solid #000;border-radius:2px;box-sizing:border-box}.kmc u.on{background:#000}.kmc:hover:not(:disabled){background:#000;color:#fff}.kmc:hover:not(:disabled) u{border-color:#fff}.kmc:hover:not(:disabled) u.on{background:#fff}.kmc:disabled{opacity:.55}
+#sxboard .kmn{margin-left:auto;font-weight:700}#sxdlg .sxfor{color:#000;margin-top:2px}.sxfor .sm{margin-left:6px}
+@media(max-width:700px){.kmr{display:contents}.kmr>b{display:none}.kmr>span{display:contents}#kmx{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0}.kmc{flex:1 1 auto;justify-content:space-between;padding:0 8px!important;gap:6px;min-height:38px!important;font-size:14px!important}.kmc u{width:9px;height:13px}#sxboard .tiprow .sm{min-height:38px;padding:0 8px;font-size:14px}#sxboard .kmn{order:-1;flex:1 0 100%;margin:0}}
 #sxform .sxc{display:grid;grid-template-columns:1fr 1.1fr;gap:4px 28px}#sxwhat{display:flex;flex-wrap:wrap;gap:6px}#sxwhat .sm[aria-pressed=true]{background:#000;color:#fff}
 #sxdlg .srcks{margin-top:8px}#sxdlg .srl:first-child{margin-top:4px}
 @media(max-width:700px){#sxdlg[data-st='1'] .srcks,#sxdlg[data-st='2'] .sxc>div:first-child{display:none}#sxdlg{padding:14px 14px 12px}#sxform .sxc{grid-template-columns:1fr}#sxdlg h2{font-size:25px}#sxdlg .srtop{margin:4px 0 6px;font-size:14px;line-height:1.3}#sxdlg .srl{margin:7px 0 3px;font-size:14px}#sxdlg input[type=text]{padding:5px 8px;font-size:16px}#sxdlg .srcks{margin-top:4px}#sxdlg .srck{font-size:13px;line-height:1.25;margin:4px 0}#sxdlg .tiprow{margin-top:8px}}
@@ -1636,7 +1647,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
   <div id="maxsec"><h2>what is kayra max?</h2>
   <p class="maxlead">It does not exist yet: I am building its library now. It comes later and it will cost money. I say it now so you know from the start. Everything you have in Kayra today stays free.</p>
   <div class="maxcols"><div><h3>Kayra</h3><p class="maxsub">free, always</p><p>The riffs and drums you hear today. They were made with AI, directed and tested by me.</p><p>Play now, the grids, the loops, the metronome.</p><p>Your own riffs and songs, saved in your browser.</p></div><div><h3>Kayra Max</h3><p class="maxsub">later, about 5 € a month</p><p>Only riffs written by real musicians, with their names next to them. You rehearse with them inside the program; they cannot be downloaded or exported.</p><p>Your songs on your phone and your computer, shared with your band.</p><p>The money pays for the riffs, the server and my time.</p></div></div>
-  <div class="sxrow"><p class="maxend">It opens when 50 riffs from real people are in it.</p><button type="button" class="play" data-sx>send a recording to kayra max</button></div>
+  <div class="sxrow"><p class="maxend">It opens when 50 riffs from real people are in it. <b class="kmn"></b></p><button type="button" class="play" data-sx>send a recording to kayra max</button></div>
   </div>
   <p class="free" style="margin:0">Something missing, broken or wished for? <a class="tip alt" href="mailto:winju.contact@gmail.com?subject=kayra%20%E2%80%94%20feedback%20and%20wishes">feedback &amp; wishes</a></p>
   <p class="note">Sounds: VSCO 2 Community Edition, the Versilian Community Sample Library, Virtuosity Drums and Karoryfer Samples, all CC0. Typefaces: Trickster by Jean-Baptiste Morizot and Happy Times at the IKOB by Lucas Le Bihan, both published by Velvetyne under the SIL Open Font License. The 8-bit theme uses Press Start 2P by CodeMan38, under the same licence; the faces and shapes of the themes are drawn for this page or are the emoji of your device; the cat is Kayra, the cat of the win-ju.com shop: it sleeps beside the title whatever the theme, fills the “istanbul” theme, and its meows are Kayra’s own voice, from a recording. A page by <a href="https://www.win-ju.com" style="color:inherit">win-ju.com</a>.</p>
@@ -1671,6 +1682,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
     <li><kbd>ctrl</kbd> <kbd>z</kbd>, or <kbd>⌘</kbd> <kbd>z</kbd>: undo the last change in what is on screen</li>
     <li><kbd>h</kbd> this help</li>
     <li class="np"><b>guitar and bass: use the number pad.</b> In their grids a number writes the fret at once, two digits in a row for 10 to 24 · <kbd>enter</kbd> ticks · the arrows move · num lock on</li>
+    <li>in the timeline: <kbd>shift</kbd> + click, or a frame drawn with the mouse, selects several blocks · <kbd>ctrl</kbd> <kbd>a</kbd> all of them · <kbd>←</kbd> <kbd>→</kbd> move them · <kbd>delete</kbd> remove · <kbd>esc</kbd> done</li>
     <li>in a grid: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>space</kbd> tick · <kbd>0</kbd>–<kbd>9</kbd> fret · <kbd>delete</kbd> remove</li>
   </ul>
   <label class="tog"><input type="checkbox" id="kbon" checked> single-key shortcuts (untick if they get in the way of your screen reader or your typing)</label></div>
@@ -1817,7 +1829,7 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 
 <article id="i-song"><h3 tabindex="-1">your song: lines and blocks</h3>
 <p>Under “my songs” each instrument has its own line: drums, guitars, a bass, keys. A block is one riff or one pattern on a line: it starts at a bar and lasts a number of bars. A block longer than its riff plays the riff again from its start, a shorter one cuts it. All the lines play together, and an empty stretch of a line is silent.</p>
-<p>Tap a line where a block should start and choose the riff, or press “+ song” on a riff in the lists: it lands on the place you tapped, or at the end of the line. Drag a block to move it. With a mouse it can also go to another line of the same instrument. Pull its right edge to change its length. Tap a block for the rest: its riff, its level, the sound of a guitar block, “duplicate”, “edit the notes”, “move to…” and “remove”. With a keyboard, on the block that has the focus: the arrows move it, shift and the arrows change its length, delete removes it.</p>
+<p>Tap a line where a block should start and choose the riff, or press “+ song” on a riff in the lists: it lands on the place you tapped, or at the end of the line. Drag a block to move it. With a mouse it can also go to another line of the same instrument. To move several at once, drag a frame around them, or hold shift and click them; with a finger, press “select”, then tap them. Drag one and they all move together. “+ all after” adds everything that comes later, so you can make room in the middle of a song. Pull its right edge to change its length. Tap a block for the rest: its riff, its level, the sound of a guitar block, “duplicate”, “edit the notes”, “move to…” and “remove”. With a keyboard, on the block that has the focus: the arrows move it, shift and the arrows change its length, delete removes it.</p>
 <p>The row on top holds the parts of the song. Tap a bar number to start a new part there. Each part has a name and its own tempo: the song changes tempo where the part starts.</p>
 <p>The bass line plays the bass of a guitar line, or blocks of its own: a ready bass line of the library, or the bass of any riff. Tap the name of a line for its settings: its level, its place left or right, its sound and its octave. The “suggest” buttons propose drums, a bass or a harmony guitar for what is already there.</p>
 
@@ -2708,19 +2720,28 @@ function srInit(){const d=$('srdlg'),sb=$('ggsend');if(!d||!sb)return;let shelf=
     try{const l=document.createElement('a');l.href=url;l.style.display='none';d.appendChild(l);l.click();l.remove()}catch(e){}});
   $('srcopy').addEventListener('click',()=>{const t=$('srtext'),done=()=>{$('srcopy').textContent='copied'},sel=()=>{try{t.focus();t.select();if(document.execCommand('copy'))done()}catch(e){}};try{navigator.clipboard.writeText(t.value).then(done,sel)}catch(e){sel()}});}
 try{srInit()}catch(e){console.error(e)}
-// « send a recording to kayra max » : la page prépare un texte et ouvre le courrier de la personne ; c'est elle qui joint le son et qui envoie
-function sxInit(){const d=$('sxdlg');if(!d)return;const ck=[...d.querySelectorAll('.sxk')],er=t=>{$('sxer').textContent=t||''},side=v=>{$('sxform').hidden=v;$('sxafter').hidden=!v};let what='';const slim=()=>{try{return matchMedia('(max-width:700px)').matches}catch(e){return false}},step=n=>{d.dataset.st=n;$('sxgo').textContent=slim()&&n==='1'?'next':'open my mail'};
-  const shut=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
-  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('[data-sx]')){try{if(playing)stop()}catch(x){}er();side(false);step('1');try{d.showModal()}catch(x){d.setAttribute('open','')}}else if(t.closest('[data-sxno]'))shut()});
-  $('sxwhat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;what=b.dataset.v;[...$('sxwhat').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));er()});
-  d.addEventListener('input',()=>er());$('sxback').addEventListener('click',()=>{side(false);step('1')});
+// Kayra Max : les places. Un genre, ses sous-genres, combien de riffs. KMT : ceux qui y sont, un nom par place prise, par exemple KMT={'doom':['nath']}
+const KMX=[["metal", [["doom", 4], ["black metal", 4], ["dsbm", 3], ["post-metal", 3]]], ["punk", [["punk", 3], ["hardcore", 2], ["ska", 2]]], ["rock", [["rock", 4], ["boogie", 2]]], ["funk", [["funk", 5]]], ["blues", [["blues", 3], ["slow blues", 2]]], ["jazz", [["jazz", 3], ["bossa nova", 2]]], ["dub", [["dub", 4], ["dubstep", 4]]]],KMT={};
+const kmLeft=(k,n)=>Math.max(0,n-(KMT[k]||[]).length),kmSum=()=>{let l=0,a=0;KMX.forEach(([,x])=>x.forEach(([k,n])=>{l+=kmLeft(k,n);a+=n}));return[l,a]};
+function kmDraw(){const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),box=$('kmx');if(!box)return;
+  box.innerHTML=KMX.map(([g,x])=>'<div class="kmr"><b>'+g+'</b><span>'+x.map(([k,n])=>{const in_=KMT[k]||[],l=kmLeft(k,n);return'<button type="button" class="sm kmc" data-k="'+k+'" data-g="'+g+'"'+(l?'':' disabled')+' aria-label="'+k+': '+l+' of '+n+' places left"><span>'+k+'</span><i aria-hidden="true">'+Array.from({length:n},(_,i)=>'<u'+(i<in_.length?' class="on" title="'+E(in_[i])+'"':'')+'></u>').join('')+'</i></button>'}).join('')+'</span></div>').join('');
+  const[l,a]=kmSum();document.querySelectorAll('.kmn').forEach(e=>{e.textContent=l===a?a+' places, all open':l?l+' of '+a+' places left':'every place is taken for now'})}
+// « send a recording to kayra max » : on choisit une place, la page prépare un texte et ouvre le courrier de la personne ; c'est elle qui joint le son et qui envoie
+function sxInit(){const d=$('sxdlg');if(!d)return;const ck=[...d.querySelectorAll('.sxk')],er=t=>{$('sxer').textContent=t||''},side=v=>{[['sxboard','b'],['sxform','f'],['sxafter','a']].forEach(([i,k])=>{$(i).hidden=k!==v})};let what='',riff=false,sub='';
+  const slim=()=>{try{return matchMedia('(max-width:700px)').matches}catch(e){return false}},step=n=>{d.dataset.st=n;$('sxgo').textContent=slim()&&n==='1'?'next':'open my mail'};
+  const shut=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};kmDraw();
+  const pick=(w,r,s,say)=>{what=w;riff=r;sub=s;$('sxfor').textContent=say;d.querySelectorAll('.sxr').forEach(e=>{e.hidden=!r});er();step('1');side('f');try{$('sxin').focus({preventScroll:true})}catch(e){}};
+  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('[data-sx]')){try{if(playing)stop()}catch(x){}er();kmDraw();side('b');try{d.showModal()}catch(x){d.setAttribute('open','')}}else if(t.closest('[data-sxno]'))shut()});
+  $('sxboard').addEventListener('click',e=>{const b=e.target.closest('.kmc'),v=e.target.closest('[data-kv]');if(b){const k=b.dataset.k,g=b.dataset.g,n=KMX.find(z=>z[0]===g)[1].find(z=>z[0]===k)[1],l=kmLeft(k,n);pick('a riff, '+(g===k?k:g+' / '+k),true,k,'a '+k+' riff · '+l+' place'+(l>1?'s':'')+' left')}else if(v)pick(v.dataset.kv,false,v.dataset.kv,v.dataset.kv)});
+  $('sxchg').addEventListener('click',()=>side('b'));d.addEventListener('input',()=>er());$('sxback').addEventListener('click',()=>{side('f');step('1')});
   $('sxgo').addEventListener('click',()=>{const v=id=>$(id).value.trim(),name=v('sxname');
-    if(!what){er('say what it is: a riff, a sound, something else');return}if(!name){er('write a name, a nickname is fine');return}
+    if(!name){er('write a name, a nickname is fine');return}
     if(slim()&&d.dataset.st==='1'){step('2');return}
     if(!ck.slice(0,3).every(c=>c.checked)){er('the first three boxes are needed');return}if(!ck[3].checked){er('if you are a member, ask them first, then come back');return}
-    const body=['My recording is attached to this mail.','','what it is: '+what,'instrument, style, tempo: '+(v('sxin')||'-'),'name shown next to it: '+name,'my link: '+(v('sxlink')||'-'),''].concat(ck.map(c=>'[x] '+c.parentNode.querySelector('span').textContent)).join('\r\n'),sub='kayra max: a recording';
-    $('sxtext').value='to: '+SR_TO+'\r\nsubject: '+sub+'\r\n\r\n'+body;$('sxcopy').textContent='copy everything';side(true);
-    try{const l=document.createElement('a');l.href='mailto:'+SR_TO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);l.style.display='none';d.appendChild(l);l.click();l.remove()}catch(e){}});
+    const say=c=>{const q=c.parentNode.querySelector('span').cloneNode(true);q.querySelectorAll('[hidden]').forEach(x=>x.remove());return'[x] '+q.textContent.trim()},
+     body=['My recording is attached to this mail.','','what it is: '+what,'instrument, tempo: '+(v('sxin')||'-'),'name shown next to it: '+name,'my link: '+(v('sxlink')||'-'),''].concat(ck.map(say)).join('\r\n'),sj='kayra max: '+sub;
+    $('sxtext').value='to: '+SR_TO+'\r\nsubject: '+sj+'\r\n\r\n'+body;$('sxcopy').textContent='copy everything';side('a');
+    try{const l=document.createElement('a');l.href='mailto:'+SR_TO+'?subject='+encodeURIComponent(sj)+'&body='+encodeURIComponent(body);l.style.display='none';d.appendChild(l);l.click();l.remove()}catch(e){}});
   $('sxcopy').addEventListener('click',()=>{const t=$('sxtext'),done=()=>{$('sxcopy').textContent='copied'},sel=()=>{try{t.focus();t.select();if(document.execCommand('copy'))done()}catch(e){}};try{navigator.clipboard.writeText(t.value).then(done,sel)}catch(e){sel()}})}
 try{sxInit()}catch(e){console.error(e)}
 function ggSay(t){const e=$('ggst');if(e)e.textContent=t||''}
@@ -4786,6 +4807,38 @@ try{(function(){
  // ───── la ligne de temps
  const TZPX=[8,12,18,26,38,54];let TZ=(window.innerWidth||800)<700?2:3,TLS=null,TZD=null,TZCLK=0,TZV=null;try{const z=localStorage.getItem('bl_tz');if(z!==null&&TZPX[+z])TZ=+z}catch(e){}
  const tzPx=()=>TZPX[TZ],tzT=id=>CP.t.find(t=>t.id===id)||null;
+ // ───── pub60 : le groupe. MS : les blocs choisis ; MSM : le bouton « select » est enfoncé ; MD : un groupe qu'on tire ; MR : un cadre qu'on tire
+ const MS=new Set();let MSM=false,MD=null,MR=null;
+ const msL=()=>{const a=[];CP.t.forEach(t=>{if(!(t.k==='b'&&t.f))t.c.forEach(c=>{if(MS.has(c))a.push({t,c})})});return a},
+  msFix=()=>{const on=new Set();CP.t.forEach(t=>{if(!(t.k==='b'&&t.f))t.c.forEach(c=>on.add(c))});MS.forEach(c=>{if(!on.has(c))MS.delete(c)});const b=$('mssel');if(b){b.hidden=on.size<2&&!MSM;b.classList.toggle('on',MSM);b.setAttribute('aria-pressed',String(MSM))}},
+  msOff=()=>{MS.clear();MSM=false},msOn=()=>MSM||MS.size>1,
+  msOk=(l,d)=>l.every(({t,c})=>{const a=c.s+d;return a>=0&&a+c.n<=256&&!t.c.some(q=>!MS.has(q)&&a<q.s+q.n&&q.s<a+c.n)}),
+  msFit=(l,k)=>{for(let j=0;j<=256;j++){if(msOk(l,k-j))return k-j;if(msOk(l,k+j))return k+j}return 0},
+  msSpan=l=>[Math.min(...l.map(z=>z.c.s)),Math.max(...l.map(z=>z.c.s+z.c.n))],
+  msSort=()=>CP.t.forEach(t=>t.c.sort((a,b)=>a.s-b.s)),
+  msGo=(d,f)=>{const l=msL();if(!l.length||!d)return false;if(!msOk(l,d)){const a=msSpan(l)[0]+d;toast(a<0?'the song starts there':'no room there: another block is in the way');return false}
+   cKeep();l.forEach(({c})=>{c.s+=d});msSort();cSave();cDraw();if(f)f();else tzFocus();return true},
+  msTake=a=>{const l=a.filter(({t,c})=>!(t.k==='b'&&t.f)&&c);MS.clear();l.forEach(z=>MS.add(z.c));cpOpen=-1;if(l.length===1&&!MSM){TLS={k:'b',id:l[0].t.id,c:l[0].c};MS.clear()}else TLS=l.length?{k:'b',id:l[0].t.id,c:l[0].c}:null;cDraw()},
+  msAll=ok=>{const a=[];CP.t.forEach(t=>{if(!(t.k==='b'&&t.f))t.c.forEach(c=>{if(!ok||ok(c,t))a.push({t,c})})});return a};
+ WS.ms=a=>msAct(a);
+ // ce que montre « selected » quand il y a plusieurs blocs
+ function msIns(){const l=msL(),n=l.length,sp=n?msSpan(l):[0,0];
+  return `<b class="tzv msn">${n} block${n===1?'':'s'}</b><span class="dll">${n?'bars '+(sp[0]+1)+' to '+sp[1]+' · '+lvT(sp[1],sp[0]):MSM?'tap the blocks you want, one by one':''}</span>`+
+   (n?`<span class="cps"><span>starts at bar</span><span class="tzst"><button class="sm" data-tb="ms-" aria-label="all of them one bar earlier">←</button><input class="tznum" type="number" min="1" max="256" step="1" value="${sp[0]+1}" data-tb="msi" aria-label="first bar of these blocks"><button class="sm" data-tb="ms+" aria-label="all of them one bar later">→</button></span></span>`:'')+
+   `<span class="cps">${n?'<button class="sm" data-tb="msr" aria-label="add every block that comes after">+ all after</button>':''}<button class="sm" data-tb="msa">all</button>${n?'<button class="sm" data-tb="msd">duplicate</button><button class="sm" data-tb="msx">remove</button>':''}<button class="sm" data-tb="mso">done</button></span>`+
+   (n>1?'<span class="dll">drag one of them, they all move</span>':'')}
+ function msAct(a){const l=msL();
+  if(a==='msel'){if(MSM||MS.size>1){msOff()}else{MSM=true;const B=tzSel();if(B)MS.add(B.c)}cpOpen=-1;cDraw();return}
+  if(a==='mso'){msOff();cDraw();return}
+  if(a==='msa'){msTake(msAll());return}
+  if(a==='msr'){if(l.length){const b=msSpan(l)[0];msTake(msAll(c=>MS.has(c)||c.s>=b))}return}
+  if(a==='msf'&&TLS){const b=TLS.k==='p'?CP.p[TLS.i].s:TLS.bar,e=TLS.k==='p'&&CP.p[TLS.i+1]?CP.p[TLS.i+1].s:256,g=msAll(c=>c.s>=b&&c.s<(TLS.k==='p'?e:256));if(!g.length){toast('no block starts there');return}msTake(g);return}
+  if(!l.length)return;const back=()=>{try{tzQ('[data-tb="'+a+'"]').focus({preventScroll:true})}catch(e){}};
+  if(a==='ms-'||a==='ms+')msGo(a==='ms+'?1:-1,back);
+  else if(a==='msx'){cKeep();CP.t.forEach(t=>{t.c=t.c.filter(c=>!MS.has(c))});msOff();TLS=null;cSave();cDraw();cSug(l.length+' blocks removed')}
+  else if(a==='msd'){const[x,y]=msSpan(l);let d=y-x;const ok=d=>l.every(({t,c})=>c.s+d+c.n<=256&&!tzOcc(t,c.s+d,c.n,null));while(y+d<=256&&!ok(d))d++;if(!ok(d)){toast('no room after these blocks');return}
+   if(CP.t.some(t=>t.c.length+l.filter(z=>z.t===t).length>CPCL)){toast('one of these lines is full');return}
+   cKeep();const nw=l.map(({t,c})=>{const q=JSON.parse(JSON.stringify(c));q.s=c.s+d;t.c.push(q);return{t,c:q}});msSort();cSave();msTake(nw)}}
  const tzSel=()=>{if(!TLS||TLS.k!=='b')return null;const t=tzT(TLS.id);return t&&t.c.includes(TLS.c)?{t,c:TLS.c}:null};
  const tzNm=(t,r)=>t.k==='d'?PNAME(r):t.k==='k'?((kFind(r)||{}).n||'part'):((LIBS.find(x=>x.n===r)||{}).l||'riff');
  const tzOcc=(t,st,n,ex)=>t.c.some(q=>q!==ex&&st<q.s+q.n&&q.s<st+n);
@@ -4919,6 +4972,7 @@ try{(function(){
  // ce qui est choisi, sous la ligne de temps
  function tzIns(){
   if(cpOpen>=0&&CP.t[cpOpen])return cSetH(CP.t[cpOpen],cpOpen);
+  if(msOn())return msIns();
   const B=tzSel();
   if(B){const t=B.t,c=B.c,u=cUnit(t,c.r),v=Math.round((c.v==null?1:c.v)*100),list=t.k==='d'?drOf(t,c.r):t.k==='k'?kparts():t.k==='b'?LIBS.filter(x=>x.bass).concat(LIBS.filter(x=>!x.bass)):LIBS.filter(x=>!x.bass||x.n===c.r),others=CP.t.filter(z=>z!==t&&z.k===t.k&&!(z.k==='b'&&z.f));
    return `<label class="cps"><span>block</span><select class="w" data-tb="r" aria-label="riff or pattern of the block">${u?'':'<option value="" selected>no longer there</option>'}${grp(list,c.r,'').replace('<option value=""></option>','')}</select></label>`+
@@ -4935,10 +4989,10 @@ try{(function(){
   if(TLS&&TLS.k==='p'){const q=CP.p[TLS.i],i=TLS.i;
    return `<label class="cps"><span>part</span><input class="mxname" data-tb="pn" maxlength="24" value="${esc(q.n)}" aria-label="name of the part"></label>`+
     `<label class="cps"><span>tempo</span><input type="number" data-tb="pb" min="40" max="240" step="1" value="${q.b}" aria-label="tempo of the part"> BPM</label>`+`<label class="cps"><span>level</span><input type="range" min="0" max="150" step="5" value="${Math.round((q.v==null?1:q.v)*100)}" data-tb="pv" aria-label="level of the part"><output>${Math.round((q.v==null?1:q.v)*100)}%</output></label>`+
-    (i>0?`<span class="cps"><span>starts at bar</span><button class="sm" data-tb="p-" aria-label="one bar earlier">−</button><b class="tzv">${q.s+1}</b><button class="sm" data-tb="p+" aria-label="one bar later">+</button></span><button class="sm" data-tb="pdel">remove this part</button>`:'<span class="dll">the first part starts the song</span>')}
-  if(TLS&&TLS.k==='r')return `<b class="tzv">bar ${TLS.bar+1}</b><button class="sm" data-tb="padd"${CP.p.length>=64?' disabled':''}>start a new part here</button><span class="dll">a part has a name and a tempo of its own</span>`;
+    (i>0?`<span class="cps"><span>starts at bar</span><button class="sm" data-tb="p-" aria-label="one bar earlier">−</button><b class="tzv">${q.s+1}</b><button class="sm" data-tb="p+" aria-label="one bar later">+</button></span><button class="sm" data-tb="pdel">remove this part</button>`:'<span class="dll">the first part starts the song</span>')+'<button class="sm" data-tb="msf">select its blocks</button>'}
+  if(TLS&&TLS.k==='r')return `<b class="tzv">bar ${TLS.bar+1}</b><button class="sm" data-tb="padd"${CP.p.length>=64?' disabled':''}>start a new part here</button><span class="dll">a part has a name and a tempo of its own</span><button class="sm" data-tb="msf">select every block from here</button>`;
   {const T=cPlan().T,le=Math.max(0,...CP.t.map(t=>t.k==='b'&&t.f?0:t.c.reduce((m,c)=>Math.max(m,c.s+c.n),0)));
-   return '<p class="empty">Tap a line where a block should start. Drag a block to move it, pull its right edge to make it longer or shorter. Tap a bar number to start a new part there. Play starts at the block or the bar you tapped last.</p>'+(CP.e>le&&le>0?`<span class="cps"><span>the song ends at bar ${T}, after ${T-le} silent bar${T-le>1?'s':''}</span><button class="sm" data-tb="eclr">end it at the last block</button></span>`:'')}}
+   return '<p class="empty">Tap a line where a block should start. Drag a block to move it, pull its right edge to make it longer or shorter. Several at once: drag a frame around them, or press “select”. Tap a bar number to start a new part there. Play starts at the block or the bar you tapped last.</p>'+(CP.e>le&&le>0?`<span class="cps"><span>the song ends at bar ${T}, after ${T-le} silent bar${T-le>1?'s':''}</span><button class="sm" data-tb="eclr">end it at the last block</button></span>`:'')}}
  const tzOn=(ev,f,o)=>{$('cptracks').addEventListener(ev,f,o);$('wsside').addEventListener(ev,f,o)},tzQ=x=>$('cptracks').querySelector(x)||$('wsside').querySelector(x);
  // une ligne se tait si elle est coupée, ou si une autre est en solo. Le solo sert à écouter : il n'est jamais enregistré
  const cOff=t=>!!t.m||(CP.t.some(z=>WS.so.has(z.id))&&!WS.so.has(t.id));
@@ -4955,14 +5009,14 @@ try{(function(){
 WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
  WS.drop=(k,ref,i,bar)=>{const z=WS.lane(k,ref,i);if(!z.ok){toast(z.kd==='d'?'a drum pattern goes on a drums line':z.kd==='b'?'a bass line goes on a bass line':'a riff goes on a guitar line');return}
   if(!(z.t.k==='b'&&z.t.f)&&tzOcc(z.t,bar,1,null)){toast('there is a block here already: drop it on a free bar');return}TLS={k:'x',id:z.t.id,bar};cpLast=z.t.id;libAdd(k,ref)};
- function cDraw(){if(WS.none&&WS.none()&&cMode()&&bpm!==CP.b)setBpm(CP.b);$('cpbpm').value=CP.b;$('cploop').checked=!!CP.lp;cNorm(CP);tzFix();const box=$('cptracks'),old=$('tzscroll'),sl=old?old.scrollLeft:0;
+ function cDraw(){if(WS.none&&WS.none()&&cMode()&&bpm!==CP.b)setBpm(CP.b);$('cpbpm').value=CP.b;$('cploop').checked=!!CP.lp;cNorm(CP);tzFix();msFix();const box=$('cptracks'),old=$('tzscroll'),sl=old?old.scrollLeft:0;
   {const lb=$('cpbpml');if(lb)lb.textContent=CP.p.length>1?(WS.on?'':'tempo of ')+'“'+CP.p[0].n+'”':'tempo'}
   if(!CP.t.length){box.innerHTML='<p class="empty">'+(CPSLOT==='x'?'No lines yet. Press “mix everything”, or “+ line”.':'No lines yet. Press “+ line”, or “+ song” on a riff or a drum pattern in the library.')+'</p>';tzBtns();cStat();try{WS.draw()}catch(e){console.error(e)}return}
   const T=cPlan().T,px=tzPx(),N=Math.min(256,Math.max(16,Math.ceil((T+8)/4)*4)),W=N*px,sb=tzSel(),gs=CP.t.filter(t=>t.k==='g');
   const heads=CP.t.map((t,i)=>`<div class="tzh cptr${cOff(t)?' off':''}" data-i="${i}"><button class="tzn${cpOpen===i?' on':''}" data-a="se" aria-expanded="${cpOpen===i}" aria-label="${esc(t.n)}: settings of the line">${esc(t.n)}</button><button class="tzm${t.m?' on':''}" data-a="mu" aria-pressed="${t.m?'true':'false'}" aria-label="${t.m?'unmute':'mute'} ${esc(t.n)}">${t.m?'muted':'mute'}</button></div>`).join('');
   const lanes=CP.t.map((t,i)=>{const fol=t.k==='b'&&t.f,g=fol?gs.find(z=>z.id===t.f):null;
    const bl=fol?`<div class="tzf">plays the bass of ${esc(g?g.n:'a guitar')}</div>`:t.c.map((c,j)=>{if(c.s>=N)return'';const u=cUnit(t,c.r),nm=u?tzNm(t,c.r):'no longer there';
-    return `<div class="tzb${sb&&sb.c===c?' sel':''}${u?'':' nil'}" role="button" tabindex="0" data-j="${j}" data-r="${esc(c.r)}" style="left:${c.s*px}px;width:${c.n*px}px" aria-label="${esc(nm)}, on ${esc(t.n)}, bar ${c.s+1}, ${c.n} bar${c.n>1?'s':''}" title="${esc(nm)}"><span class="tzt">${esc(nm)}</span><i class="tzz" aria-hidden="true"></i></div>`}).join('');
+    return `<div class="tzb${sb&&sb.c===c&&!(msOn()&&!MS.has(c))?' sel':''}${MS.has(c)?' ms':''}${u?'':' nil'}" role="button" tabindex="0" data-j="${j}" data-r="${esc(c.r)}" style="left:${c.s*px}px;width:${c.n*px}px" aria-label="${esc(nm)}, on ${esc(t.n)}, bar ${c.s+1}, ${c.n} bar${c.n>1?'s':''}${MS.has(c)?', selected':''}" title="${esc(nm)}"><span class="tzt">${esc(nm)}</span><i class="tzz" aria-hidden="true"></i></div>`}).join('');
    const gh=TLS&&TLS.k==='x'&&TLS.id===t.id&&TLS.bar<N?`<i class="tzg" style="left:${TLS.bar*px}px;width:${Math.max(px,22)}px" aria-hidden="true">+</i>`:'';
    return `<div class="tzl${cOff(t)?' off':''}" data-i="${i}" data-k="${t.k}"${t.k==='k'?' data-ins="'+esc(t.ins||'')+'"':''}${t.k==='g'&&t.h?' data-h="1"':''}>${bl}${gh}${lvGhost('L_'+t.id,N,px)}</div>`}).join('');
   const step=px>=38?1:px>=18?2:4;let ru='';const tw=Math.max(1,Math.ceil(58/(px*step)));for(let b=0,q=0;b<N;b+=step,q++)ru+=`<span style="left:${b*px}px">${b+1}${q%tw===0?`<small>${lvT(b)}</small>`:''}</span>`;
@@ -5015,7 +5069,7 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
    else if(f==='pv'){TZV=null;cSave()}
    else if((f==='si'||f==='ni')&&B){const n=Math.round(+v),c=B.c,t=B.t;if(!(n>=1)){cDraw();return}if(f==='si'){const st=Math.min(256-c.n,n-1);if(st===c.s)return;if(tzOcc(t,st,c.n,c)){toast('no room there: another block is in the way');cDraw();return}cKeep();c.s=st;t.c.sort((x,y)=>x.s-y.s)}else{const mx=tzMaxN(t,c),k=Math.min(mx,n);if(k<n)toast('the next block starts there: '+k+' bars at most');if(k===c.n){cDraw();return}cKeep();c.n=k}cSave();cDraw()}});
   tzOn('input',e=>{if(e.target.dataset&&e.target.dataset.tb==='pv'&&TLS&&TLS.k==='p'){const q=CP.p[TLS.i];if(!q)return;if(TZV!==q){cKeep();TZV=q}q.v=cNum(+e.target.value/100,0,1.5,1);const o=e.target.parentNode.querySelector('output');if(o)o.textContent=Math.round(q.v*100)+'%';if(playing&&song===CJ)cLive();return}if(!e.target.dataset||e.target.dataset.tb!=='v')return;const B=tzSel();if(!B)return;if(TZV!==B.c){cKeep();TZV=B.c}const v=cNum(+e.target.value/100,0,1.5,1);if(v===1)delete B.c.v;else B.c.v=v;const o=e.target.parentNode.querySelector('output');if(o)o.textContent=Math.round(v*100)+'%';if(playing&&song===CJ)cLive()})}
- function tzAct(a,b){const B=tzSel();
+ function tzAct(a,b){if(/^ms/.test(a)){msAct(a);return}const B=tzSel();
   if(a==='z-'||a==='z+'){const z=TZ+(a==='z+'?1:-1);if(!TZPX[z])return;const sc=$('tzscroll'),k=sc?sc.scrollLeft/tzPx():0;TZ=z;try{localStorage.setItem('bl_tz',String(TZ))}catch(e){}cDraw();const s2=$('tzscroll');if(s2)s2.scrollLeft=k*tzPx();try{tzQ('[data-tb="'+a+'"]').focus({preventScroll:true})}catch(e){}return}
   if(a==='zf'){const sc=$('tzscroll');if(!sc)return;const T=Math.max(4,cPlan().T)+1;let z=0;TZPX.forEach((px,i)=>{if(px*T<=sc.clientWidth)z=i});TZ=z;try{localStorage.setItem('bl_tz',String(TZ))}catch(e){}cDraw();const s2=$('tzscroll');if(s2)s2.scrollLeft=0;return}
   if(a==='lib'){WS.peek('l');return}
@@ -5038,6 +5092,32 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
   else if(a==='ed')cEdit(t,c);
   else if(a==='own'){if(!ggApi)return;const n=ggApi.count(),r0=c.r;$('ggnew').click();if(ggApi.count()<=n||!GSEL||GSEL===r0)return;cKeep();c.r=GSEL;cSave();cDraw();cSay('the block waits for your riff: write it in the grid');WS.notes(t,c,1)}
   else if(a==='del'){cKeep();t.c.splice(t.c.indexOf(c),1);TLS=null;cSave();cDraw();cSug('block removed')}}
+ // pub60 : tirer un groupe, tirer un cadre, majuscule + clic
+ {const box=$('cptracks'),at=el=>{const t=CP.t[+el.closest('.tzl').dataset.i];return{t,c:t&&t.c[+el.dataset.j]}},tin=()=>box.querySelector('.tzin'),el4=c=>{for(const e of box.querySelectorAll('.tzb')){if(at(e).c===c)return e}return null};
+  const mv=cx=>{const d=MD,px=tzPx();if(!d)return;const k=Math.round((cx-d.x0+$('tzscroll').scrollLeft-d.sl0)/px);d.k=k;d.d=msFit(d.l,k);d.l.forEach(z=>{if(z.e)z.e.style.left=(z.c.s+d.d)*px+'px'})};
+  const fr=(cx,cy)=>{const m=MR,r=tin().getBoundingClientRect(),x=cx-r.left,y=cy-r.top,a=Math.max(0,Math.min(m.x,x)),b=Math.max(m.x,x),u=Math.max(0,Math.min(m.y,y)),v=Math.min(r.height,Math.max(m.y,y));Object.assign(m.e.style,{left:a+'px',width:b-a+'px',top:u+'px',height:v-u+'px'});
+   m.g=[];box.querySelectorAll('.tzb').forEach(e=>{const q=e.getBoundingClientRect(),in_=q.left-r.left<b&&q.right-r.left>a&&q.top-r.top<v&&q.bottom-r.top>u,z=at(e);if(in_||m.keep.has(z.c))m.g.push(z);e.classList.toggle('ms',in_||m.keep.has(z.c))})};
+  box.addEventListener('pointerdown',e=>{if(e.button>0||MD||MR||!e.target.closest)return;const el=e.target.closest('.tzb'),add=e.shiftKey||e.ctrlKey||e.metaKey||MSM;
+   if(el){const z=at(el);if(!z.c)return;if(add||(MS.size>1&&MS.has(z.c))){e.stopPropagation();cpLast=z.t.id;MD={id:e.pointerId,el,t:z.t,c:z.c,add,x0:e.clientX,sl0:$('tzscroll').scrollLeft,go:false,d:0,cx:e.clientX};try{el.setPointerCapture(e.pointerId)}catch(x){}}
+    else if(MS.size){MS.clear();box.querySelectorAll('.tzb.ms').forEach(x=>x.classList.remove('ms'))}return}
+   const ln=e.target.closest('.tzl');if(ln&&e.pointerType==='mouse'&&tin()){const r=tin().getBoundingClientRect();MR={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX-r.left,y:e.clientY-r.top,go:false,keep:new Set(add?MS:[]),g:[],cx:e.clientX,cy:e.clientY,ln}}},true);
+  box.addEventListener('pointermove',e=>{
+   if(MD&&e.pointerId===MD.id){MD.cx=e.clientX;if(!MD.go){if(Math.abs(e.clientX-MD.x0)<5)return;MD.go=true;if(!MS.has(MD.c)){const B=tzSel();if(B&&!MS.size)MS.add(B.c);MS.add(MD.c)}MD.l=msL().map(z=>({...z,e:el4(z.c)}));MD.l.forEach(z=>z.e&&z.e.classList.add('ms','drag'))}mv(e.clientX);return}
+   if(MR&&e.pointerId===MR.id){MR.cx=e.clientX;MR.cy=e.clientY;if(!MR.go){if(Math.hypot(e.clientX-MR.x0,e.clientY-MR.y0)<6)return;MR.go=true;try{MR.ln.setPointerCapture(MR.id)}catch(x){}MR.e=document.createElement('i');MR.e.className='tzmq';tin().append(MR.e)}fr(e.clientX,e.clientY)}});
+  setInterval(()=>{const m=MD&&MD.go?MD:MR&&MR.go?MR:null;if(!m)return;const sc=$('tzscroll');if(!sc)return;const r=sc.getBoundingClientRect(),d=m.cx>r.right-26?1:m.cx<r.left+26?-1:0;if(!d)return;const b=sc.scrollLeft;sc.scrollLeft=b+d*12;if(sc.scrollLeft!==b){if(m===MD)mv(m.cx);else fr(m.cx,m.cy)}},50);
+  const end=(e,no)=>{
+   if(MD&&e.pointerId===MD.id){const m=MD;MD=null;TZCLK=performance.now();try{m.el.releasePointerCapture(m.id)}catch(x){}
+    if(m.go){TLS={k:'b',id:m.t.id,c:m.c};cpOpen=-1;if(!no&&m.d){cKeep();m.l.forEach(z=>{z.c.s+=m.d});msSort();cSave()}else if(!no&&m.k)toast('no room there: another block is in the way');cDraw();tzFocus();return}
+    if(no)return;if(m.add){const B=tzSel();if(!MS.size&&B&&B.c!==m.c&&!MSM)MS.add(B.c);if(MS.has(m.c))MS.delete(m.c);else MS.add(m.c);msTake(msL());return}
+    MS.clear();TLS={k:'b',id:m.t.id,c:m.c};cpOpen=-1;cDraw();WS.notes(m.t,m.c,false);tzFocus();return}
+   if(MR&&e.pointerId===MR.id){const m=MR;MR=null;if(!m.go)return;TZCLK=performance.now();if(m.e)m.e.remove();if(no)cDraw();else msTake(m.g)}};
+  box.addEventListener('pointerup',e=>end(e,false));box.addEventListener('pointercancel',e=>end(e,true));
+  // un clic ailleurs sur la ligne de temps referme le groupe ; avec « select », les places vides ne répondent pas
+  box.addEventListener('click',e=>{if(performance.now()-TZCLK<350||!e.target.closest||e.target.closest('.tzb,button[data-tb]'))return;if(e.target.closest('.tzl')&&MSM){e.stopPropagation();return}if(MS.size&&e.target.closest('.tzl,.tzr,.tzp'))MS.clear()},true);
+  box.addEventListener('keydown',e=>{if(!MS.size||e.altKey||e.ctrlKey||e.metaKey||!e.target.closest||!e.target.closest('.tzb'))return;const k=e.key;
+   if((k==='ArrowLeft'||k==='ArrowRight')&&!e.shiftKey)msGo(k==='ArrowRight'?1:-1);else if(k==='Delete'||k==='Backspace')msAct('msx');else if(k==='Escape')msAct('mso');else return;e.preventDefault();e.stopPropagation()},true);
+  tzOn('change',e=>{if(!e.target.dataset||e.target.dataset.tb!=='msi')return;const l=msL(),n=Math.round(+e.target.value);if(!l.length||!(n>=1)){cDraw();return}const d=n-1-msSpan(l)[0];if(!d||!msGo(d,()=>{}))cDraw()});
+  document.addEventListener('keydown',e=>{const t=e.target,g=t&&t.tagName;if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||(e.key!=='a'&&e.key!=='A')||!WS.on||!cMode()||(g==='INPUT'&&!/^(checkbox|radio|range)$/.test(t.type))||g==='TEXTAREA'||g==='SELECT'||(t&&t.isContentEditable)||document.querySelector('dialog[open]')||!box.offsetParent)return;const a=msAll();if(a.length){e.preventDefault();msTake(a)}});}
  // la tête de lecture
  setInterval(()=>{const ph=$('tzph');if(!ph)return;if(!playing||song!==CJ||!chain[ci]){if(!playing&&song===CJ&&cMode()&&CPF==='song'&&CPT){let a=0;try{if(RES&&RES.k===resKey()&&RES.a>0&&RES.a<CPT)a=RES.a}catch(e){}ph.hidden=false;ph.classList.add('idle');ph.style.transform='translateX('+(SCR?SCR.b:a)*tzPx()+'px)'}else if(!ph.hidden)ph.hidden=true;TZF=true;if($('tzscroll'))TZS=$('tzscroll').scrollLeft;return}
   let abs=0;for(let i=0;i<ci;i++)abs+=chain[i].bars;abs+=barCount+(step%16)/16;const x=(SCR?SCR.b:abs)*tzPx();ph.hidden=false;ph.classList.remove('idle');ph.style.transform='translateX('+x+'px)';
@@ -6177,7 +6257,8 @@ try{(function(){
   tabs.setAttribute('role','group');tabs.setAttribute('aria-label','windows');[['s','song'],['g','guitar<span class="xp">, bass</span>'],['d','drums'],['k','keys<span class="xp">, strings</span>'],['n','neck'],['v','volume']].forEach(([k,t])=>tabs.append(btn(t,'sm',{win:k})));
   // le morceau : une rangée de boutons, et trois menus
   const cp=$('cpsec'),tb=mk('div','wstb'),pops=[['cpaddd','+ line ▾'],['cpsd','suggest ▾'],['cpfsave','file ▾']].map(([id,t])=>{const m=$(id).parentNode,b=btn(t,'sm');m.classList.add('wspop');b.setAttribute('aria-expanded','false');return[b,m]});pops[2][0].id='wsfile';
-  tb.append(cp.querySelector('.mxtempo'),...pops.map(z=>z[0]),$('cpundo'),$('cpst'),$('cpsst'),$('cpplay'),...pops.map(z=>z[1]));cp.insertBefore(tb,$('cptracks'));$('mxparts').after(arrows($('mxparts')));
+  const msb=btn('select','sm');msb.id='mssel';msb.dataset.tb='msel';msb.title='select several blocks';msb.hidden=true;msb.addEventListener('click',()=>WS.ms('msel'));
+  tb.append(cp.querySelector('.mxtempo'),...pops.map(z=>z[0]),msb,$('cpundo'),$('cpst'),$('cpsst'),$('cpplay'),...pops.map(z=>z[1]));cp.insertBefore(tb,$('cptracks'));$('mxparts').after(arrows($('mxparts')));
   const slb=mk('div','slb','xpnot'),sla=btn('my songs ▾','sm'),slt=mk('div','','slt'),sln=btn('+ new song ▾','sm'),slp=mk('div','slp','wspop'),slw=mk('div','slw','wspop'),slE=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');let slR='';sla.id='slall';sln.id='slnew';
   slb.setAttribute('role','group');slb.setAttribute('aria-label','your songs');[sla,sln].forEach(b=>b.setAttribute('aria-expanded','false'));slt.setAttribute('role','tablist');slt.setAttribute('aria-label','open songs');
   slw.innerHTML=[['','empty song','everything from the start: tempo, lines, sounds, options'],['copy','copy of this song','its notes, its lines, its sounds'],['set','only its settings','its lines, sounds, levels and tempo, without the notes']].map(([k,t,d])=>'<button type="button" class="sm" data-sw="'+k+'"><b>'+t+'</b><i>'+d+'</i></button>').join('');
