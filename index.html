@@ -5809,11 +5809,11 @@ try{(function(){
   function size(){if(!WS.on)return;const H=mid.clientHeight,C=isC(),wr=B.classList.contains('wsr'),was=B.classList.contains('wssp'),n=Math.max(1,WS.lines?WS.lines():1),ct=$('cptracks'),seen=C&&ct.getClientRects().length>0,th=tabs.offsetHeight;
    // au-dessus de la ligne de temps : la barre d'outils (une ou deux lignes), la phrase, le bouton de l'expérience
    const up=(seen?Math.max(34,ct.getBoundingClientRect().top-mid.getBoundingClientRect().top)-(!PH&&!was?th+6:0):(C?tb.offsetHeight||36:36)+$('cpleft').offsetHeight+8),ins=wr||PH?0:96,both=(H-up-52-ins-14-44-46-300)/n;
-   const sp=!PH&&H>=(C&&!wr?680:600)&&(!C||both>=21);if(was!==sp){B.classList.toggle('wssp',sp);show()}side.classList.toggle('wsmany',n>5);
+   let sp=!PH&&H>=(C&&!wr?680:600)&&(!C||both>=21);{const kx=[H,innerWidth,C,wr,n,B.dataset.xp||''].concat(['cpvis','mxvis','cpleft','cpundo'].map(i=>$(i).hidden)).join();if(was&&!sp){NOSP=kx;if(C)ST.win='s'}else if(!was&&sp&&NOSP===kx)sp=false}if(was!==sp){B.classList.toggle('wssp',sp);show()}side.classList.toggle('wsmany',n>5);
    const room=PH?(H-up-th-58-190)/n:sp?both:(H-up-th-76-ins)/n;
    mid.style.setProperty('--wslh',Math.round(Math.max(PH?28:20,Math.min(PH?42:44,room)))+'px');
    if(WS.kspan&&ST.ed==='k'&&!$('kgbody').hidden){const h=$('kgw').clientHeight;if(h>0)WS.kspan((h-18)/25>=(PH?24:13)?25:13)}nkS();ARR.forEach(f=>f());if(ST.ed==='v'&&isC()&&WS.lvd)WS.lvd()}
-  let SZ=0;WS.size=()=>{if(!SZ)SZ=requestAnimationFrame(()=>{SZ=0;size()})};try{const ro=new ResizeObserver(()=>{if(WS.on&&!FIT)WS.size()});[tb,$('xprow'),$('cpleft')].forEach(e=>{if(e)ro.observe(e)})}catch(e){}
+  let SZ=0,NOSP='';WS.size=()=>{if(!SZ)SZ=requestAnimationFrame(()=>{SZ=0;size()})};try{const ro=new ResizeObserver(()=>{if(WS.on&&!FIT)WS.size()});[tb,$('xprow'),$('cpleft')].forEach(e=>{if(e)ro.observe(e)})}catch(e){}
   WS.au=()=>{if($('au').parentNode!==$('cpau'))$('cpau').appendChild($('au'))};
   WS.fit=()=>{if(FIT)return;FIT=true;try{const m=B.dataset.mode,on=m!=='now',was=WS.on;WS.on=on;PH=on&&innerWidth<820;const str=on&&!PH&&innerWidth<1240,c=(k,v)=>B.classList.toggle(k,!!v);
     c('ws',on);c('wsph',PH);c('wsstr',str);c('wsrd',on&&m==='ready');c('wsl',on&&!PH&&!str&&ST.l);c('wsr',on&&!PH&&!str&&ST.r&&m==='compose');c('wsup',on&&!PH&&(str||!ST.l));c('wsur',on&&!PH&&(str||!ST.r));
