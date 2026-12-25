@@ -2390,7 +2390,7 @@ function impulse2(sec){const sr=ctx.sampleRate,n=Math.floor(sr*sec),ir=ctx.creat
     for(let i=0;i<n;i++)E+=x[i]*x[i];const k=Math.sqrt(Et/E);for(let i=0;i<n;i++)x[i]*=k}return ir}
 // drums keep their peaks: straight up to the ceiling, then a soft knee. The dirtier kits have a lower ceiling.
 function drumCurve(k){const n=4097,c=new Float32Array(n),g=1+.12*k,T=2.1/(1+.05*k),p=Math.max(1.8,4.2-.2*k);for(let i=0;i<n;i++){const x=(i/(n-1)*2-1)*2.5*g;c[i]=x/Math.pow(1+Math.pow(Math.abs(x)/T,p),1/p)}return c}
-function kitSound(){if(!ctx)return;shaper.curve=drumCurve(kit.drive);shelf.gain.value=kit.low;rev.buffer=SNDR==='reel'?impulse2(kit.rev):impulse(kit.rev);revGain.gain.value=kit.wet}
+function kitSound(){if(!ctx)return;shaper.curve=drumCurve(kit.drive);shelf.gain.value=kit.low;if(!rev.buffer)rev.buffer=impulse2(1.9);if(playing)revGain.gain.setTargetAtTime(kit.wet,ctx.currentTime,.05);else revGain.gain.value=kit.wet}
 let SCHED=false,KILLT=0,KT=0,TAILT=0;const LIVE=new Set(),CONV=[];
 function srcWatch(){['createOscillator','createBufferSource'].forEach(fn=>{const mk=ctx[fn].bind(ctx);ctx[fn]=function(){const n=mk();if(SCHED){LIVE.add(n);try{n.addEventListener('ended',()=>LIVE.delete(n))}catch(e){}}return n}});
   const mc=ctx.createConvolver.bind(ctx);ctx.createConvolver=function(){const n=mc();CONV.push(n);return n}}
@@ -2420,19 +2420,19 @@ function pfAll(){if(PFO||ctx)return;PFO=true;const c=navigator.connection;if(c&&
   L.forEach(n=>pfGet(n).catch(()=>{delete PFB[n]}))}
 ['pointerdown','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,pfAll,{once:true,passive:true,capture:true}));addEventListener('load',()=>setTimeout(pfAll,1800));
 async function sndWait(ms){const t0=performance.now();let said=false;const lab=x=>{const a=$('play'),b=$('pngo');if(a)a.textContent=x==='play'?x:'…';if(b)b.textContent=x;if(x!=='play'&&document.body.dataset.mode!=='now')try{toast('loading the sounds…')}catch(e){}};
-  while(LDD<LDN&&performance.now()-t0<ms){if(!said&&performance.now()-t0>250){said=true;lab('loading…')}await new Promise(r=>setTimeout(r,60))}if(said)lab('play')}
+  let pc=-1;while(LDD<LDN&&performance.now()-t0<ms){if(performance.now()-t0>250){const q=Math.floor(LDD/LDN*20)*5;if(!said){said=true;lab('loading…')}if(q!==pc){pc=q;const b=$('pngo');if(b)b.textContent='loading '+q+' %'}}await new Promise(r=>setTimeout(r,60))}if(said)lab('play')}
 // packs of real notes: one file of long notes, one of short ones
 const SPK={},SPW={},SPD={"c":{"f":["c2l","c2s"],"notes":[40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76],"takes":1,"L":[3.09,0.46963,3.0],"S":[1.24,0.46963,1.15]},"p":{"f":["p2l","p2s"],"notes":[24,26,28,30,32,34,36,38,40,42,44,46,48,50,52],"tune":[20.0,14.0,6.0,10.0,6.0,2.0,-4.0,1.0,-2.0,2.0,-2.0,-2.0,-4.0,-10.0,-15.0],"takes":2,"L":[4.09,0.56505,4.0],"S":[1.24,0.56505,1.15]},"f":{"f":["f2l","f2s"],"notes":[24,26,28,30,32,34,36,38,40,42,44,46,48,50,52],"tune":[13.0,4.0,4.0,8.0,2.0,5.0,0.0,0.0,0.0,-4.0,2.0,-1.0,-3.0,-6.0,-8.0],"takes":2,"L":[4.09,0.52226,4.0],"S":[1.24,0.52226,1.15]},"u":{"f":["u2l","u2s"],"notes":[24,27,30,33,36,39,42,45,48],"tune":[-30.0,-16.0,2.0,-1.0,-8.0,6.0,6.0,-10.0,2.0],"takes":2,"L":[2.389977,0.76349,2.3],"S":[1.09,0.76349,1.0]}};
 function sPack(buf,d,n){const x=buf.getChannelData(0),sr=buf.sampleRate,o=[];for(let i=0;i<n;i++){const a=Math.floor(i*d[0]*sr),z=Math.min(x.length,Math.floor((i*d[0]+.24)*sr));let pk=0,k=a;for(let j=a;j<z;j++){const v=Math.abs(x[j]);if(v>pk)pk=v}while(k<z&&Math.abs(x[k])<pk*.05)k++;o.push(Math.max(0,k/sr-.0015))}return{buf,o,g:d[1],len:d[2]}}
 function sWarm(k){const d=SPD[k];if(!d||SPW[k]||!ctx)return;SPW[k]=1;const P={d,L:null,S:null},up=()=>{if(P.L&&P.S)SPK[k]=P};sndLd(d.f[0],b=>{P.L=sPack(b,d.L,d.notes.length);up()});sndLd(d.f[1],b=>{P.S=sPack(b,d.S,d.notes.length*d.takes);up()})}
 function initAudio(){
-  ctx=new (window.AudioContext||window.webkitAudioContext)();srcWatch();
-  out=ctx.createGain();OUTF=ctx.createGain();LIMP=ctx.createGain();LIMP.gain.value=.375;LIM=ctx.createWaveShaper();LIM.curve=limCurve();try{LIM.oversample='4x'}catch(e){}
+  {let lh=.06;try{if(localStorage.getItem('bl_lh')==='i')lh='interactive'}catch(e){}const AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC({latencyHint:lh})}catch(e){ctx=new AC()}}srcWatch();
+  out=ctx.createGain();OUTF=ctx.createGain();LIMP=ctx.createGain();LIMP.gain.value=.375;LIM=ctx.createWaveShaper();LIM.curve=limCurve();try{LIM.oversample='2x'}catch(e){}
   out.connect(LIMP);LIMP.connect(LIM);LIM.connect(OUTF);OUTF.connect(ctx.destination);
   // pub66: everything meets lower down, and the last compressor only holds it together
   comp=ctx.createGain();comp.gain.value=0.36;{const c=ctx.createDynamicsCompressor();c.threshold.value=-12;c.knee.value=14;c.ratio.value=1.9;c.attack.value=.028;c.release.value=.19;comp.connect(c);c.connect(out)}
   shelf=ctx.createBiquadFilter();shelf.type='lowshelf';shelf.frequency.value=110;shelf.connect(comp);
-  shaper=ctx.createWaveShaper();shaper.oversample='4x';const dg=ctx.createGain(),du=ctx.createGain();dg.gain.value=.4;du.gain.value=1.8;shaper.connect(du);du.connect(shelf);
+  shaper=ctx.createWaveShaper();const dg=ctx.createGain(),du=ctx.createGain();dg.gain.value=.4;du.gain.value=1.8;shaper.connect(du);du.connect(shelf);
   bus=ctx.createGain();bus.connect(dg);dg.connect(shaper);
   rev=ctx.createConvolver();revGain=ctx.createGain();rev.connect(revGain);revGain.connect(comp);
   gBus=ctx.createGain();gBus.gain.value=1;tremG=ctx.createGain();tremG.gain.value=1;gBus.connect(MXn('g',tremG));tremG.connect(comp);
@@ -2447,14 +2447,14 @@ function initAudio(){
    const o=ctx.createGain();o.gain.value=.42;const sd=ctx.createGain();sd.gain.value=.2;
    gDist=ctx.createGain();gDist.connect(hp);hp.connect(sh);sh.connect(mid);mid.connect(lp);lp.connect(o);o.connect(gBus);lp.connect(sd);sd.connect(auWet('gr',rev));}
   {const B=(ty,f,q,g)=>{const x=ctx.createBiquadFilter();x.type=ty;x.frequency.value=f;if(q!=null)x.Q.value=q;if(g!=null)x.gain.value=g;return x};
-   const pre=B('highpass',130,.7),tight=B('peaking',900,.8,4),s1=ctx.createWaveShaper(),s2=ctx.createWaveShaper(),g1=ctx.createGain(),g2=ctx.createGain();s1.curve=curve(18);s2.curve=curve(9);s1.oversample=s2.oversample='4x';g1.gain.value=2.2;g2.gain.value=1.6;
+   const pre=B('highpass',130,.7),tight=B('peaking',900,.8,4),s1=ctx.createWaveShaper(),s2=ctx.createWaveShaper(),g1=ctx.createGain(),g2=ctx.createGain();s1.curve=curve(18);s2.curve=curve(9);s1.oversample='4x';s2.oversample='2x';g1.gain.value=2.2;g2.gain.value=1.6;
    const scoop=B('peaking',520,.9,-5),thump=B('peaking',115,1,3.5),pres=B('peaking',2300,1.1,3),cab1=B('lowpass',5200,.8),cab2=B('lowpass',6800,.7),cabh=B('highpass',75,.7),o=ctx.createGain();o.gain.value=.36;const sd=ctx.createGain();sd.gain.value=.16;
    gDistR=ctx.createGain();gDistR.connect(pre);pre.connect(tight);tight.connect(g1);g1.connect(s1);{const q=B('lowpass',7200,.5),z=B('highpass',35,.5);s1.connect(z);z.connect(q);q.connect(g2)}g2.connect(s2);s2.connect(cabh);cabh.connect(thump);thump.connect(scoop);scoop.connect(pres);{const q=gCab();pres.connect(q);q.connect(cab1)}cab1.connect(cab2);cab2.connect(o);o.connect(gBus);cab2.connect(sd);sd.connect(auWet('gr',rev));GT.d={g1,s1,tight,scoop,thump,pres,cab1,cab2,sd,o};}
   {const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;const sh=ctx.createWaveShaper();sh.curve=curve(2);
    const o=ctx.createGain();o.gain.value=.5;const sd=ctx.createGain();sd.gain.value=.8;
-   gClean=ctx.createGain();const nas=ctx.createBiquadFilter();nas.type='peaking';nas.frequency.value=2600;nas.Q.value=1.4;nas.gain.value=0;gClean.connect(sh);{const q=gCab();sh.connect(q);q.connect(nas)}nas.connect(lp);gCleanR=ctx.createGain();gCleanR.connect(lp);lp.Q.value=.2;lp.connect(o);o.connect(gBus);gRoom=roomTo(o,0.42,'g',gBus);lp.connect(sd);sd.connect(auWet('gr',rev));GT.c={lp,sd,o,nas,sh};}
+   gClean=ctx.createGain();const nas=ctx.createBiquadFilter();nas.type='peaking';nas.frequency.value=2600;nas.Q.value=1.4;nas.gain.value=0;gClean.connect(sh);{const q=gCab();sh.connect(q);q.connect(nas)}nas.connect(lp);gCleanR=ctx.createGain();gCleanR.connect(lp);lp.Q.value=.2;lp.connect(o);o.connect(gBus);gRoom=roomTo(tremG,.27);lp.connect(sd);sd.connect(auWet('gr',rev));GT.c={lp,sd,o,nas,sh};}
   // heavy guitars and drums stand in the same room
-  roomTo(GT.d.o,0.2,'g',gBus);roomTo(du,0.22);
+  roomTo(du,0.22);
   try{gtrTone()}catch(x){console.error(x)}
   const len=ctx.sampleRate*2;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
   const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
@@ -2540,9 +2540,9 @@ const GSX={pc:{f:65.5},pm:{f:65.9},lead:{f:156.7}};let gRaw=null,gDistR=null;
 const GS=[{n:'E2',f:82.6},{n:'A2',f:110.2},{n:'D3',f:147.5},{n:'G3',f:196},{n:'B3',f:249.2},{n:'E4',f:331.6}];
 let gTake=1;
 const GT={},GTP={
- clair:{g1:2.2,cv:18,tight:[900,4],body:[520,-5],thump:[115,3.5],pres:[2300,3],cab1:[6500,.7],cab2:8500,sd:0.0912,o:0.2025,hd:0,lc:11000,csd:0.12,co:1.07,hc:0,dl:0,nd:7000,nc:3200,oct:0,pk:0,fe:0,nas:-4,ccv:2,ch:0},
- sombre:{g1:3,cv:24,tight:[700,3],body:[420,2.5],thump:[130,5],pres:[1700,2],cab1:[5000,.7],cab2:6500,sd:0.0529,o:0.1569,hd:0.07,lc:5200,csd:0.12,co:1.0,hc:0,dl:0,nd:4600,nc:1700,oct:.14,pk:0,fe:3600,nas:-4,ccv:3,ch:0},
- noir:{g1:3.6,cv:30,tight:[600,3],body:[350,4],thump:[120,6],pres:[1300,2],cab1:[3900,.8],cab2:5000,sd:0.041,o:0.1432,hd:0.12,lc:3000,csd:0.12,co:1.0,hc:0.12,dl:0.06,nd:3600,nc:1400,oct:.22,pk:0,fe:2900,nas:-4,ccv:4,ch:0}};
+ clair:{g1:2.2,cv:18,tight:[900,4],body:[520,-5],thump:[115,3.5],pres:[2300,3],cab1:[6500,.7],cab2:8500,sd:0.0912,o:0.2025,hd:0,lc:11000,csd:0.32,co:1.07,hc:0,dl:0,nd:7000,nc:3200,oct:0,pk:0,fe:0,nas:-4,ccv:2,ch:0},
+ sombre:{g1:3,cv:24,tight:[700,3],body:[420,2.5],thump:[130,5],pres:[1700,2],cab1:[5000,.7],cab2:6500,sd:0.0529,o:0.1569,hd:0.05,lc:5200,csd:0.32,co:1.0,hc:0,dl:0,nd:4600,nc:1700,oct:.14,pk:0,fe:3600,nas:-4,ccv:3,ch:0},
+ noir:{g1:3.6,cv:30,tight:[600,3],body:[350,4],thump:[120,6],pres:[1300,2],cab1:[3900,.8],cab2:5000,sd:0.041,o:0.1432,hd:0.1,lc:3000,csd:0.32,co:1.0,hc:0.2,dl:0,nd:3600,nc:1400,oct:.22,pk:0,fe:2900,nas:-4,ccv:4,ch:0}};
 let gCleanR=null,gRoom=null;
 let GTN='sombre',GTV=GTP.sombre,GPK=50,GBR=50,GTNU=false;try{GTNU=localStorage.getItem('bl_gtnu')==='1'}catch(e){}
 Object.setPrototypeOf(GTP,null);Object.setPrototypeOf(KITS,null);
@@ -2550,11 +2550,7 @@ const gtnEff=()=>{try{if(!GTNU&&song!==null&&SONGS[song]&&SONGS[song].gtn)return
 try{const k=JSON.parse(localStorage.getItem('bl_gk')||'{}');if(k.p>=0&&k.p<=100)GPK=+k.p;if(k.b>=0&&k.b<=100)GBR=+k.b}catch(e){}
 function gtrV(){const b=GTP[gtnEff()]||GTP.sombre;GTV=Object.assign({},b);if(b.fe>0){GTV.pk=b.pk*GPK/50;GTV.fe=b.nc+(b.fe-b.nc)*GBR/50;GTV.lc=b.lc*(.7+.6*GBR/100)}}
 function gtrTone(){gtrV();try{ecGo()}catch(e){}if(!ctx||!GT.d||!GT.c)return;const v=GTV,d=GT.d,c=GT.c,T=ctx.currentTime,S=(prm,x)=>prm.setTargetAtTime(x,T,.03);
-  if(!GT.hall){const h=ctx.createConvolver();h.buffer=impulse2(5.5);const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=160;const og=ctx.createGain();og.gain.value=.9;GT.hog=og;h.connect(hp);hp.connect(lp);lp.connect(og);og.connect(auWet('gh',comp));
-    const hd=ctx.createGain(),hc=ctx.createGain();hd.gain.value=0;hc.gain.value=0;d.cab2.connect(hd);hd.connect(h);c.lp.connect(hc);hc.connect(h);
-    const ds=ctx.createGain(),dly=ctx.createDelay(1),fb=ctx.createGain(),dlp=ctx.createBiquadFilter();ds.gain.value=0;dly.delayTime.value=.42;fb.gain.value=.34;dlp.type='lowpass';dlp.frequency.value=1800;
-    c.lp.connect(ds);ds.connect(dly);dly.connect(dlp);dlp.connect(fb);fb.connect(dly);const dg=ctx.createGain();dg.gain.value=.5;dlp.connect(dg);dg.connect(gBus);const dh=ctx.createGain();dlp.connect(dh);dh.connect(h);GT.dly=[[fb,.34],[dg,.5],[dh,1]];
-    const cd=ctx.createDelay(.05),lf=ctx.createOscillator(),lg=ctx.createGain(),cg=ctx.createGain();cd.delayTime.value=.009;lf.frequency.value=.7;lg.gain.value=.0006;cg.gain.value=0;lf.connect(lg);lg.connect(cd.delayTime);lf.start();c.lp.connect(cd);cd.connect(cg);cg.connect(gBus);
+  if(!GT.hall){const h=ctx.createGain(),hd=ctx.createGain(),hc=ctx.createGain(),ds=ctx.createGain(),cg=ctx.createGain();h.gain.value=1;h.connect(auWet('gh',rev));hd.gain.value=0;hc.gain.value=0;d.cab2.connect(hd);hd.connect(h);c.lp.connect(hc);hc.connect(h);
     GT.hall=h;GT.hd=hd;GT.hc=hc;GT.ds=ds;GT.cg=cg}
   S(d.g1.gain,v.g1);d.s1.curve=curveA(v.cv);
   [['tight',d.tight],['body',d.scoop],['thump',d.thump],['pres',d.pres]].forEach(([k,n])=>{S(n.frequency,v[k][0]);S(n.gain,v[k][1])});
@@ -2587,13 +2583,13 @@ function gHeavy(t,freqs,dur,pm,a,pan,ct,dl,att){const sd=pan<0||gTake===1&&pan<=
     b.buffer=e.buf;b.playbackRate.setValueAtTime(r*(pm?1.006:1.0035),ts);b.playbackRate.exponentialRampToValueAtTime(r,ts+.06);w.gain.value=e.g*(j?.94-.06*R(30+j):1);b.connect(w);w.connect(f);
     // a long single note: the hand moves the string a little
     if(n<2&&!pm&&dur>.55){const l=ctx.createOscillator(),q=ctx.createGain();l.frequency.value=4.7+R(5)*.9;q.gain.setValueAtTime(0,ts);q.gain.setTargetAtTime(r*.0055,ts+.24,.16);l.connect(q);q.connect(b.playbackRate);l.start(ts+.2+R(6)*.05);l.stop(end+.2)}
-    b.start(ts,e.off);b.stop(Math.min(end+.16,ts+e.len/r))});
+    b.start(ts,e.off);b.stop(Math.min(end+(pm?.11:.07),ts+e.len/r))});
   return g}
 // ── pub65: clean guitar. One guitar, one voice: a real note for every half step, another recording each time the same note comes back
 const GCN={};let GHV=0;
 function gCleanV(t,freqs,dur,a,pan,att,pm){const P=SPK.c;if(!P||SNDR!=='reel'||!gCleanR)return null;if(pan>0)return ctx.createGain();if(pm)dur=Math.min(dur,.17);
   const n=freqs.length,R=k=>gRnd(t+1.7+GHV,k),z=GLY?GLY.pan:'w',at=att>.02?att:0,st=playing&&typeof step==='number'?step%4:0,vel=(st===0?1:st===2?.84:.74)*(.94+.12*R(2));gStroke(t);
-  const g=ctx.createGain(),h=ctx.createBiquadFilter(),p=ctx.createStereoPanner(),t0=t+R(1)*.005+(n<2?gIdx(t,0)*Math.min(.0085,.002+dur*.012):0),A=a*(1+.25*Math.max(0,(.4-dur)/.4))*vel*4.6,rel=dur<.25?.016:.04,end=t0+Math.max(.05,dur-.012);
+  const g=ctx.createGain(),h=ctx.createBiquadFilter(),p=ctx.createStereoPanner(),t0=t+R(1)*.005+(n<2?gIdx(t,0)*Math.min(.0085,.002+dur*.012):0),A=a*(1+.25*Math.max(0,(.4-dur)/.4))*vel*5.6,rel=dur<.25?.016:.04,end=t0+Math.max(.05,dur-.012);
   h.type='highshelf';h.frequency.value=1900;h.gain.value=(vel-1)*20+(GBR-50)*.12-(pm?10:0);p.pan.value=z==='l'?-.8:z==='r'?.8:z==='c'?0:GHV?.42:-.1;
   g.gain.setValueAtTime(0,t0);if(at)g.gain.linearRampToValueAtTime(A,t0+at);else{g.gain.linearRampToValueAtTime(A*(1+(GPK-50)/125),t0+.0015);g.gain.setTargetAtTime(A,t0+.012,.03)}g.gain.setTargetAtTime(0,end,rel);
   h.connect(g);g.connect(p);p.connect(gCleanR);
@@ -3157,7 +3153,7 @@ function genOf(id){if(!GENO){GENO={};SONGS.forEach(x=>{if(!x.user&&x.g&&x.g.star
 function bKind(){try{const z=song!==null?SONGS[song]:null;if(!z)return'f';if(z.cp){if(SPD[z.bh])return z.bh;for(const o of[z.btab,z.tabr])for(const v of Object.values(o||{})){const g=genOf(v);if(g)return BKG[g]||'f'}return'p'}
    for(const o of[z.tabr,z.btab])for(const v of Object.values(o||{})){const g=genOf(v);if(g)return BKG[g]||'f'}return'p'}catch(e){return'f'}}
 function bNodes(){if(BIN)return BIN;const B=(ty,f,q,g)=>{const x=ctx.createBiquadFilter();x.type=ty;x.frequency.value=f;if(q!=null)x.Q.value=q;if(g!=null)x.gain.value=g;return x},G=v=>{const x=ctx.createGain();x.gain.value=v;return x};
-  const c=G(1),d=G(1),lo=B('lowpass',210,.5),hp=B('highpass',170,.5),pre=G(1.6),sh=ctx.createWaveShaper(),l1=B('lowpass',2800,.6),l2=B('lowpass',3600,.5),pk=B('peaking',850,.9,2.5),og=G(0.2),gr=G(.17),lg=G(1.0);sh.curve=curveA(16);sh.oversample='4x';
+  const c=G(1),d=G(1),lo=B('lowpass',210,.5),hp=B('highpass',170,.5),pre=G(1.6),sh=ctx.createWaveShaper(),l1=B('lowpass',2800,.6),l2=B('lowpass',3600,.5),pk=B('peaking',850,.9,2.5),og=G(0.2),gr=G(.17),lg=G(1.0);sh.curve=curveA(16);sh.oversample='2x';
   c.connect(bClean);d.connect(lo);lo.connect(lg);lg.connect(bClean);d.connect(hp);gr.connect(hp);hp.connect(pre);pre.connect(sh);sh.connect(l1);l1.connect(l2);l2.connect(pk);pk.connect(og);og.connect(bClean);return BIN={c,d,gr}}
 function bReal(t,f,dur,dirty){const P=SPK[BKN];if(!P||SNDR!=='reel')return null;const I=bNodes(),m=69+12*Math.log2(f/440),N=P.d.notes,T=P.d.takes,n=BRN=(BRN+1)%4096,R=k=>gRnd(t+2.3,k);let i=0;N.forEach((x,j)=>{if(Math.abs(x-m)<Math.abs(N[i]-m))i=j});
   const J=[i];if(Math.abs(N[i]-m)>.6){const o=N[i]>m?i-1:i+1;if(N[o]!=null&&Math.abs(N[o]-m)<2.1)J.push(o)}const V=[];J.forEach(j=>{V.push([1,j]);if(dur<1)for(let k=0;k<T;k++)V.push([0,j,k])});const v=V[n%V.length],j=v[1],S=v[0]?P.L:P.S,r=f/(440*Math.pow(2,(N[j]-69)/12+(P.d.tune[j]||0)/1200));
@@ -3328,7 +3324,7 @@ function stop(soft){try{resMark(soft)}catch(e){}try{prStop()}catch(e){}voxStop()
 let waiting=false;
 async function go(e){if(playing){RESARM=false;stop();return}if(waiting)return;RESW=RESARM||!!(e&&e.isTrusted);RESARM=false;
   if(!ctx)initAudio();ctx.resume();sWarm(bKind());
-  if(SNDR==='reel'&&LDD<LDN){waiting=true;try{await sndWait(9000)}finally{waiting=false}}
+  if(SNDR==='reel'&&LDD<LDN){waiting=true;try{await sndWait(15000)}finally{waiting=false}}
   const need=neededRiffs().filter(i=>!(RB[RIFFS[i].id] instanceof AudioBuffer));
   if(need.length){waiting=true;$('play').textContent='chargement…';await Promise.race([Promise.all(need.map(loadRiff)),new Promise(r=>setTimeout(r,8000))]);waiting=false;$('play').textContent='play';
     if(neededRiffs().some(i=>!(RB[RIFFS[i].id] instanceof AudioBuffer)))$('sec').textContent='riff introuvable, la batterie joue seule'}
@@ -4422,7 +4418,7 @@ function miConnect(){const say=t=>{$('mist').textContent=t};
   if(!navigator.requestMIDIAccess){say('this browser has no MIDI: Chrome, Edge, Opera and Firefox on a computer have it');return}
   let p;try{p=navigator.requestMIDIAccess({sysex:false})}catch(e){say('MIDI could not be opened');return}
   say('asking the browser for MIDI…');
-  Promise.resolve(p).then(a=>{MO.acc=a;try{a.onstatechange=()=>{try{miPorts()}catch(e){}}}catch(e){}$('mibtn').hidden=true;miPorts();clearInterval(MO.iv);MO.iv=setInterval(()=>{try{moFlush(false)}catch(e){}},20)},
+  Promise.resolve(p).then(a=>{MO.acc=a;try{localStorage.setItem('bl_lh','i')}catch(e){}try{a.onstatechange=()=>{try{miPorts()}catch(e){}}}catch(e){}$('mibtn').hidden=true;miPorts();clearInterval(MO.iv);MO.iv=setInterval(()=>{try{moFlush(false)}catch(e){}},20)},
     e=>{const nm=e&&e.name;say(nm==='SecurityError'||nm==='NotAllowedError'?'MIDI was refused here: allow it for this page, or open the page in a browser tab of its own (inside another site or app, that one has to allow it)':'MIDI could not be opened')})}
 
 // ───── composer : ce que le moteur lit dans le morceau compilé (lay : guitares de la section, dx : batteries en plus, bof/tof/dof : décalages)
@@ -4435,11 +4431,11 @@ function cpAmpTone(A,v){A.g1.gain.value=v.g1;A.s1.curve=curveA(v.cv);[['tight',A
 const cpToneV=k=>{const b=GTP[k],o=Object.assign({},b);if(b.fe>0){o.pk=b.pk*GPK/50;o.fe=b.nc+(b.fe-b.nc)*GBR/50;o.lc=b.lc*(.7+.6*GBR/100)}return o};
 function cpAmp(i){GT.x=GT.x||[];if(GT.x[i])return GT.x[i];if(!ctx||!GT.d||!gBus)return null;
   const B=(ty,f,q,g)=>{const x=ctx.createBiquadFilter();x.type=ty;x.frequency.value=f;if(q!=null)x.Q.value=q;if(g!=null)x.gain.value=g;return x};
-  const inp=ctx.createGain(),pre=B('highpass',130,.7),tight=B('peaking',900,.8,4),s1=ctx.createWaveShaper(),s2=ctx.createWaveShaper(),g1=ctx.createGain(),g2=ctx.createGain();s2.curve=curve(9);s1.oversample=s2.oversample='4x';g2.gain.value=1.6;
+  const inp=ctx.createGain(),pre=B('highpass',130,.7),tight=B('peaking',900,.8,4),s1=ctx.createWaveShaper(),s2=ctx.createWaveShaper(),g1=ctx.createGain(),g2=ctx.createGain();s2.curve=curve(9);s1.oversample='4x';s2.oversample='2x';g2.gain.value=1.6;
   const scoop=B('peaking',520,.9,-5),thump=B('peaking',115,1,3.5),pres=B('peaking',2300,1.1,3),cab1=B('lowpass',5200,.8),cab2=B('lowpass',6800,.7),cabh=B('highpass',75,.7);
   const mono=ctx.createGain(),pan=ctx.createStereoPanner(),lv=ctx.createGain(),o=ctx.createGain(),sd=ctx.createGain(),hd=ctx.createGain();mono.channelCountMode='explicit';mono.channelCount=2;hd.gain.value=0;
   inp.connect(pre);pre.connect(tight);tight.connect(g1);g1.connect(s1);{const q=B('lowpass',7200,.5),z=B('highpass',35,.5);s1.connect(z);z.connect(q);q.connect(g2)}g2.connect(s2);s2.connect(cabh);cabh.connect(thump);thump.connect(scoop);scoop.connect(pres);{const q=gCab();pres.connect(q);q.connect(cab1)}cab1.connect(cab2);
-  cab2.connect(lv);lv.connect(mono);mono.connect(pan);pan.connect(o);o.connect(gBus);roomTo(o,0.2,'g',gBus);lv.connect(sd);sd.connect(auWet('gr',rev));if(GT.hall){lv.connect(hd);hd.connect(GT.hall)}
+  cab2.connect(lv);lv.connect(mono);mono.connect(pan);pan.connect(o);o.connect(gBus);lv.connect(sd);sd.connect(auWet('gr',rev));if(GT.hall){lv.connect(hd);hd.connect(GT.hall)}
   const A={in:inp,g1,s1,tight,scoop,thump,pres,cab1,cab2,sd,o,hd,mono,pan,lv,pm:'w',v:1,tk:''};GT.x[i]=A;cpAmpTone(A,GTV);return A}
 function cpAmpSet(A,y,v,t,page){if(A.pm!==y.pan){const w=y.pan==='w'||!y.pan;A.mono.channelCount=w?2:1;A.mono.gain.setTargetAtTime(w?1:1.6,t,.01);A.pan.pan.setTargetAtTime(y.pan==='l'?-1:y.pan==='r'?1:0,t,.01);A.pm=y.pan}
   if(A.v!==v){A.lv.gain.setTargetAtTime(v,t,.02);A.v=v}const tk=y.tn&&GTP[y.tn]?y.tn:'';if(A.tk!==tk){cpAmpTone(A,tk?cpToneV(tk):page);A.tk=tk}}
