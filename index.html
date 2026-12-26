@@ -1752,22 +1752,24 @@ body.wsph .strf .gdin{display:none}body.wsph #gdb{grid-column:3}
 .ud{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;height:38px;padding:0 13px;border:2px solid #000;border-radius:4px;background:#000;color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ud b{font-weight:600}.ud svg{flex:none}
 .ud.no{background:#fff;border-color:#b5b5b5;color:#6f6f6f;cursor:default}
-.ud.rd{background:#fff;color:#000;padding:0 9px}.ud.rd svg{transform:scaleX(-1)}
+.ud.rd{background:#fff;color:#000;padding:0 11px}.ud.rd svg{transform:scaleX(-1)}
 .ud[hidden],#cpundo,#mxundo,#pedundo,#ggundo,#kgundo{display:none!important}
 /* undo never moves: beside play it is on the left of the arrow, at the end of a line on its right */
 .ctl>.tp{order:-3}.ctl>.uds{order:-2}.uds.e .ud.rd{order:-1}
-body.wsph .ctl>.uds{order:10}body.wsph .ctl .ud{height:36px;padding:0 9px;gap:5px;font-size:16px}body.wsph .ctl .ud.rd{order:-1;padding:0 7px}
+body.wsph .ctl>.uds{order:10}body.wsph .ctl .ud{height:36px;padding:0 9px;gap:5px;font-size:16px}body.wsph .ctl .ud.rd{order:-1}
 body.wsph .ctl #sk{flex:1 1 50%;min-width:0}
 #mxdlg>.uds{position:absolute;top:16px;right:18px}
 .uds.dr{display:none}body.wsph .uds.dr{display:inline-flex;margin-left:auto}body.wsph .uds.dr .ud{height:36px;padding:0 9px;gap:5px;font-size:16px}.uds.dr .ud b{font-family:inherit!important;font-size:16px!important;font-weight:600!important;line-height:1!important;margin:0!important}
-body.wsph #blklib .uds.dr{margin-left:0}body.wsph #blklib .uds.dr :is(b,.rd){display:none!important}body.wsph #blklib .uds.dr .ud{width:38px;padding:0}
+/* the library drawer has room for two signs: after an undo the arrow back takes the place of the paw */
+body.wsph #blklib .uds.dr{margin-left:0}body.wsph #blklib .uds.dr b,body.wsph.udr #blklib .gdlb{display:none!important}body.wsph.udr #blklib .uds.dr{margin-left:auto}body.wsph #blklib .uds.dr .ud{width:38px;padding:0}
 @media(min-width:820px){#pnbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}#pnbar>.uds .ud{height:auto}#pnbar>.pnown,#pnbar>#sk{grid-column:1/-1}}
 @media(max-width:819px){#pnbar{grid-template-columns:104px minmax(0,1fr) auto}#pnbar>.uds{order:3}#pnbar .ud{height:46px;padding:0 7px;flex-direction:column;gap:2px;font-size:14px}#pnbar .pnown i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pnbar .pnown span{min-width:0}.udr #pnbar .pnown :is(i,svg){display:none}.udr #pnbar .pnown b{font-size:17px;white-space:nowrap}body[data-mode="now"] #toast{bottom:140px}}
 /* a narrow computer window or a tablet: the tempo without its slider, then the time line on a line of its own */
 @media(max-width:1190px){body.ws:not(.wsph) .ctl .bpm input[type=range]{display:none}}
+@media(min-width:1061px) and (max-width:1190px){.ctl>.uds .ud.rd b{display:none}body.ws:not(.wsph) .ctl #sk{min-width:170px}}
 @media(max-width:1060px){body.ws:not(.wsph) .ctl.band{flex-wrap:wrap;gap:6px 8px}body.ws:not(.wsph) .ctl #sk{flex:1 0 100%;order:9}body.ws:not(.wsph) .ctl .bpm{margin-left:auto}}
-@media(max-width:900px){body.ws:not(.wsph) .ctl .mut>span:first-child{display:none}}
-@media(max-width:379px){body.wsph #blklib .wsh{gap:4px}body.wsph #blklib .wsh>[data-lib]{padding:0 7px;min-width:0}body.wsph .ctl.band{gap:4px}body.wsph .ctl .bpm :is(#minus,#plus){width:30px;min-width:30px;padding:0}body.wsph .ctl .bpm output{min-width:1.4em;font-size:21px}body.wsph .ctl :is(#wsopt,#wsmut){font-size:13px;padding:0 4px;min-width:0}}
+@media(max-width:900px){body.ws:not(.wsph) .ctl :is(.mut>span:first-child,.uds .ud.rd b){display:none}}
+@media(max-width:379px){body.wsph .ctl .ud.rd b{display:none}body.wsph #blklib .wsh{gap:4px}body.wsph #blklib .wsh>[data-lib]{padding:0 7px;min-width:0}body.wsph .ctl.band{gap:4px}body.wsph .ctl .bpm :is(#minus,#plus){width:30px;min-width:30px;padding:0}body.wsph .ctl .bpm output{min-width:1.4em;font-size:21px}body.wsph .ctl :is(#wsopt,#wsmut){font-size:13px;padding:0 4px;min-width:0}}
 </style>
   <h3>mix enregistrés</h3>
   <div class="save"><input id="mxname" maxlength="60" placeholder="nom du mix" aria-label="nom du mix"><button class="sm" id="mxsave">enregistrer cette chaîne</button></div>
@@ -6184,7 +6186,7 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
  // ───── pub76: one undo for everything, in the order things were done, wherever they were done.
  // A step holds the whole state before it and after it, as texts shared with the steps beside it. A write to the storage of this browser is the sign that
  // something changed; a step lasts from one press or key to the next. Play, mute, windows and opening another song are no steps. Nothing of it is stored.
- const UD={u:[],r:[],b:null,on:false,d:new Map(),g:0,held:false,seen:false,tg:0,th:0,w:null,k:'',go:false,sl:null,me:false,t0:0,q:true};
+ const UD={u:[],r:[],b:null,on:false,d:new Map(),g:0,held:false,seen:false,tg:0,th:0,w:null,k:'',go:false,sl:null,me:false,t0:0,q:true,n:0};
  const UK={bl_ped1:'ped',bl_pus1:'pus',bl_gus1:'gus',bl_kus1:'kus',bl_cp1:'song',bl_xp1:'xp',bl_songs:'list',bl_pubmix2:'mix',bl_mx:'mx',bl_tr:'tr',bl_rm:'rm',bl_tun:'tun',bl_gam:'tun',bl_fav:'fav',bl_pn:'pn',bl_dset:'set',bl_g2:'set',bl_kit:'set',bl_gtnu:'set',bl_ec:'set',bl_gk:'set',bl_hum:'set'};
  const UG={song:['vc','cur'],list:['songs','tabs','cur'],mix:['v','own','now'],bpm:['bs']},UO={song:1,set:1,mx:1,tr:1},UE='{"b":120,"lp":0,"w":0,"t":[]}';
  const udHi=s=>String(s).replace(/,"hi":\d+/g,''),udU=s=>cUnpack(JSON.parse(s)),udLs=k=>{try{return localStorage.getItem(k)}catch(e){return null}},udJ=s=>{try{return JSON.parse(s)}catch(e){return null}},udCp=o=>JSON.parse(JSON.stringify(o));
@@ -6297,7 +6299,7 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
  const udTop=back=>{const A=back?UD.u:UD.r;while(A.length){const e=A[A.length-1];if(e.c.join()!=='bpm'||e.b.bs===song)return e;A.pop()}return null};
  WS.undo=redo=>{udFlush();const e=udTop(!redo);if(!e){udUI();toast(redo?'nothing to do again':'nothing to undo yet');return}
   (redo?UD.r:UD.u).pop();UD.on=false;try{udApply(redo?e.a:e.b,e,redo?e.w1:e.w0)}catch(x){console.error(x)}finally{UD.d.clear();UD.b=udRead();UD.k=CPSLOT+'|'+SL.cur+'|'+(VIS.c||'');UD.g++;UD.on=true}
-  (redo?UD.u:UD.r).push(e);e.g=0;const S=e.b;if(!redo)setTimeout(()=>{if(!playing&&song===S.bs&&bpm!==S.bpm)setBpm(S.bpm)},20);toast((redo?'done again: ':'undone: ')+udSay(e));udUI()};
+  (redo?UD.u:UD.r).push(e);e.g=0;const S=e.b;if(!redo)setTimeout(()=>{if(!playing&&song===S.bs&&bpm!==S.bpm)setBpm(S.bpm)},20);toast((redo?'done again: ':'undone: ')+udSay(e)+(!redo&&UD.n++<2?' · “redo” does it again':''));udUI()};
  WS.udNext=redo=>{udFlush();const e=udTop(!redo);return e?udSay(e):''};WS.uh=udHit;
  WS.udInit=()=>{const S=Storage.prototype,s0=S.setItem,r0=S.removeItem,see=(st,k,v)=>{try{if(UK[k]&&UD.on&&st===localStorage)udHit(UK[k],v)}catch(e){}};
   S.setItem=function(k,v){see(this,k,v);return s0.apply(this,arguments)};S.removeItem=function(k){see(this,k,null);return r0.apply(this,arguments)};
@@ -7487,7 +7489,7 @@ try{(function(){
 // ── pub76, at the end of the page: the undo buttons, all the same one: beside play, beside the play of “play now”, in the mixer, and in the drawers of a phone
 try{(function(){if(!WS.undo)return;
  const AR='<svg viewBox="0 0 22 19" width="21" height="18" aria-hidden="true" focusable="false"><path d="M8.2 2 2.6 7.4l5.6 5.4M3.4 7.4h10a4.7 4.7 0 0 1 0 9.4H8.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const box=id=>{const s=document.createElement('span');s.className=id?'uds':'uds e';s.innerHTML='<button type="button" class="ud no" data-ud="u" aria-label="undo" aria-disabled="true"'+(id?' id="undo"':'')+'>'+AR+'<b>undo</b></button><button type="button" class="ud rd" data-ud="r" aria-label="redo"'+(id?' id="redo"':'')+' hidden>'+AR+'</button>';return s};
+ const box=id=>{const s=document.createElement('span');s.className=id?'uds':'uds e';s.innerHTML='<button type="button" class="ud no" data-ud="u" aria-label="undo" aria-disabled="true"'+(id?' id="undo"':'')+'>'+AR+'<b>undo</b></button><button type="button" class="ud rd" data-ud="r" aria-label="redo"'+(id?' id="redo"':'')+' hidden>'+AR+'<b>redo</b></button>';return s};
  document.querySelector('.ctl .tp').after(box(1));$('pngo').after(box(0));$('mxh').after(box(0));
  // on a phone the two drawers cover the top of the page: each has its own
  ['blklib','wsside'].forEach(i=>{const x=document.querySelector('#'+i+' .wsh>.wsshut');if(x){const u=box(0);u.className='uds e dr';x.before(u)}});
