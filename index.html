@@ -1705,6 +1705,46 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 #maxsec .sxrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:12px 0 0}#maxsec .sxrow p{margin:0}
 @media(max-width:700px){#maxsec{display:flex;flex-direction:column}#maxsec .sxrow{order:1;margin:2px 0 14px}#maxsec .maxcols{order:2}}
 .wyfig{display:block;width:100%;max-width:640px;height:auto;margin:10px 0 4px}
+/* pub75: the guide */
+#gdb{grid-column:2;grid-row:1;justify-self:end;display:inline-flex;align-items:center;gap:7px;height:38px;min-height:0;padding:0 11px}
+#gdb i,.gdh>i,.gdin i,#gdr b{display:block;background:currentColor;-webkit-mask:url(cats/paw.png) center/contain no-repeat;mask:url(cats/paw.png) center/contain no-repeat}
+#gdb i,.gdin i{width:19px;height:17px;flex:none}
+#gdb.on{background:#000;color:#fff;border-color:#000}
+.gdin{display:inline-flex;align-items:center;gap:7px}
+#gdc{position:fixed;z-index:88;left:14px;top:14px;width:274px;box-sizing:border-box;padding:9px 12px 11px 13px;background:#000;color:#fff;border:0;border-radius:7px;box-shadow:0 0 0 2px #fff,0 8px 26px rgba(0,0,0,.3);font-size:16px;line-height:1.36;text-align:left}
+#gdc[hidden],#gdr[hidden],#gdc [hidden]{display:none}
+.gdh{display:flex;align-items:center;gap:7px;min-height:26px}
+.gdh>i{width:18px;height:16px;flex:none}.gdh b{font-weight:400;font-style:italic;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gdh span{font-size:13px;opacity:.72;white-space:nowrap}
+#gdc button{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.45);border-radius:4px;min-height:32px;padding:4px 11px;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+#gdc button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(hover:hover){#gdc button:hover{background:#fff;color:#000;border-color:#fff}}
+#gdc .gdx{margin-left:auto;border:0;min-width:32px;padding:0;font-size:21px;line-height:1;text-align:center}
+.gdl{height:2px;margin:5px 0 0;background:rgba(255,255,255,.26)}.gdl i{display:block;height:2px;width:0;background:#fff;transition:width .3s}
+#gdc .gdt{margin:7px 0 9px;max-width:none;color:#fff;font-size:16px;line-height:1.36}
+.gdf{display:flex;flex-wrap:wrap;gap:7px}.gdf .gds{font-size:15px}
+#gdc .gdm{background:#fff;color:#000;border-color:#fff}
+@media(hover:hover){#gdc .gdm:hover{background:none;color:#fff}}
+#gdc:is([data-s=home],[data-s=end],[data-s=away]) .gdf{flex-direction:column;align-items:stretch}
+#gdc.ok .gdt{opacity:.5}
+#gdr{position:fixed;z-index:87;box-sizing:border-box;pointer-events:none;border:3px solid #000;border-radius:8px;box-shadow:0 0 0 2px #fff,inset 0 0 0 1.5px #fff;transition:left .16s,top .16s,width .16s,height .16s}
+#gdr>i{position:absolute;right:-21px;bottom:-23px;width:36px;height:33px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);animation:gdtap 1.15s ease-in-out infinite}
+#gdr>i>b{width:100%;height:100%;background:#000}
+#gdr.l>i{right:auto;left:-19px;transform:scaleX(-1)}#gdr.u>i{bottom:auto;top:-21px}
+@keyframes gdtap{0%,100%{translate:5px 6px}42%{translate:0 0}55%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){#gdr,.gdl i{transition:none}#gdr>i{animation:none}}
+@media(min-width:760px){body.gdon :is(#toast,#ask){left:50%;transform:translateX(-50%)}}
+@media(max-width:1000px){#gdb span{display:none}#gdb{padding:0 8px}}
+@media(max-width:759px){#gdb{justify-content:center;width:36px;height:36px;padding:0}
+ #gdc{width:calc(100vw - 12px);padding:5px 6px 8px 11px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:4px}
+ #gdc .gdh{display:contents}.gdh>i{display:none}.gdh b{grid-column:1;grid-row:1;align-self:center;padding-right:58px}.gdh span{grid-column:1;grid-row:1;align-self:center;justify-self:end;padding-right:4px}
+ #gdc .gdx{grid-column:3;grid-row:1}.gdl{grid-column:1/4;grid-row:2;margin:3px 5px 0 0}#gdc .gdt{grid-column:1/4;grid-row:3;margin:6px 5px 2px 0;font-size:15.5px;line-height:1.32}
+ .gdf{grid-column:2;grid-row:1;flex-wrap:nowrap;align-items:center}#gdc:is([data-s=home],[data-s=end],[data-s=away]) .gdf{grid-column:1/4;grid-row:4;margin:6px 5px 0 0}#gdc button{min-height:36px}#gdc .gdf .gds{font-size:14.5px}
+ #gdc:not([data-s=step]) .gdh b{padding-right:0}#gdc[data-s=away] .gdh b{padding-right:58px}}
+.gdlb{display:none}body.wsph .gdlb{display:inline-flex;justify-content:center;width:36px;padding:0;margin-left:auto}body.wsph .gdlb+.wsshut{margin-left:0}
+body.wsph .strf .gdin{display:none}body.wsph #gdb{grid-column:3}
+@media(max-width:388px){body.wsph header.band>#wsmenu{font-size:0;width:36px;padding:0}body.wsph header.band>#wsmenu::before{content:"☰";font-size:17px}}
+@media(max-width:350px){body.wsph header.band>#kayra{width:38px}}
+@media(max-height:480px){body.wsph #gdb{grid-column:4}}
 </style>
   <h3>mix enregistrés</h3>
   <div class="save"><input id="mxname" maxlength="60" placeholder="nom du mix" aria-label="nom du mix"><button class="sm" id="mxsave">enregistrer cette chaîne</button></div>
@@ -1745,7 +1785,8 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 <section class="band" id="help">
   <h2>how to use</h2>
   <ol class="how">
-    <li><b>Play now.</b> Four questions: a style, a length, the instrument you play yourself, and what you want to work on. “play” counts in and starts a song put together by rules, without any AI, from the ready riffs and drum patterns: one style, tempos that are close, keys that fit, a calm start that builds up, and an end at the length you asked for. Your instrument stays silent so that you can play it. The fourth question changes the rules: a warm-up that speeds up by itself, only the loudest part with bars to breathe, slow chord changes, one transition in a loop, one groove that stays, or a band that goes up and down without warning. While it plays, tap a part of the piece and only that part goes round; tap it again and the song goes on. “same as last time” starts again with your last answers. “change the pieces” opens the song, part by part, under “ready riffs”; your own mix stays saved.</li>
+    <li><b>The guide.</b> The paw at the top of the page. “try everything” goes through the buttons of the tab you are in, one at a time, while you make music with them: a ring shows the button, you press it, the guide waits. “skip” goes past a step, and you can stop and go on another day. “guide me while i work” looks at what is open, also while you write a riff or a beat, and shows one next idea. The guide is a list of fixed rules, without any AI: it presses nothing and adds nothing by itself.</li>
+    <li><b>Play now.</b> Four questions: a style, a length, the instrument you play yourself, and what you want to work on. “play” counts in and starts a song put together by rules, without any AI, from the ready riffs and drum patterns: one style, tempos that are close, keys that fit, a calm start that builds up, and an end at the length you asked for. Your instrument stays silent so that you can play it. The fourth question changes the rules: a warm-up that speeds up by itself, only the loudest part with bars to breathe, slow chord changes, one transition in a loop, one groove that stays, or a band that goes up and down without warning. While it plays, tap a part of the piece and only that part goes round; tap it again and the song goes on. “same as last time” starts again with your last answers. “change the pieces” opens the song as a new one under “my songs”, block by block; your own songs and your mix stay as they are.</li>
     <li><b>Listen.</b> Tap a riff or a drum pattern in the lists: it plays at once, and a second tap stops it. The play button and the space bar start and stop too, with a count-in when “count-in” is ticked. Stop keeps the place: play goes on from the bar where it stopped, and the small button beside it goes back to the start. The line beside the play button says what is playing and at which bar, or what play will start; the time line under it shows where the music is: tap it, or drag along it, to go somewhere else.</li>
     <li><b>Mute and practise.</b> Beside the play button, “mute” silences an instrument and brings it back: guitar, bass, drums, keys. Its grid keeps moving, so mute the instrument you play yourself and play along. Under the bar, with the other settings, “loop” keeps a riff going round with its drums, and “speed up” raises the tempo by itself, a few bpm at a time.</li>
     <li><b>Change.</b> What plays shows in the grids: one row per drum, one row per string. Tick a box and you get your own copy to change. A copy of a ready riff stays inside Kayra with it; “new empty riff” starts one that is fully yours. What is yours starts alone: the page asks before it adds drums, a bass or a riff to it. “swing” gives a triplet feel: the first three boxes of each beat become a triplet. On a phone, “bigger boxes” under a grid makes them easier to tick.</li>
@@ -4841,7 +4882,7 @@ try{(function(){
  const CI=SONGS.length;SONGS.push({name:'your mix',g:'_mix',own:true,bpm:120,tabr:{},secs:[["partie 1",null,1,null,null,.1,null,null]]});
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const grp=(arr,sel,none)=>{const fs=[...new Set(arr.map(x=>x.f))];return `<option value="">${none}</option>`+fs.map(f=>`<optgroup label="${esc(f)}">`+arr.filter(x=>x.f===f).map(x=>`<option value="${esc(x.n)}"${x.n===sel?' selected':''}>${esc(x.l)}</option>`).join('')+'</optgroup>').join('')};
- let MX={b:120,p:[]};
+ let MX={b:120,p:[]};WS.mix=()=>MX;
  const clean=t=>String(t==null?'':t).replace(/[\u0000-\u001f<>]/g,'').replace(/"/g,'”').replace(/`/g,'’').slice(0,24);
  const ok=m=>m&&Array.isArray(m.p)&&m.p.length<=64;
  // motifs à soi dans un lien : identifiant tiré du contenu, jamais d'écrasement d'un motif local
@@ -5010,7 +5051,7 @@ try{(function(){
  const cpWill=()=>{try{return cPlan().T?['s','']:null}catch(e){return null}};
  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#play,#fplay');if(!b||playing||CPGO||WS.raw||!cMode())return;
   let ok=false;try{ok=cBuild()}catch(x){console.error(x)}if(ok){cPick();return}e.preventDefault();e.stopPropagation();const w=WS.what(WS.edn());
-  toast((document.body.dataset.xp?'the experiment is empty: press “mix everything”, or “+ layer”':'your song is empty: press “+ layer”, or “+ song” on a riff in the library')+(w?'. ▶ beside “'+w.n+'” plays it alone':''))},true);
+  toast((document.body.dataset.xp?'the experiment is empty: press “mix everything”, or “+ layer”':CP.t.some(t=>t.f||t.c.some(c=>c.r))?'no layer is heard: press “mute” or “solo” again under “layers”':'your song is empty: press “+ layer”, or “+ song” on a riff in the library')+(w?'. ▶ beside “'+w.n+'” plays it alone':''))},true);
  function cArm(f){if(!cMode()||playing)return;try{if(cBuild()){cPick();try{resShow()}catch(e){}}else{if(song===CJ)cOut();if(bpm!==CP.b)setBpm(CP.b)}}catch(e){}}
  function cGo(once){CPF='song';CPA='';let okb=false;try{okb=cBuild(once)}catch(e){}if(!okb){cSay('put a riff or a drum pattern on a layer first');return false}if(playing)stop();cPick();CPGO=true;RESARM=!once;try{$('play').click()}finally{CPGO=false;RESARM=false}return true}
  // un changement pendant que le morceau tourne : on recompile et on reprend à la même mesure
@@ -5243,6 +5284,7 @@ try{(function(){
  // une ligne se tait si elle est coupée, ou si une autre est en solo. Le solo sert à écouter : il n'est jamais enregistré
  const cOff=t=>!!t.m||(CP.t.some(z=>WS.so.has(z.id))&&!WS.so.has(t.id));
  // pub74: the layers, for the mixer window
+ WS.cp=()=>CP;WS.tls=()=>TLS;
  {let LK=null;const live=()=>{if(playing&&song===CJ)cLive()};WS.mx={list:()=>CP.t.map((t,i)=>({i,n:t.n,v:t.v,m:!!t.m,so:WS.so.has(t.id),q:(t.q||[0,0,0]).slice()})),
   eq:(i,j,v)=>{const t=CP.t[i];if(!t)return;if(LK!==t){cKeep();LK=t}const q=(t.q||[0,0,0]).slice();q[j]=v;const k=lqOk(q);if(k)t.q=k;else delete t.q;const z=SONGS[CJ];if(z&&z.cp){z.lq=z.lq||{};if(k)z.lq[t.id]=[t.k].concat(k);else delete z.lq[t.id]}lqLive(t.id,[t.k].concat(k||[0,0,0]))},
   lv:(i,v)=>{const t=CP.t[i];if(!t)return;if(LK!==t){cKeep();LK=t}t.v=cNum(v/100,0,1.5,1);live();WS.draw()},
@@ -5268,7 +5310,7 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
  const srRow=([k,n,t],i)=>`<button type="button" class="strr" data-st="${k}"><b>${n}</b><span><i style="left:0;width:49%">${t}</i><i style="left:50%;width:${[33,49,41][i]}%"></i></span></button>`;
  const srSel=()=>`<label>style <select id="stsel">${PNS.map(x=>`<option value="${x.id}"${x.id===srSty()?' selected':''}>${x.t}</option>`).join('')}</select></label>`;
  const srSty=()=>SRS.s||(PNS.some(x=>x.id===PN.s)?PN.s:PNS[0].id);
- const srHtml=()=>`<div class="str" role="group" aria-label="start a song"><h3>drums + guitar + bass = a song</h3><p>Each layer is an instrument. All the layers play at the same time. Press a layer to put something in it.</p><div class="strg">${SRR.map(srRow).join('')}<u aria-hidden="true"></u></div><div class="strf">${srSel()}<button type="button" class="sm" data-st="a">fill the three layers</button><span class="stro">or pick from the library</span></div></div>`;
+ const srHtml=()=>`<div class="str" role="group" aria-label="start a song"><h3>drums + guitar + bass = a song</h3><p>Each layer is an instrument. All the layers play at the same time. Press a layer to put something in it.</p><div class="strg">${SRR.map(srRow).join('')}<u aria-hidden="true"></u></div><div class="strf">${srSel()}<button type="button" class="sm" data-st="a">fill the three layers</button><span class="stro">or pick from the library</span><button type="button" class="sm gdin" data-gd="me"><i aria-hidden="true"></i>guide me</button></div></div>`;
  // the first rows are there, others are missing: they stay visible, empty, under the others. Once drums and guitar are in: play.
  const srMore=()=>{if(CPSLOT==='x'||CP.t.length>3)return'';const d=srHas('d'),g=srHas('g'),b=srHas('b');if(!d&&!g&&!b)return'';let h=0;try{h=localStorage.getItem('bl_sth')==='1'}catch(e){}
   if(d&&g)return h?'':`<div class="str strm"><div class="strf"><button type="button" class="sm on" data-st="p">play the layers together</button>${b?'':'<button type="button" class="sm" data-st="b">+ bass</button>'}<button type="button" class="sm" data-st="h" aria-label="hide this line">×</button></div></div>`;
@@ -6629,12 +6671,12 @@ try{(function(){
   const closeWin=()=>{if(!WIN)return;const {b,sh,f}=WIN;WIN=null;const h=$('wswh');if(h)h.remove();b.classList.remove('wswin');b.removeAttribute('role');if(sh)b.classList.add('shut');if(b.id==='blkend')flow.after($('ainote'));veil();try{(f||mb).focus({preventScroll:true})}catch(e){}};
   const openWin=b=>{if(!b)return;if(WIN&&WIN.b===b)return;closeWin();pop(null);peek('');WIN={b,sh:b.classList.contains('shut'),f:document.activeElement};b.classList.remove('shut');if(b.id==='blkend')b.appendChild($('ainote'));const h=mk('div','wswh'),x=say(btn('×','sm'),'close this window');x.addEventListener('click',closeWin);h.append(x);b.insertBefore(h,b.firstChild);b.classList.add('wswin');b.setAttribute('role','dialog');b.scrollTop=0;veil();try{x.focus({preventScroll:true})}catch(e){}};
   flow.appendChild(back);back.hidden=true;back.addEventListener('click',()=>{if(WIN)closeWin();else{pop(null);peek('')}});
-  mb.addEventListener('click',()=>pop(mbox,mb));ob.addEventListener('click',()=>pop($('ctlopts'),ob));ub0.addEventListener('click',()=>pop(ctl.querySelector('.mut'),ub0));pops.forEach(([b,m])=>b.addEventListener('click',()=>pop(m,b)));
+  mb.addEventListener('click',()=>pop(mbox,mb));ob.addEventListener('click',()=>pop($('ctlopts'),ob));ub0.addEventListener('click',()=>pop(ctl.querySelector('.mut'),ub0));pops.forEach(([b,m])=>{m.gdo=b;b.addEventListener('click',()=>pop(m,b))});slp.gdo=sla;slw.gdo=sln;mbox.gdo=mb;$('ctlopts').gdo=ob;ctl.querySelector('.mut').gdo=ub0;Object.values(BOX).forEach(x=>{x.gdo=tl});tl.id='wstl';toc.id='wstoc';
   tb.addEventListener('click',e=>{const m=e.target.closest('.wspop');if(m&&e.target.closest('button'))setTimeout(()=>pop(null),0)});
   mbox.addEventListener('click',e=>{const b=e.target.closest('[data-w]'),a=e.target.closest('a');if(a){pop(null);return}if(!b)return;const w=b.dataset.w;pop(null);if(w==='@info'){const i=ab.querySelector('a[href="#info"]');if(i)i.click()}else openWin($(w))});
   [sl,sr,bl,br].forEach(b=>b.addEventListener('click',()=>peek(B.classList.contains('wsp'+b.dataset.p)?'':b.dataset.p)));[lx,rx].forEach(b=>b.addEventListener('click',()=>peek('')));
   pins.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;ST[k]=ST[k]?0:1;keepS();peek('');WS.fit()}));
-  document.addEventListener('pointerdown',e=>{const t=e.target;if(!WS.on||!t.closest||t.closest('#ask,#toast,dialog,#ktip'))return;if(POP&&!t.closest('.open')&&!(POP.by&&POP.by.contains(t))&&t!==back)pop(null);if(!PH&&!t.closest('#blklib,#wsside,.wsstrip,section.ctl'))peek('')},true);
+  document.addEventListener('pointerdown',e=>{const t=e.target;if(!WS.on||!t.closest||t.closest('#ask,#toast,dialog,#ktip,#gdc'))return;if(POP&&!t.closest('.open')&&!(POP.by&&POP.by.contains(t))&&t!==back)pop(null);if(!PH&&!t.closest('#blklib,#wsside,.wsstrip,section.ctl'))peek('')},true);
   document.addEventListener('click',e=>{if(WIN&&e.target.closest&&e.target.closest('.wswin .btb')){e.preventDefault();e.stopPropagation();closeWin()}},true);
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!WS.on||document.querySelector('dialog[open]'))return;const p=B.classList.contains('wspl')||B.classList.contains('wspr');if(!WIN&&!POP&&!p)return;e.preventDefault();e.stopPropagation();if(WIN)closeWin();else if(POP){const b=POP.by;pop(null);if(b)b.focus()}else peek('')},true);
 
@@ -6971,6 +7013,317 @@ try{(function(){
  on('mxo',open);on('pnmix',open);on('mxno',shut);
  on('mxflat',()=>{if(V==='l')WS.mx.flat();else{for(const k in EQS){EQS[k]=[0,0,0,0];eqApply(k)}eqSave()}mxDraw()});
  D.addEventListener('click',e=>{if(e.target===D)shut()});
+})()}catch(e){console.error(e)}
+// ── pub75: the guide, only when asked. “try everything” is one list of steps per tab: the person presses, the page waits.
+// “guide me” reads what is open and shows one next idea. Fixed rules, no AI: it never presses, adds, changes or plays anything.
+try{(function(){
+ const B=document.body,q1=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+ const TN={now:'play now',ready:'ready riffs',compose:'my songs',experiment:'experiment'},TO=Object.keys(TN);
+ const tab=()=>B.dataset.xp?'experiment':TN[B.dataset.mode]?B.dataset.mode:'now',win=()=>WS.on?$('wsmid').dataset.win:'',dlg=()=>q1('dialog[open]');
+ const cv=e=>{if(!e||!e.isConnected)return false;if(e.checkVisibility){if(!e.checkVisibility({contentVisibilityAuto:true,visibilityProperty:true}))return false}else if(!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&r.right>2&&r.left<innerWidth-2};
+ const onq=s=>{const e=q1(s);return !!e&&e.classList.contains('on')};
+
+ // ── what the song, the mix, the riff, the pattern and the keys part hold
+ const cp=()=>WS.cp(),has=k=>cp().t.some(t=>t.k===k&&(t.f||t.c.some(c=>c.r))),blocks=k=>cp().t.filter(t=>t.k===k).reduce((a,t)=>a.concat(t.c.filter(c=>c.r)),[]),bars=()=>cp().t.reduce((a,t)=>Math.max(a,...t.c.map(c=>c.s+c.n)),0);
+ const blk=()=>{const z=WS.tls();return z&&z.k==='b'?z.id+'|'+cp().t.reduce((a,t)=>t.id===z.id?t.c.indexOf(z.c):a,-1):''},nme=()=>(WS.slData().l.find(z=>z.id===WS.slData().cur)||{}).n||'';
+ const own=r=>!!gUser(r)||isUser(r)||KUS.some(u=>u.id===r),mx=()=>WS.mix(),lastP=()=>mx().p[mx().p.length-1]||null;
+ const pat=()=>{const p=P[dS()];return p&&isUser(p[0])?p:null},pHit=(p,v,i)=>{const s=(p[3]||{})[v]||'';return !!s[i]&&s[i]!=='.'},pLen=p=>Math.max(1,Math.round(Math.max(16,...Object.values(p[3]||{}).map(x=>x.length))/16));
+ const rif=()=>{const u=GSEL?gUser(GSEL):null;return u?{u,b:u.bars.map(x=>String(x).trim().split(/\s+/))}:null},tok=(r,i)=>{const b=r.b[i>>4],x=b&&b[i&15];return x&&x!=='-'?x:''},nIn=(r,b)=>r.b[b]?r.b[b].filter(x=>x!=='-').length:0;
+ const kpt=()=>{const id=WS.kid?WS.kid():null;return id?KUS.find(u=>u.id===id)||null:null};
+ // a simple beat for each style: boxes counted from 0
+ const E8=[0,2,4,6,8,10,12,14],VN={kick:'kick',snare:'snare',hat:'hi-hat',ride:'ride'},BT={metal:{kick:[0,2,8,10],snare:[4,12],hat:E8},doom:{kick:[0,6],snare:[8],hat:[0,4,8,12]},'black metal':{kick:[0,4,8,12],snare:[2,6,10,14],ride:[0,4,8,12]},punk:{kick:[0,6,10],snare:[4,12],hat:E8},rock:{kick:[0,8,10],snare:[4,12],hat:E8},funk:{kick:[0,3,10],snare:[4,12],hat:E8},blues:{kick:[0,8],snare:[4,12],hat:[0,3,4,7,8,11,12,15]},jazz:{ride:[0,4,7,8,12,15],hat:[4,12],kick:[0,8]},dub:{kick:[8],snare:[8],hat:E8}};
+ const BG={doom:'doom',funeral:'doom',sludge:'doom',dsbm:'doom',black:'black metal',punk:'punk',hc:'punk',ska:'punk',rock:'rock',boogie:'rock',gaze:'rock',folk:'rock',funk:'funk',blues:'blues',slowblues:'blues',jazz:'jazz',jazzblues:'jazz',bossa:'jazz',dub:'dub',dubstep:'dub'};
+ let GS='';const sty=()=>BG[GS]||BG[GENRE]||'metal',bNext=(p,g)=>{for(const v in BT[g])for(const i of BT[g][v])if(!pHit(p,v,i))return{v,i};return null},bSay=(g,v)=>VN[v]+' in '+(BT[g][v].length>1?'boxes ':'box ')+BT[g][v].map(i=>i+1).join(', ').replace(/, (\d+)$/,' and $1');
+ const b2=p=>Object.values(p[3]).reduce((a,x)=>a+x.slice(16,32).replace(/\./g,'').length,0),cell=(v,i)=>'#grid .cell[data-c="'+v+'"][data-i="'+i+'"]',gc=i=>'#ggrid .cell.gz[data-s="6"][data-i="'+i+'"]',kc=(m,i)=>'#kgrid .kc[data-m="'+m+'"][data-i="'+i+'"]';
+ const SX=(s,i)=>'#mxstrips .mxs[data-s="'+s+'"] input[data-i="'+i+'"]',all=(c,k)=>()=>qa(c+' [data-'+k+']').filter(e=>!e.hidden).map(e=>c+' [data-'+k+'="'+e.dataset[k]+'"]');
+ const NW=(k,n)=>cv(q1('[data-nn]'))?'[data-nn="'+n+'"]':'[data-nw="'+k+'"]',NT='Open a new one first, under “new”.';
+ const mxo=()=>$('mxdlg').open,MQ=(k,i)=>{const l=mxo()&&onq('#mxvw [data-v="l"]')?cp().t.findIndex(t=>t.k===k):-1;return l<0?SX(k,i):SX('L'+l,i)},MF=(k,i)=>!EQS[k][i]&&!(WS.on&&!ready()&&cp().t.some(t=>t.k===k&&t.q&&t.q[i-1]));
+ // the short riff of the practice: a way to play, a fret, a box
+ const RS=[['n',0,0,'Fret 0 is the open string. Press the lowest line on beat 1.'],['m',0,2,'“palm mute” is short and dark. Put one two boxes later.'],['n',3,4,'Fret 3, on beat 2.'],['p',5,8,'A power chord on fret 5, on beat 3.']],
+  RN=()=>{const r=rif();return r?RS.find(x=>!tok(r,x[2]))||null:RS[0]},RQ=()=>{const x=RN();if(!x)return null;return !onq('[data-gk="'+x[0]+'"]')?'[data-gk="'+x[0]+'"]':!onq('[data-gf="'+x[1]+'"]')?'[data-gf="'+x[1]+'"]':gc(x[2])};
+ const CH=[50,53,57],KN=()=>{const u=kpt();return u?CH.find(m=>!u.t.some(n=>n[1]===m&&n[0]===0)):CH[0]};
+
+ // ── the steps. h: chapter · t: what to do · q: the control · at: ring around the whole group · n: how many presses · each: every one of a list · ok: done when true · play: needs the music · by: what to press first when q is not there yet
+ const mixIn=(who,q)=>({h:'the mixer',t:'Open the mixer.',q,ok:mxo}),mixOut=[{t:()=>'“'+$('mxflat').textContent.trim()+'” puts the lines in the middle again.',q:'#mxflat'},{t:'Close the mixer.',q:'#mxno',ok:()=>!mxo()}];
+ const STEPS={
+ now:[
+  {h:'a song in three answers',t:'Choose a style.',q:'#pnst [data-s]',at:'#pnst'},
+  {t:'What do you play? The page leaves that instrument silent for you. With “i sing”, the whole band plays.',q:'#pnwho [data-p]',at:'#pnwho'},
+  {t:'How long? Move the line.',q:'#pnmin'},
+  {t:'Press play. It counts to four, then the band comes in.',q:'#pngo',ok:()=>playing},
+  {h:'while it plays',play:1,t:'Each box is a part of the song. Press one: it repeats. Press it again: the song goes on.',q:'#pnmap .pnm',at:'#pnmap',n:2},
+  {play:1,t:'Slower, faster: try both.',each:['#pnslow','#pnfast']},
+  {play:1,t:'Lower and higher change the key. The chords written above follow.',each:['#pnlow','#pnhigh']},
+  {play:1,t:'Close or far: how near the band sounds. Move the line.',q:'#pnsec .grm'},
+  {play:1,t:'“another one” makes a new song with the same answers.',q:'#pnnew'},
+  {h:'every style',play:1,t:()=>onq('#pnnew')?'Now “play the change”.':'The next style: press it, then “play the change”.',each:all('#pnst','s'),two:'#pnnew'},
+  {play:1,t:()=>onq('#pnnew')&&$('pnx').value.trim().length>2?'Now “play the change”.':'A style without a button? Type it: sludge, ska, dsbm.',q:()=>$('pnx').value.trim().length>2&&(onq('#pnnew')||document.activeElement!==$('pnx'))?'#pnnew':'#pnx',go:(x,ty)=>ty==='click'&&!!x.closest('#pnnew')&&$('pnx').value.trim().length>1},
+  {h:'what to work on',t:'Press them all. The line below says what each one does.',each:all('#pnwork','w')},
+  {play:1,t:()=>onq('#pnnew')?'Now “play the change”.':'Choose the one for today.',q:()=>onq('#pnnew')?'#pnnew':'#pnwork [data-w]',at:()=>onq('#pnnew')?null:'#pnwork',go:(x,ty)=>ty==='click'&&!!x.closest('#pnnew')},
+  mixIn('now','#pnmix'),
+  {t:'“everything” is for your speakers. Move its low, mid and high.',each:[SX('m',1),SX('m',2),SX('m',3)]},
+  {t:'Guitar and bass share the low notes. Take some low off the guitar.',q:SX('g',1)},
+  {t:'More high on the drums brings the cymbals forward.',q:SX('d',3)},
+  {t:'Every strip has a level. Move the one of the bass.',q:SX('b',0)},
+  {t:'Mute a strip, then bring it back.',q:'#mxstrips [data-a="mu"]',n:2},
+  ...mixOut,
+  {h:'after the song',t:'Stop.',q:'#pngo',ok:()=>!playing},
+  {t:'“change the pieces” opens this song under “my songs”: there, every block can be swapped.',q:'#pnchg',ok:()=>tab()!=='now',any:1}],
+ ready:[
+  {h:'the riffs',t:'Press a group to open it.',q:'#rifflib details.grp>summary',ok:()=>qa('#rifflib details.grp[open]').some(cv)},
+  {t:'Press a riff: it plays alone, in a loop.',q:'#rifflib .song',ok:()=>playing},
+  {t:'Stop it: the big button, or the same riff again.',q:'#play',ok:()=>!playing},
+  {t:'Every style has its own riffs. Press them all, one after the other.',each:all('#blklib nav.tabs','genre')},
+  {t:'Open a group of this style and press a riff.',q:'#rifflib .song'},
+  {t:'☆ keeps a riff you like.',q:'#rifflib .fav'},
+  {t:'★ shows only the ones you kept. Press it twice.',q:'#libfav',n:2},
+  {t:'Search every style at once: a name, a chord, a tempo. Type “doom”, “clean” or “150”.',q:'#libs'},
+  {t:'Empty the field: the whole library is back.',q:'#libs',ok:()=>!$('libs').value},
+  {h:'a mix',t:'“+ mix” puts a riff in your mix.',q:'#rifflib .add'},
+  {t:'Now the drums.',q:'[data-lib="d"]'},
+  {t:'Open a group, press a pattern and listen.',q:'#list .pt'},
+  {t:'“+ mix” puts it under the riff.',q:'#list .add'},
+  {t:'Add a second part.',q:'#mxadd'},
+  {t:'Choose its riff, then its drums.',q:()=>{const l=lastP();return '#mxparts .mxrow:last-of-type [data-f="'+(l&&l.r?'d':'r')+'"]'},ok:()=>{const l=lastP();return !!l&&!!l.r&&!!l.d}},
+  {t:'How many bars it lasts, and how loud it is.',each:['#mxparts .mxrow:last-of-type [data-f="n"]','#mxparts .mxrow:last-of-type [data-f="l"]']},
+  {t:'“loop” repeats one part alone. Press it, listen, press it again.',q:'#mxparts [data-a="so"]',n:2},
+  {t:'The arrows change the order.',q:'#mxparts [data-a="up"],#mxparts [data-a="dn"]'},
+  {t:'Play the whole mix.',q:'#play',ok:()=>playing},
+  {h:'play along',play:1,t:'See what is played, while it is played: guitar, drums, neck.',each:['button[data-win="g"]','button[data-win="d"]','button[data-win="n"]']},
+  {play:1,t:'Mute your instrument and play it yourself. Press it again to bring it back.',q:'#prg,#prb,#prd,#prk',n:2},
+  {play:1,t:'− and + change the tempo.',each:['#minus','#plus']},
+  {play:1,t:'Under “options”: a click, a swing, an echo. One after the other.',each:['#click','#sw','#ctlopts [data-ec="g"]','#ctlopts [data-ec="s"]']},
+  {t:'Take them off again. “skip” keeps what is on.',q:()=>['#click','#sw'].find(q=>q1(q).checked)||['#ctlopts [data-ec="g"]','#ctlopts [data-ec="s"]'].find(onq),ok:()=>!$('click').checked&&!$('sw').checked&&!onq('#ctlopts [data-ec="g"]')&&!onq('#ctlopts [data-ec="s"]')},
+  {play:1,t:'Key: guitar, bass and keys move, the drums stay.',each:['#trp','#trm']},
+  {play:1,t:'To learn a passage: “loop” repeats it, “speed up” raises the tempo each time.',each:['#prloop','#prsp']},
+  {t:'Take both off: the whole mix plays again.',q:()=>PR.loop?'#prloop':'#prsp',ok:()=>!PR.loop&&!PR.sp},
+  mixIn('ready','#mxo'),
+  {t:'Drums: less low, more high.',each:[SX('d',1),SX('d',3)]},
+  {t:'Bass: a little more mid makes the notes easier to hear.',q:SX('b',2)},
+  {t:'Everything: move the level.',q:SX('m',0)},
+  ...mixOut,
+  {h:'after the mix',t:'Stop.',q:'#play',ok:()=>!playing},
+  {t:'“random” makes a whole mix. “undo” brings yours back.',each:['#mxrnd','#mxundo'],by:'button[data-win="s"]'},
+  {t:'“→ my songs” turns the mix into a song with layers.',q:'#mxtoc'}],
+ compose:[
+  {h:'a new song',t:'“+ new song”, then “empty song”. Your other songs stay as they are.',q:'[data-sw=""]',ok:()=>!cp().t.some(t=>t.c.some(c=>c.r))},
+  {t:'Choose a style: the ready pieces are taken from it.',q:'#stsel'},
+  {t:'Put a beat.',q:'[data-st="d"]',ok:()=>has('d'),by:'#cpaddd'},
+  {t:'Put a riff.',q:'[data-st="g"]',ok:()=>has('g'),by:'#cpaddg'},
+  {t:'Put a bass line.',q:'[data-st="b"]',ok:()=>has('b'),by:'#cpsb'},
+  {t:'Press play: the layers sound together.',q:'#play',ok:()=>playing},
+  {t:'Stop.',q:'#play',ok:()=>!playing},
+  {h:'the blocks',t:()=>B.classList.contains('wsph')?'Press a block. Its notes open; its settings are in “song”, below the layers.':'Press a block. Its settings open under “layers”.',q:'#cptracks .tzb:not(.sel)',by:'#cptracks .tzb',pre:s=>{s.a=blk()},ok:s=>!!blk()&&blk()!==s.a},
+  {t:'Swap it for another piece.',q:'[data-tb="r"]'},
+  {t:'Later, earlier. Longer, shorter.',each:['[data-tb="s+"]','[data-tb="s-"]','[data-tb="n+"]','[data-tb="n-"]']},
+  {t:'A block has a level of its own.',q:'[data-tb="v"]'},
+  {t:'Put the same block once more.',q:'[data-tb="dup"]'},
+  {t:'See less, see more, see the whole song.',each:['#cptracks [data-tb="z-"]','#cptracks [data-tb="z+"]','#cptracks [data-tb="zf"]']},
+  {h:'your own beat',t:'Write a drum pattern: one bar is enough.',q:'[data-nn="1"]',by:'[data-nw="d"]',go:(x,ty)=>ty==='click'&&!!x.closest('[data-nn]')},
+  {t:()=>{const p=pat(),g=sty(),z=p&&bNext(p,g);if(!p)return NT;return 'A simple '+g+' beat: '+(z?bSay(g,z.v):'done')+'.'},q:()=>{const p=pat(),z=p?bNext(p,sty()):null;return z?cell(z.v,z.i):null},by:()=>pat()?'button[data-win="d"]':NW('d',1),of:()=>{const p=pat(),g=sty();let a=0,b=0;for(const v in BT[g])for(const i of BT[g][v]){b++;if(p&&pHit(p,v,i))a++}return a+' of '+b},ok:()=>{const p=pat();return !!p&&!bNext(p,sty())}},
+  {t:'▶ plays it alone. Press it again to stop.',q:'#wsown',n:2},
+  {t:'“+ song” puts it on the drum layer.',q:'#wstoc'},
+  {h:'your own riff',t:'Write a riff: two bars.',q:'[data-nn="2"]',by:'[data-nw="g"]',go:(x,ty)=>ty==='click'&&!!x.closest('[data-nn]')},
+  {t:()=>rif()?(RN()||RS[3])[3]:NT,q:()=>rif()?RQ():null,by:()=>rif()?'button[data-win="g"]':NW('g',2),of:()=>{const r=rif();return RS.filter(x=>r&&tok(r,x[2])).length+' of '+RS.length},ok:()=>!!rif()&&!RN()},
+  {t:'▶ plays your riff alone.',q:'#wsown',n:2},
+  {t:'“+ song” puts it on the guitar layer.',q:'#wstoc'},
+  {h:'keys and strings',t:'Write a keys part: one bar.',q:'[data-nn="1"]',by:'[data-nw="k"]',go:(x,ty)=>ty==='click'&&!!x.closest('[data-nn]')},
+  {t:'First how long a note lasts: a whole bar.',q:'#kglen [data-kl="16"]'},
+  {t:()=>kpt()?'Three boxes in the first column make a chord.':NT,q:()=>{const m=KN();return kpt()&&m?kc(m,0):null},by:()=>kpt()?'button[data-win="k"]':NW('k',1),of:()=>{const u=kpt();return(u?u.t.filter(n=>n[0]===0).length:0)+' of 3'},ok:()=>{const u=kpt();return !!u&&u.t.filter(n=>n[0]===0).length>2}},
+  {t:'Under “tools”, choose its sound.',q:'#kgins'},
+  {t:'▶ plays it alone.',q:'#wsown',n:2},
+  {t:'“+ song” gives it a layer.',q:'#wstoc'},
+  {h:'loud and soft',t:'The neck shows where the notes are. Try another tuning.',q:'#fretd [data-tun]',at:'#gopt'},
+  {t:'Volume: “rise” starts low and ends high. “fall” does the opposite.',each:['[data-lb="rise"]','[data-lb="fall"]']},
+  {t:'“flat” takes the line back to the middle.',q:'[data-lb="flat"]'},
+  {h:'the layers',t:'“solo”: hear one layer alone. Press it again to hear them all.',q:'#wslay [data-a="so"]',n:2},
+  {t:'“mute” takes a layer away. Press it again to bring it back.',q:'#wslay [data-a="mu"]',n:2},
+  {t:'Every layer has a level of its own.',q:'#wslay input[data-f="v"]'},
+  mixIn('compose','#mxo'),
+  {t:'Here every layer has its own strip. Move the low, mid and high of the first one.',each:[SX('L0',1),SX('L0',2),SX('L0',3)]},
+  {t:'“instruments”: one strip for all the guitars, one for all the drums.',q:'#mxvw [data-v="i"]'},
+  ...mixOut,
+  {h:'bigger',t:'“suggest” writes something that fits: a harmony guitar.',q:'#cpsh'},
+  {t:'“+ layer” adds one more: toms, for example.',q:'[data-dl="t"]'},
+  {t:'“undo” takes the last change back.',q:'#cpundo'},
+  {t:'Play your song.',q:'#play',ok:()=>playing},
+  {t:'Give it a name.',q:()=>q1('#slp [data-sn]')?'#slp [data-sn]':'#slp .slr.on [data-sr]',by:'#slall',pre:s=>{s.a=nme()},ok:s=>nme()!==s.a},
+  {t:'“save as a file” keeps it outside the browser.',q:'#cpfsave'}],
+ experiment:[
+  {h:'by chance',t:'“mix everything” stacks riffs and drums from every style. It plays at once.',q:'#xpgo'},
+  {t:'Press it again: a new one.',q:'#xpgo'},
+  {t:'“tame” keeps one drum layer, one guitar and a bass, around one tempo.',q:'#xpwild'},
+  {t:'Choose a length.',q:'#xplen'},
+  {t:'Mix again and hear the difference.',q:'#xpgo'},
+  {h:'then by hand',t:'“solo”: hear one layer alone. Press it again to hear them all.',q:'#wslay [data-a="so"]',n:2},
+  {t:'“mute” takes a layer away. Press it again to bring it back.',q:'#wslay [data-a="mu"]',n:2},
+  {t:'Press a block.',q:'#cptracks .tzb:not(.sel)',by:'#cptracks .tzb',pre:s=>{s.a=blk()},ok:s=>!!blk()&&blk()!==s.a},
+  {t:'Swap it for another piece, from any style.',q:'[data-tb="r"]'},
+  {t:'Press all the styles in the library, and stay on the one that is missing here.',each:all('#blklib nav.tabs','genre')},
+  {t:'Open a group and add a riff of this style with “+”.',q:'#rifflib .add'},
+  mixIn('experiment','#mxo'),
+  {t:'The first layer: less low, more high.',each:[SX('L0',1),SX('L0',3)]},
+  ...mixOut,
+  {h:'keep it or not',t:'“undo” takes the last change back.',q:'#cpundo'},
+  {t:'Stop.',q:'#play',ok:()=>!playing},
+  {t:'“→ my songs” keeps this one as a song of your own.',q:'#xpkeep'}]};
+
+ // ── “guide me”: w: where · if: only then · t: one idea and its reason · q: the control
+ const noR=()=>!!GSEL&&!rif(),R=f=>()=>{const r=rif();return !!r&&f(r)},D_=f=>()=>{const p=pat();return !!p&&f(p)},K_=f=>()=>{const u=kpt();return !!u&&f(u)},ready=()=>tab()==='ready',flat=()=>Object.values(cp().a||{}).every(a=>!Array.isArray(a)||a.length<2);
+ const used=(r,k)=>tab()==='ready'?mx().p.some(p=>p.r===r||p.d===r):cp().t.some(t=>t.k===k&&t.c.some(c=>c.r===r)),free=(r,l)=>l.find(i=>!tok(r,i));
+ const RU=[
+  {w:'*',t:'How many bars? One or two are enough to begin.',q:'[data-nn="2"]',if:()=>cv(q1('[data-nn]'))},
+  {w:'now',t:'Choose a style, or type one. The page builds a song from its pieces.',q:'#pnst [data-s]',at:'#pnst'},
+  {w:'now',t:'You play an instrument? Choose it: the page leaves its place empty.',q:'#pnwho [data-p]',at:'#pnwho',if:()=>onq('#pnwho [data-p="v"]')},
+  {w:'now',t:'Cold hands? “warm-up” starts slow and gets faster by itself.',q:'#pnwork [data-w="warm"]',if:()=>!onq('#pnwork [data-w="warm"]')},
+  {w:'now',t:'A change between two parts that falls apart? “transitions” repeats only that moment.',q:'#pnwork [data-w="trans"]',if:()=>!onq('#pnwork [data-w="trans"]')},
+  {w:'now',t:'Press play. It counts to four first.',q:'#pngo'},
+  {w:'now+',t:'A hard part? Press its box: it repeats until you press it again.',q:'#pnmap .pnm',at:'#pnmap'},
+  {w:'now+',t:'Too fast? Go down until it is clean, then climb back.',q:'#pnslow'},
+  {w:'now+',t:'Your voice sits higher or lower? Move the key.',q:'#pnlow,#pnhigh'},
+  {w:'now+',t:'Hard to hear yourself? Open the mixer and bring one strip down.',q:'#pnmix'},
+  {w:'now+',t:'Another style, same length: choose one, then “play the change”.',q:()=>onq('#pnnew')?'#pnnew':'#pnst [data-s]'},
+  {w:'now+',t:'You like this song? “change the pieces” opens it under “my songs”, block by block.',q:'#pnchg'},
+  {w:'ready',t:'Start with a riff: open a group, listen, then “+ mix”.',q:'#rifflib .add',if:()=>!mx().p.length},
+  {w:'ready',t:'The last part has no drums. Choose a pattern, then “+ mix”.',q:'#list .add',if:()=>{const l=lastP();return !!l&&!l.d}},
+  {w:'ready',t:'The last part has no riff. Choose one, then “+ mix”.',q:'#rifflib .add',if:()=>{const l=lastP();return !!l&&!l.r}},
+  {w:'ready',t:'One part goes round and round. Add a second one.',q:'#mxadd',if:()=>mx().p.length===1},
+  {w:'ready',t:'Every part is equally loud. Make one soft: the next one feels bigger.',q:'#mxparts [data-f="l"]',if:()=>mx().p.length>1&&mx().p.every(p=>p.l===mx().p[0].l)},
+  {w:'ready',t:'Listen to the whole mix.',q:'#play',if:()=>mx().p.length>0&&!playing},
+  {w:'ready',t:'Mute your instrument and play over it.',q:'#prg,#prb,#prd,#prk',if:()=>playing&&!(PR.g||PR.b||PR.d||PR.k)},
+  {w:'ready',t:'A part to learn? “loop” on its row repeats it alone.',q:'#mxparts [data-a="so"]',if:()=>mx().p.length>1},
+  {w:'ready',t:'“→ my songs” turns the mix into a song with layers.',q:'#mxtoc',if:()=>mx().p.length>1},
+  {w:'compose',t:'Start with the drums: they carry the rest.',q:'[data-st="d"]',by:'#cpaddd',if:()=>!has('d')},
+  {w:'compose',t:'Now a riff for the guitar.',q:'[data-st="g"]',by:'#cpaddg',if:()=>!has('g')},
+  {w:'compose',t:'A bass ties the drums and the guitar together.',q:'[data-st="b"]',by:'#cpsb',if:()=>!has('b')},
+  {w:'compose',t:'Listen to the layers together.',q:'#play',if:()=>!playing&&has('d')&&has('g')},
+  {w:'compose',t:()=>'The song is '+bars()+' bars long. Press a block, then make it longer or duplicate it.',q:'[data-tb="dup"]',if:()=>bars()>0&&bars()<16},
+  {w:'compose',t:'The same beat runs from start to end. Swap one block for another pattern.',q:'[data-tb="r"]',if:()=>{const d=blocks('d');return d.length>1&&d.every(c=>c.r===d[0].r)}},
+  {w:'compose',t:'Every riff here is a ready one. Write one of your own.',q:'[data-nw="g"]',if:()=>{const g=blocks('g');return g.length>0&&!g.some(c=>own(c.r))}},
+  {w:'compose',t:'The beat can be yours too: one bar is enough.',q:'[data-nw="d"]',if:()=>{const d=blocks('d');return d.length>0&&!d.some(c=>own(c.r))}},
+  {w:'compose',t:'Everything has the same level. Under “volume”, let it rise before the loud part.',q:'button[data-win="v"]',if:()=>bars()>7&&flat()},
+  {w:'compose',t:'One bar of silence makes the next one hit. Make a block one bar shorter.',q:'[data-tb="n-"]',if:()=>bars()>7},
+  {w:'compose',t:'A second guitar makes the song wider.',q:'#cpsh',if:()=>has('g')&&cp().t.filter(t=>t.k==='g').length===1},
+  {w:'compose',t:'Guitar and bass share the low notes. In the mixer, take some low off the guitar.',q:SX('g',1),if:()=>has('g')&&has('b')&&MF('g',1)},
+  {w:'compose',t:'It has no name yet.',q:'#slp .slr.on [data-sr]',by:'#slall',if:()=>bars()>0&&/^(song|mix|experiment)( \d+)?$/.test(nme())},
+  {w:'compose',t:'“save as a file” keeps the song outside the browser.',q:'#cpfsave',if:()=>bars()>0},
+  {w:'experiment',t:'“mix everything” draws riffs and drums from every style. It plays at once.',q:'#xpgo',if:()=>!cp().t.length},
+  {w:'experiment',t:'Too much at once? “tame” keeps three layers and one tempo.',q:'#xpwild',if:()=>$('xpwild').value==='w'},
+  {w:'experiment',t:'One layer alone tells you what to keep.',q:'#wslay [data-a="so"]',if:()=>cp().t.length>0},
+  {w:'experiment',t:'Press the block you like least and swap its piece.',q:'[data-tb="r"]',if:()=>cp().t.length>0},
+  {w:'experiment',t:'“→ my songs” keeps it as a song of your own.',q:'#xpkeep',if:()=>cp().t.length>0},
+  {w:'g',t:'A new riff starts empty. First: how many bars?',q:'[data-nw="g"]',if:()=>!GSEL},
+  {w:'g',t:'This is a ready riff. Change one box and the copy is yours, or start an empty one.',q:'[data-nw="g"]',if:noR},
+  {w:'g',t:'Fret 0 is the open string. Press the lowest line on beat 1.',q:gc(0),if:R(r=>!r.b.some((b,i)=>nIn(r,i)))},
+  {w:'g',t:'Beat 1 is empty. It is where the ear expects the riff to land.',q:gc(0),if:R(r=>nIn(r,0)>0&&!r.b[0][0].replace('-',''))},
+  {w:'g',t:'Put a note on the next beat: the riff gets its steps.',q:()=>{const r=rif(),i=r?free(r,[4,8,12]):null;return i==null?null:gc(i)},if:R(r=>nIn(r,0)>0&&nIn(r,0)<4&&free(r,[4,8,12])!==undefined)},
+  {w:'g',t:'Every note is on a beat. One just before a beat pushes the riff forward.',q:()=>{const r=rif(),i=r?free(r,[7,11,15,3]):null;return i==null?null:gc(i)},if:R(r=>nIn(r,0)>2&&r.b[0].every((x,i)=>x==='-'||i%4===0))},
+  {w:'g',t:'It stays on one note. Choose another fret, 3 or 5 for example, and move one.',q:()=>{const r=rif();return r&&(onq('[data-gf="3"]')||onq('[data-gf="5"]'))?gc([4,8,12,6].find(i=>tok(r,i))??4):'[data-gf="3"]'},if:R(r=>{const n=r.b[0].filter(x=>/:/.test(x)).map(x=>x.replace(/^[A-Z]/,''));return n.length>2&&n.every(x=>x===n[0])})},
+  {w:'g',t:'“palm mute” makes the notes between the beats short and dark.',q:()=>{const r=rif();return r&&onq('[data-gk="m"]')?gc([2,6,10,14,3,7].find(i=>tok(r,i))??2):'[data-gk="m"]'},if:R(r=>nIn(r,0)>2&&!r.b.some(b=>b.some(x=>/^M/.test(x))))},
+  {w:'g',t:'A power chord on beat 1 makes the start heavier.',q:()=>onq('[data-gk="p"]')?gc(0):'[data-gk="p"]',if:R(r=>nIn(r,0)>2&&!r.b.some(b=>b.some(x=>/^P/.test(x))))},
+  {w:'g',t:'This bar has no hole. Take two notes out and it breathes.',q:()=>{const r=rif();if(!r)return null;const i=[14,13,11,9,6].find(i=>tok(r,i)&&tok(r,i)!=='-');return i==null?null:gc(i)},if:R(r=>nIn(r,0)>13)},
+  {w:'g',t:()=>{const r=rif();return r&&nIn(r,1)?'Bar 2: the same steps as bar 1, with another end.':'Bar 2 is empty. Write bar 1 again and change its end.'},q:()=>{const r=rif();if(!r)return null;if(GPAGE!==1)return'#wspg [data-pg="1"]';const i=r.b[0].findIndex((x,i)=>x!=='-'&&!tok(r,16+i));return i<0?null:gc(16+i)},if:R(r=>r.b.length>1&&nIn(r,0)>2&&nIn(r,1)<Math.min(3,nIn(r,0)))},
+  {w:'g',t:'One bar goes round fast. Make it two: the second one can answer the first.',q:'#ggown [data-gb="2"]',if:R(r=>r.b.length===1&&nIn(r,0)>3)},
+  {w:'g',t:'Bar 2 is like bar 1. Give it another last note: fret 5, for example.',q:()=>GPAGE!==1?'#wspg [data-pg="1"]':!onq('[data-gf="5"]')?'[data-gf="5"]':gc(28),if:R(r=>r.b.length>1&&nIn(r,0)>2&&r.b[0].join()===r.b[1].join())},
+  {w:'g',t:'▶ plays your riff alone.',q:'#wsown',if:R(r=>nIn(r,0)>2&&!playing)},
+  {w:'g',t:()=>ready()?'“→ my songs” puts it in a song.':'“+ song” puts it on the guitar layer.',q:'#wstoc',if:R(r=>nIn(r,0)>2&&!used(r.u.id,'g'))},
+  {w:'d',t:'Change this pattern box by box, or start an empty one.',q:'[data-nw="d"]',if:()=>!pat()},
+  {w:'d',t:()=>{const p=pat(),g=sty(),z=p&&bNext(p,g);return 'A simple '+g+' beat: '+(z?bSay(g,z.v):'done')+'.'},q:()=>{const p=pat(),z=p?bNext(p,sty()):null;return z?cell(z.v,z.i):null},if:D_(p=>{const g=sty(),z=bNext(p,g);if(!z)return false;for(const v in BT[g])for(let i=0;i<16;i++)if(pHit(p,v,i)&&!BT[g][v].includes(i))return false;return true})},
+  {w:'d',t:'No snare yet. On beats 2 and 4 it answers the kick.',q:()=>{const p=pat();return cell('snare',p&&pHit(p,'snare',4)?12:4)},if:D_(p=>!pHit(p,'snare',4)&&!pHit(p,'snare',8)&&!pHit(p,'snare',12))},
+  {w:'d',t:'A crash on beat 1 marks the start of a part.',q:cell('crash',0),if:D_(p=>!pHit(p,'crash',0))},
+  {w:'d',t:'Open the hi-hat once, just before the bar turns.',q:cell('hatO',14),if:D_(p=>!pHit(p,'hatO',14))},
+  {w:'d',t:'One bar repeats as it is. Make it two and change the end of the second.',q:'#pedown [data-bars="2"]',if:D_(p=>pLen(p)===1&&Object.values(p[3]).some(x=>/[^.]/.test(x)))},
+  {w:'d',t:()=>{const p=pat();return p&&b2(p)?'Bar 2: the same beat as bar 1, with another end.':'Bar 2 is empty. Write bar 1 again and change its end.'},q:()=>{const p=pat();if(!p)return null;for(const v in p[3])for(let i=0;i<12;i++)if(pHit(p,v,i)&&!pHit(p,v,16+i)){const c=cell(v,16+i),e=q1(c);return e&&cv(e)?c:e&&!e.closest('[data-h]')?c:!cv(q1('#grid .cell[data-i="16"],#grid .cell[data-i="24"]'))?'#wspg [data-pg="1"]':c}return null},if:D_(p=>pLen(p)>1&&/[^.]/.test(Object.values(p[3]).map(x=>x.slice(0,16)).join(''))&&b2(p)<4)},
+  {w:'d',t:'Bar 2 is like bar 1. Change its end: a snare on the last boxes leads back to the start.',q:()=>q1(cell('snare',30))&&cv(q1(cell('snare',30)))?cell('snare',30):!cv(q1('#grid .cell[data-i="16"],#grid .cell[data-i="24"]'))?'#wspg [data-pg="1"]':cell('snare',30),if:D_(p=>pLen(p)>1&&b2(p)>0&&Object.values(p[3]).every(x=>x.slice(0,16)===x.slice(16,32)))},
+  {w:'d',t:'▶ plays it alone.',q:'#wsown',if:D_(()=>!playing)},
+  {w:'d',t:()=>ready()?'“→ my songs” puts it in a song.':'“+ song” puts it on the drum layer.',q:'#wstoc',if:D_(p=>!used(p[0],'d'))},
+  {w:'k',t:'A new keys part starts empty. First: how many bars?',q:'[data-nw="k"]',if:()=>!kpt()},
+  {w:'k',t:'First how long a note lasts, then the boxes.',q:'#kglen [data-kl="8"]',if:K_(u=>!u.t.length&&!onq('#kglen [data-kl="8"]')&&!onq('#kglen [data-kl="16"]'))},
+  {w:'k',t:'Three boxes in one column make a chord.',q:()=>{const m=KN();return m?kc(m,0):null},if:K_(u=>u.t.filter(n=>n[0]===0).length<3)},
+  {w:'k',t:'For the next chord, keep two notes and move one: the change stays smooth.',q:()=>{const u=kpt(),m=u&&[50,53,58].find(m=>!u.t.some(n=>n[0]===8&&n[1]===m));return m?kc(m,8):null},if:K_(u=>u.t.filter(n=>n[0]===0).length>2&&u.t.filter(n=>n[0]===8).length<3&&u.t.every(n=>n[0]===0||n[0]===8))},
+  {w:'k',t:'Under “tools”, choose its sound: piano, organ, strings.',q:'#kgins',if:K_(u=>u.t.length>0)},
+  {w:'k',t:'▶ plays it alone.',q:'#wsown',if:K_(u=>u.t.length>0&&!playing)},
+  {w:'k',t:'“+ song” gives it a layer.',q:'#wstoc',if:K_(u=>u.t.length>0&&!ready()&&!used(u.id,'k'))},
+  {w:'n',t:'The dots are the notes that fit. Choose the tuning of your guitar.',q:'#fretd [data-tun]',at:'#gopt'},
+  {w:'n',t:'Now write a riff with these frets.',q:'button[data-win="g"]'},
+  {w:'v',t:'“rise” starts low and ends high: good before a loud part.',q:'[data-lb="rise"]',if:()=>!ready()},
+  {w:'v',t:'The end can fade out: “fall”.',q:'[data-lb="fall"]',if:()=>!ready()},
+  {w:'v',t:'Press on the line to add a point, then pull it.',q:'#lvbx .lvr.on',on:'#lvbx',if:()=>!ready()},
+  {w:'mix',t:'Guitar and bass share the low notes. Take some low off the guitar.',q:()=>MQ('g',1),if:()=>MF('g',1)},
+  {w:'mix',t:'A little more mid makes the bass notes easier to hear.',q:()=>MQ('b',2),if:()=>MF('b',2)},
+  {w:'mix',t:'More high on the drums brings the cymbals forward.',q:()=>MQ('d',3),if:()=>MF('d',3)},
+  {w:'mix',t:'Small speakers? Take the low of “everything” down.',q:SX('m',1),if:()=>!EQS.m[1]},
+  {w:'mix',t:'“layers” gives every layer its own strip.',q:'#mxvw [data-v="l"]',if:()=>cv(q1('#mxvw [data-v="l"]'))&&!onq('#mxvw [data-v="l"]')},
+  {w:'mix',t:'Close it and listen to the whole song.',q:'#mxno'}];
+ const ctx=()=>{const d=dlg();if(d)return d.id==='mxdlg'?'mix':'';const t=tab();if(t==='now')return playing?'now+':'now';const w=win();return w==='s'||!w?t:w},doc=()=>{const c=ctx();return c==='g'?GSEL:c==='d'?(P[dS()]||[])[0]:c==='k'&&WS.kid?WS.kid():c==='compose'?WS.slData().cur:''};
+
+ // ── where a control is, and what has to be pressed first when it is closed, in another window or under something
+ const WO=[['#dred','d'],['#gg','g'],['#kg','k'],['#fretd','n'],['#cpau','v'],['#blkmix,#blksong','s']];
+ const shutIn=e=>{const d=e.closest('dialog');if(d)return d.open?null:d.id==='mxdlg'?(tab()==='now'?'#pnmix':'#mxo'):null;if(e.closest('#pnsec'))return playing?null:'#pngo';
+  const lib=e.closest('#blklib'),sd=e.closest('#wsside');if(lib&&!cv(lib))return qa('[data-p="l"]').find(cv);if(sd&&!cv(sd))return qa('[data-p="r"]').find(cv);
+  if(lib&&e.closest('#libsec')&&lib.dataset.lib==='d')return'[data-lib="g"]';if(lib&&e.closest('#list')&&lib.dataset.lib!=='d')return'[data-lib="d"]';
+  const w=WO.find(x=>e.closest(x[0]));if(w&&WS.on&&win()!==w[1]&&!onq('button[data-win="'+w[1]+'"]'))return'button[data-win="'+w[1]+'"]';
+  const h=e.closest('[data-h]');if(h&&!cv(h)&&q1('#wspg [data-hf="'+h.dataset.h+'"]'))return'#wspg [data-hf="'+h.dataset.h+'"]';
+  const p=e.closest('.wspop');if(p&&!p.classList.contains('open'))return p.gdo;if(e.closest('#ctlopts'))return'#wsopt';if(e.closest('#wsmbox'))return'#wsmenu';if(e.closest('.mut'))return'#wsmut';if(e.closest('#ped,#ggmore,#kgmore'))return'#wstl';
+  let d2=null,x=e.parentElement;while(x&&(x=x.closest('details:not([open])'))){d2=x;x=x.parentElement}return d2?d2.querySelector('summary'):null};
+ const over=e=>{const d=dlg();if(d&&!d.contains(e))return qa('button',d).filter(cv).find(b=>/^(close|×|no\b|not now)/i.test(b.textContent.trim()))||null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return null;const h=document.elementFromPoint(x,y);if(!h||e.contains(h)||h.contains(e)||h.closest('#gdc,#toast,#ask'))return null;
+  if(h.closest('.wswin'))return q1('#wswh button');const s=h.closest('#blklib,#wsside');if(s&&!s.contains(e))return q1('.wsshut',s);if(h.id==='wsback')return qa('#blklib .wsshut,#wsside .wsshut,.open .wssx').find(cv)||null;const p=h.closest('.wspop.open,#ctlopts.open,#wsmbox.open,.mut.open,#ped.open,#ggmore.open,#kgmore.open');return p&&!p.contains(e)?p.gdo||qa('[aria-expanded="true"]').find(cv)||null:null};
+ const seen=e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return false;const h=document.elementFromPoint(x,y);return !!h&&(e.contains(h)||h.contains(e)||!!h.closest('#gdc'))};
+ const aim=L=>{let real=true;for(let k=0;k<6&&L.length;k++){const v=L.filter(cv);if(v.length){const e=v.find(seen)||v[0],c=over(e);return c&&c!==e?{e:c,real:false}:{e,real}}real=false;let o=null;for(const e of L){o=shutIn(e);if(o)break}if(!o)return null;L=typeof o==='string'?qa(o):[o]}return null};
+ const FB=[[/\.mxs|#mxflat|#mxno|#mxvw|#mxstrips/,s=>{if(!mxo())return tab()==='now'?'#pnmix':'#mxo';const m=/data-s="([^"]+)"/.exec(s);if(!m)return null;const v=q1('#mxvw [data-v="'+(m[1][0]==='L'?'l':'i')+'"]'),t=q1('#mxtabs [data-t="'+m[1]+'"]');return cv(v)&&!v.classList.contains('on')?v:cv(t)?t:'#mxnv [data-n="1"]'}],
+  [/data-tb="(r|s|n|v|dup|un|ed|del)[-+i]?"/,()=>'#cptracks .tzb'],[/data-lb|\.lvr/,()=>'button[data-win="v"]'],[/#ggrid|data-gf|data-gk/,()=>'button[data-win="g"]'],[/#grid/,()=>'button[data-win="d"]'],[/#kgrid|#kglen|#kgins/,()=>'button[data-win="k"]']];
+ const find=(s,by)=>{const L=(typeof s==='string'?qa(s):[].concat(s||[])).filter(e=>e&&!e.disabled);let a=L.length?aim(L):null;const no=x=>x&&x.e.matches('button[data-win].on')?null:x;if(!a&&by){a=no(find(val(by)));if(a)a.real=false}if(!a&&typeof s==='string'){const f=FB.find(x=>x[0].test(s)),t=f&&f[1](s);if(t){a=no(aim((typeof t==='string'?qa(t):[t]).filter(e=>!e.disabled)));if(a)a.real=false}}return a};
+ const val=x=>typeof x==='function'?x(st):x;
+
+ // ── the card and the ring
+ let on='',PG={},st=null,end=false,lock=0,mr=null,mt=0,sc0=null,pos=0,ty0=0;const past=new Set();
+ try{const o=JSON.parse(localStorage.getItem('bl_gd')||'null');if(o&&typeof o==='object')TO.forEach(k=>{const n=Math.round(+o[k]);if(n>0&&n<=STEPS[k].length)PG[k]=n})}catch(e){}
+ const keep=()=>{try{localStorage.setItem('bl_gd',JSON.stringify(PG))}catch(e){}},step=()=>STEPS[on]&&STEPS[on][PG[on]||0];
+ const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},bt=(t,f,c,l)=>{const b=mk('button',c||'');b.type='button';b.textContent=t;if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b};
+ const go=bt('',()=>on?close():open(),'sm');go.id='gdb';go.setAttribute('aria-label','guide');go.innerHTML='<i aria-hidden="true"></i><span>guide</span>';go.setAttribute('aria-expanded','false');go.setAttribute('aria-controls','gdc');go.title='try everything step by step, or ask for the next idea';q1('header.band>nav.modes').after(go);
+ const card=mk('section'),rg=mk('div','','<i><b></b></i>'),hd=mk('div','gdh','<i aria-hidden="true"></i><b></b><span></span>'),ln=mk('div','gdl','<i></i>'),tx=mk('p','gdt'),ft=mk('div','gdf');card.id='gdc';card.hidden=true;card.setAttribute('role','region');card.setAttribute('aria-label','guide');rg.id='gdr';rg.hidden=true;rg.setAttribute('aria-hidden','true');ln.setAttribute('aria-hidden','true');tx.setAttribute('aria-live','polite');hd.append(bt('×',()=>close(),'gdx','close the guide'));card.append(hd,ln,tx,ft);B.append(rg,card);
+ const nm=hd.children[1],ct=hd.children[2],put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+ const say=(name,count,text,line,bs)=>{put(nm,name);put(ct,count||'');put(tx,text||'');ln.hidden=line==null;if(line!=null)ln.firstChild.style.width=Math.round(line*100)+'%';const k=bs.map(b=>b[0]).join('|');if(ft._k!==k){ft._k=k;ft.innerHTML='';bs.forEach(([t,f,c,l])=>ft.append(bt(t,f,c,l)))}ft.hidden=!bs.length};
+ const draw=()=>{go.classList.toggle('on',!!on);if(!on)B.classList.remove('gdon');go.setAttribute('aria-expanded',on?'true':'false');card.hidden=!on;const away=!end&&!!STEPS[on]&&!!step()&&!step().any&&tab()!==on;card.dataset.s=on==='home'||on==='me'?on:end?'end':away?'away':'step';if(!on){rg.hidden=true;return}
+  if(on==='home'){const t=tab(),n=PG[t]||0,L=STEPS[t].length,part=n>0&&n<L;say('guide','','You press, the guide waits. It adds nothing by itself.',null,[[part?'go on with “'+TN[t]+'”, step '+(n+1)+' of '+L:'try everything in “'+TN[t]+'”',()=>{if(n>=L)PG[t]=0;run(t)},'gdm'],...(part?[['from the start',()=>{PG[t]=0;run(t)}]]:[]),['guide me while i work',()=>run('me'),'gdm']]);return}
+  if(on==='me'){const r=mr;say('guide me','',r?val(r.t):dlg()&&!mxo()?'Close this window to go on.':'Nothing to add here. Listen to it, or open another window.',null,r?[['another idea',()=>{if(mr)past.add(mr.k+'|'+doc());mr=null;tick()}]]:[['start over',()=>{past.clear();mr=null;tick()}]]);return}
+  const L=STEPS[on],n=PG[on]||0;if(end){const nx=TO[TO.indexOf(on)+1];say(TN[on],'','That was everything in “'+TN[on]+'”.',1,[...(nx?[['next: “'+TN[nx]+'”',()=>{const b=q1('.mode[data-mode="'+nx+'"]');if(b&&tab()!==nx)b.click();if((PG[nx]||0)>=STEPS[nx].length)PG[nx]=0;run(nx)},'gdm']]:[]),['guide me while i work',()=>run('me')]]);return}
+  let h='';for(let i=n;i>=0&&!h;i--)h=L[i].h||'';const s=step(),c=s.of?s.of():st.l?st.d.size+' of '+st.l.length:s.n>1?st.c+' of '+s.n:'';
+  say(h,(n+1)+' / '+L.length,st.go||val(s.t)+(c?' '+c+'.':''),n/L.length,away?[['try “'+TN[tab()]+'” instead',()=>run(tab())]]:[['‹',()=>move(-1,1),'gds','one step back'],['skip',()=>move(1),'gds','skip this step']])};
+ const ring=(e,at)=>{if(!e){rg.hidden=true;return null}const r=(at||e).getBoundingClientRect(),g=5,l=Math.max(2,r.left-g),t=Math.max(2,r.top-g),x=Math.min(innerWidth-2,r.right+g),y=Math.min(innerHeight-2,r.bottom+g);if(x-l<8||y-t<8){rg.hidden=true;return null}rg.hidden=false;Object.assign(rg.style,{left:l+'px',top:t+'px',width:x-l+'px',height:y-t+'px'});rg.classList.toggle('l',x+22>innerWidth);rg.classList.toggle('u',y+22>innerHeight);return{l:l-10,t:t-10,r:x+26,b:y+26}};
+ const place=r=>{const W=innerWidth,H=innerHeight,ph=W<760,g=ph?6:14,w=card.offsetWidth,h=card.offsetHeight;let bo=H-g;[$('wstabs'),$('pnbar')].forEach(e=>{if(ph&&e&&cv(e)){const q=e.getBoundingClientRect();if(q.bottom>H-6&&q.top>H*.6)bo=Math.min(bo,q.top-6)}});
+  const C=ph?[[g,g],[g,bo-h]]:[[W-w-g,H-h-g],[g,H-h-g],[W-w-g,66],[g,66]],hit=c=>!!r&&c[0]<r.r&&c[0]+w>r.l&&c[1]<r.b&&c[1]+h>r.t;if(!C[pos]||hit(C[pos])){const i=C.findIndex(c=>!hit(c));pos=i<0?(C[pos]?pos:0):i}B.classList.toggle('gdon',!ph&&pos===1);card.style.left=C[pos][0]+'px';card.style.top=C[pos][1]+'px'};
+ // brings the control into its own scrolling box, once ; only “play now” scrolls the page itself
+ const show=e=>{if(sc0===e)return;sc0=e;pos=0;for(let p=e.parentElement;p&&p!==B;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll/.test(s.overflowY)&&p.scrollHeight>p.clientHeight+2){const b=p.getBoundingClientRect(),q=e.getBoundingClientRect();if(q.top<b.top+2)p.scrollTop-=b.top-q.top+30;else if(q.bottom>b.bottom-2)p.scrollTop+=q.bottom-b.bottom+30}}
+  if(!WS.on&&!dlg()){const q=e.getBoundingClientRect(),ph=innerWidth<760,bar=$('pnbar').getBoundingClientRect(),up=ph?card.offsetHeight+18:10,dn=innerHeight-(ph&&!$('pnbar').contains(e)&&bar.bottom>innerHeight-6&&bar.top>innerHeight*.6?innerHeight-bar.top+14:26);if(q.top<up)scrollBy({top:q.top-up,behavior:'smooth'});else if(q.bottom>dn)scrollBy({top:q.bottom-dn,behavior:'smooth'})}};
+ // the target of this moment
+ const load=()=>[$('pngo'),$('play')].some(e=>cv(e)&&/loading/.test(e.textContent))||(!playing&&$('toast').classList.contains('on')&&/^loading/.test($('toast').textContent));
+ const target=()=>{st.go='';const s=step();if(load()){st.go='The sounds are loading.';return null}if(tab()!==on&&!s.any){st.go='Back to “'+TN[on]+'”.';return find('.mode[data-mode="'+on+'"]')}if(s.play&&!playing&&!lock){st.go='Press play first.';return find(on==='now'?'#pngo':'#play')}
+  if(s.two&&onq(s.two))return find(s.two);if(st.l){let z=null;for(let i=0;i<st.l.length;i++){if(st.d.has(i))continue;const a=find(st.l[i],s.by);if(a&&a.real)return a;if(!z)z=a}return z}return find(val(s.q),s.by)};
+ const tick=()=>{if(!on)return;if(!card.isConnected||!rg.isConnected||card.parentNode!==(dlg()||B)){const H=dlg()||B;H.append(rg,card)}
+  if(on==='home'||(end&&on!=='me')){draw();ring(null);place(null);return}
+  let a=null,at=null;if(on==='me'){const c=ctx(),live=r=>(r.w===c||(r.w==='*'&&c))&&!past.has(r.k+'|'+doc())&&(!r.if||r.if());if(!mr||!live(mr)){if(mr&&Date.now()-mt<700){setTimeout(tick,300);return}mr=RU.find(live)||null;mt=Date.now()}a=mr?find(val(mr.q),mr.by):null;at=a&&a.real&&mr.at?q1(mr.at):null}
+  else{const s=step();if(!lock&&!st.hold&&s.ok&&s.ok(st)&&(tab()===on||s.any)){done();return}a=lock?null:target();const w=a&&a.real&&!st.l&&!st.go?val(s.at):null;at=w?q1(w):null}
+  draw();if(a&&a.e)show(a.e);place(lock?null:ring(a&&a.e,at&&cv(at)?at:null))};
+ const enter=hold=>{sc0=null;ty0=0;pos=0;const s=step();end=!s;if(!s){keep();draw();tick();return}st={c:0,d:new Set(),hold:!!hold,go:'',l:s.each?(typeof s.each==='function'?s.each():s.each):null};if(s.pre)s.pre(st);if(s.two&&st.l&&playing&&!onq(s.two)){const i=st.l.findIndex(onq);if(i>=0)st.d.add(i)}keep();if(!hold&&s.ok&&s.ok(st)){PG[on]=(PG[on]||0)+1;enter();return}draw();tick()};
+ const move=(d,hold)=>{lock=0;card.classList.remove('ok');PG[on]=Math.max(0,Math.min(STEPS[on].length,(PG[on]||0)+d));enter(hold)};
+ const done=()=>{if(lock)return;lock=1;card.classList.add('ok');rg.hidden=true;setTimeout(()=>{if(!lock)return;lock=0;card.classList.remove('ok');if(STEPS[on]&&!end){PG[on]=(PG[on]||0)+1;enter()}},520)};
+ const run=w=>{on=w;lock=0;end=false;pos=0;card.classList.remove('ok');sc0=null;if(w==='me'){mr=null;mt=0;tick()}else if(w==='home'){draw();tick()}else enter()},open=()=>run('home'),close=()=>{on='';lock=0;draw()};
+ // ── what the person pressed. Lines and lists count when they are let go, a word when it is typed
+ const m=(q,x,ty)=>{const e=typeof q==='string'?x.closest(q):null;if(!e||e.disabled)return null;const f=e.matches('select,textarea,input:not([type=checkbox]):not([type=radio])');return f?(ty==='change'||(ty==='input'&&/^(text|search)$/.test(e.type))?e:null):ty==='click'?e:null};
+ const hit=ev=>{const x=ev.target,ty=ev.type;if(!on||on==='home'||!x.closest||x.closest('#gdc')||x.closest('#gdb'))return;const later=()=>setTimeout(tick,30);if(on==='me'){const r=mr,z=r&&m(r.on||val(r.q),x,ty);if(z&&!r.if)past.add(r.k+'|'+doc());else if(z&&!/grid|data-g[fk]|data-pg|data-hf/.test(val(r.q)||''))past.add(r.k+'|'+doc());later();return}
+  const s=step();if(!s||end||lock)return;if(tab()!==on&&!s.any){later();return}
+  if(s.go){if(s.go(x,ty)){done();return}later();return}
+  if(st.l){let ch=false;if(s.two){if(ty==='click'&&x.closest(s.two)){const i=st.l.findIndex(onq);if(i>=0){st.d.add(i);ch=true}}}else st.l.forEach((q,i)=>{if(m(q,x,ty)){st.d.add(i);ch=true}});if(ch&&st.d.size>=st.l.length){done();return}later();return}
+  const e=m(val(s.q),x,ty);if(e){if(/^(text|search)$/.test(e.type||'')){if(s.ok)return;clearTimeout(ty0);const w=e.value.trim();if(w.length<2)return;if(ty==='change')done();else{const n=PG[on];ty0=setTimeout(()=>{if(PG[on]===n&&e.value.trim().length>1)done()},1100)}return}
+   st.c++;if(!s.ok||s.any){if(st.c>=(s.n||1)){done();return}}}later()};
+ ['click','change','input'].forEach(t=>document.addEventListener(t,hit,true));
+ RU.forEach((r,i)=>{r.k=i});
+ document.addEventListener('change',e=>{if(e.target.id==='stsel')GS=e.target.value},true);document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gd]');if(b){e.preventDefault();run(b.dataset.gd)}else if(e.target.closest&&e.target.closest('.tab[data-genre]'))GS=''},true);
+ setInterval(()=>{if(on&&!document.hidden)try{tick()}catch(e){console.error(e)}},260);['scroll','resize'].forEach(t=>addEventListener(t,()=>{if(on)requestAnimationFrame(()=>{try{tick()}catch(e){}})},{capture:true,passive:true}));
+ {const x=q1('#blklib .wsh .wsshut');if(x){const g=bt('',()=>{},'sm gdin gdlb','guide');g.innerHTML='<i aria-hidden="true"></i>';g.dataset.gd='home';x.before(g)}}
+ {const lk=q1('p.pnlk');if(lk){const a=mk('a','tip alt');a.href='#';a.dataset.gd='home';a.textContent='the guide, step by step';lk.prepend(a,' ')}}
+ WS.gd={run,close,at:()=>({on,n:PG[on]||0,end,lock,go:st&&st.go,t:tx.textContent,l:st&&st.l?st.l.length:0}),steps:STEPS,ideas:RU.length};
 })()}catch(e){console.error(e)}
 }
 </script>
