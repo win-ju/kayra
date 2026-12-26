@@ -7027,6 +7027,7 @@ try{(function(){
  // ── what the song, the mix, the riff, the pattern and the keys part hold
  const cp=()=>WS.cp(),has=k=>cp().t.some(t=>t.k===k&&(t.f||t.c.some(c=>c.r))),blocks=k=>cp().t.filter(t=>t.k===k).reduce((a,t)=>a.concat(t.c.filter(c=>c.r)),[]),bars=()=>cp().t.reduce((a,t)=>Math.max(a,...t.c.map(c=>c.s+c.n)),0);
  const blk=()=>{const z=WS.tls();return z&&z.k==='b'?z.id+'|'+cp().t.reduce((a,t)=>t.id===z.id?t.c.indexOf(z.c):a,-1):''},nme=()=>(WS.slData().l.find(z=>z.id===WS.slData().cur)||{}).n||'';
+ const low=()=>cp().t.some(t=>t.k==='k'&&t.c.some(c=>{const u=KUS.find(z=>z.id===c.r);return !!u&&u.t.some(n=>n[1]<45)})); // something else already plays low
  const own=r=>!!gUser(r)||isUser(r)||KUS.some(u=>u.id===r),mx=()=>WS.mix(),lastP=()=>mx().p[mx().p.length-1]||null;
  const pat=()=>{const p=P[dS()];return p&&isUser(p[0])?p:null},pHit=(p,v,i)=>{const s=(p[3]||{})[v]||'';return !!s[i]&&s[i]!=='.'},pLen=p=>Math.max(1,Math.round(Math.max(16,...Object.values(p[3]||{}).map(x=>x.length))/16));
  const rif=()=>{const u=GSEL?gUser(GSEL):null;return u?{u,b:u.bars.map(x=>String(x).trim().split(/\s+/))}:null},tok=(r,i)=>{const b=r.b[i>>4],x=b&&b[i&15];return x&&x!=='-'?x:''},nIn=(r,b)=>r.b[b]?r.b[b].filter(x=>x!=='-').length:0;
@@ -7196,7 +7197,7 @@ try{(function(){
   {w:'ready',t:'“→ my songs” turns the mix into a song with layers.',q:'#mxtoc',if:()=>mx().p.length>1},
   {w:'compose',t:'Start with the drums: they carry the rest.',q:'[data-st="d"]',by:'#cpaddd',if:()=>!has('d')},
   {w:'compose',t:'Now a riff for the guitar.',q:'[data-st="g"]',by:'#cpaddg',if:()=>!has('g')},
-  {w:'compose',t:'A bass ties the drums and the guitar together.',q:'[data-st="b"]',by:'#cpsb',if:()=>!has('b')},
+  {w:'compose',t:'A bass ties the drums and the guitar together.',q:'[data-st="b"]',by:'#cpsb',if:()=>!has('b')&&!low()},
   {w:'compose',t:'Listen to the layers together.',q:'#play',if:()=>!playing&&has('d')&&has('g')},
   {w:'compose',t:()=>'The song is '+bars()+' bars long. Press a block, then make it longer or duplicate it.',q:'[data-tb="dup"]',if:()=>bars()>0&&bars()<16},
   {w:'compose',t:'The same beat runs from start to end. Swap one block for another pattern.',q:'[data-tb="r"]',if:()=>{const d=blocks('d');return d.length>1&&d.every(c=>c.r===d[0].r)}},
