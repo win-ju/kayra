@@ -1722,13 +1722,14 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
 .gdl{height:2px;margin:5px 0 0;background:rgba(255,255,255,.26)}.gdl i{display:block;height:2px;width:0;background:#fff;transition:width .3s}
 #gdc .gdt{margin:7px 0 9px;max-width:none;color:#fff;font-size:16px;line-height:1.36}
 .gdf{display:flex;flex-wrap:wrap;gap:7px}.gdf .gds{font-size:15px}
+#gdc .gdt .gdq{font-weight:400;color:#ff5a5f}
 #gdc .gdm{background:#fff;color:#000;border-color:#fff}
 @media(hover:hover){#gdc .gdm:hover{background:none;color:#fff}}
 #gdc:is([data-s=home],[data-s=end],[data-s=away]) .gdf{flex-direction:column;align-items:stretch}
 #gdc.ok .gdt{opacity:.5}
-#gdr{position:fixed;z-index:87;box-sizing:border-box;pointer-events:none;border:3px solid #000;border-radius:8px;box-shadow:0 0 0 2px #fff,inset 0 0 0 1.5px #fff;transition:left .16s,top .16s,width .16s,height .16s}
-#gdr>i{position:absolute;right:-21px;bottom:-23px;width:36px;height:33px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);animation:gdtap 1.15s ease-in-out infinite}
-#gdr>i>b{width:100%;height:100%;background:#000}
+#gdr{position:fixed;z-index:87;box-sizing:border-box;pointer-events:none;border:4px solid #e3000f;border-radius:9px;background:rgba(227,0,15,.17);box-shadow:0 0 0 2px #fff,inset 0 0 0 1.5px #fff;transition:left .16s,top .16s,width .16s,height .16s}
+#gdr>i{position:absolute;right:-24px;bottom:-26px;width:40px;height:37px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);animation:gdtap 1.15s ease-in-out infinite}
+#gdr>i>b{width:100%;height:100%;background:#e3000f}
 #gdr.l>i{right:auto;left:-19px;transform:scaleX(-1)}#gdr.u>i{bottom:auto;top:-21px}
 @keyframes gdtap{0%,100%{translate:5px 6px}42%{translate:0 0}55%{translate:0 0}}
 @media(prefers-reduced-motion:reduce){#gdr,.gdl i{transition:none}#gdr>i{animation:none}}
@@ -1738,8 +1739,8 @@ details.more{margin:6px 0 0}details.more>summary{cursor:pointer;min-height:44px;
  #gdc{width:calc(100vw - 12px);padding:5px 6px 8px 11px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:4px}
  #gdc .gdh{display:contents}.gdh>i{display:none}.gdh b{grid-column:1;grid-row:1;align-self:center;padding-right:58px}.gdh span{grid-column:1;grid-row:1;align-self:center;justify-self:end;padding-right:4px}
  #gdc .gdx{grid-column:3;grid-row:1}.gdl{grid-column:1/4;grid-row:2;margin:3px 5px 0 0}#gdc .gdt{grid-column:1/4;grid-row:3;margin:6px 5px 2px 0;font-size:15.5px;line-height:1.32}
- .gdf{grid-column:2;grid-row:1;flex-wrap:nowrap;align-items:center}#gdc:is([data-s=home],[data-s=end],[data-s=away]) .gdf{grid-column:1/4;grid-row:4;margin:6px 5px 0 0}#gdc button{min-height:36px}#gdc .gdf .gds{font-size:14.5px}
- #gdc:not([data-s=step]) .gdh b{padding-right:0}#gdc[data-s=away] .gdh b{padding-right:58px}}
+ .gdf{grid-column:2;grid-row:1;flex-wrap:nowrap;align-items:center}#gdc:is([data-s=home],[data-s=end],[data-s=away],[data-s=far]) .gdf{grid-column:1/4;grid-row:4;margin:6px 5px 0 0}#gdc button{min-height:36px}#gdc .gdf .gds{font-size:14.5px}
+ #gdc:not([data-s=step]) .gdh b{padding-right:0}#gdc:is([data-s=away],[data-s=far]) .gdh b{padding-right:58px}}
 .gdlb{display:none}body.wsph .gdlb{display:inline-flex;justify-content:center;width:36px;padding:0;margin-left:auto}body.wsph .gdlb+.wsshut{margin-left:0}
 body.wsph .strf .gdin{display:none}body.wsph #gdb{grid-column:3}
 @media(max-width:388px){body.wsph header.band>#wsmenu{font-size:0;width:36px;padding:0}body.wsph header.band>#wsmenu::before{content:"☰";font-size:17px}}
@@ -1785,7 +1786,7 @@ body.wsph .strf .gdin{display:none}body.wsph #gdb{grid-column:3}
 <section class="band" id="help">
   <h2>how to use</h2>
   <ol class="how">
-    <li><b>The guide.</b> The paw at the top of the page. “try everything” goes through the buttons of the tab you are in, one at a time, while you make music with them: a ring shows the button, you press it, the guide waits. “skip” goes past a step, and you can stop and go on another day. “guide me while i work” looks at what is open, also while you write a riff or a beat, and shows one next idea. The guide is a list of fixed rules, without any AI: it presses nothing and adds nothing by itself.</li>
+    <li><b>The guide.</b> The paw at the top of the page. “try everything” goes through the buttons of the tab you are in, one at a time, while you make music with them: the guide takes you to the button and shows it in red, you press it, it waits. “skip” goes past a step, and you can stop and go on another day. “guide me while i work” looks at what is open, also while you write a riff or a beat, and shows one next idea. When the button is somewhere else, “take me there” opens the place. The guide is a list of fixed rules, without any AI: it opens windows and menus to take you there, it adds nothing and plays nothing by itself.</li>
     <li><b>Play now.</b> Four questions: a style, a length, the instrument you play yourself, and what you want to work on. “play” counts in and starts a song put together by rules, without any AI, from the ready riffs and drum patterns: one style, tempos that are close, keys that fit, a calm start that builds up, and an end at the length you asked for. Your instrument stays silent so that you can play it. The fourth question changes the rules: a warm-up that speeds up by itself, only the loudest part with bars to breathe, slow chord changes, one transition in a loop, one groove that stays, or a band that goes up and down without warning. While it plays, tap a part of the piece and only that part goes round; tap it again and the song goes on. “same as last time” starts again with your last answers. “change the pieces” opens the song as a new one under “my songs”, block by block; your own songs and your mix stay as they are.</li>
     <li><b>Listen.</b> Tap a riff or a drum pattern in the lists: it plays at once, and a second tap stops it. The play button and the space bar start and stop too, with a count-in when “count-in” is ticked. Stop keeps the place: play goes on from the bar where it stopped, and the small button beside it goes back to the start. The line beside the play button says what is playing and at which bar, or what play will start; the time line under it shows where the music is: tap it, or drag along it, to go somewhere else.</li>
     <li><b>Mute and practise.</b> Beside the play button, “mute” silences an instrument and brings it back: guitar, bass, drums, keys. Its grid keeps moving, so mute the instrument you play yourself and play along. Under the bar, with the other settings, “loop” keeps a riff going round with its drums, and “speed up” raises the tempo by itself, a few bpm at a time.</li>
@@ -7015,7 +7016,7 @@ try{(function(){
  D.addEventListener('click',e=>{if(e.target===D)shut()});
 })()}catch(e){console.error(e)}
 // ── pub75: the guide, only when asked. “try everything” is one list of steps per tab: the person presses, the page waits.
-// “guide me” reads what is open and shows one next idea. Fixed rules, no AI: it never presses, adds, changes or plays anything.
+// “guide me” reads what is open and shows one next idea. Fixed rules, no AI. It takes the person to the control: it opens and closes tabs of windows, menus, drawers and pages for that, and nothing else. It never adds, changes or plays anything.
 try{(function(){
  const B=document.body,q1=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
  const TN={now:'play now',ready:'ready riffs',compose:'my songs',experiment:'experiment'},TO=Object.keys(TN);
@@ -7201,7 +7202,7 @@ try{(function(){
   {w:'compose',t:'The same beat runs from start to end. Swap one block for another pattern.',q:'[data-tb="r"]',if:()=>{const d=blocks('d');return d.length>1&&d.every(c=>c.r===d[0].r)}},
   {w:'compose',t:'Every riff here is a ready one. Write one of your own.',q:'[data-nw="g"]',if:()=>{const g=blocks('g');return g.length>0&&!g.some(c=>own(c.r))}},
   {w:'compose',t:'The beat can be yours too: one bar is enough.',q:'[data-nw="d"]',if:()=>{const d=blocks('d');return d.length>0&&!d.some(c=>own(c.r))}},
-  {w:'compose',t:'Everything has the same level. Under “volume”, let it rise before the loud part.',q:'button[data-win="v"]',if:()=>bars()>7&&flat()},
+  {w:'compose',t:'Everything has the same level. Under “volume”, let it rise before the loud part.',q:'[data-lb="rise"]',if:()=>bars()>7&&flat()},
   {w:'compose',t:'One bar of silence makes the next one hit. Make a block one bar shorter.',q:'[data-tb="n-"]',if:()=>bars()>7},
   {w:'compose',t:'A second guitar makes the song wider.',q:'#cpsh',if:()=>has('g')&&cp().t.filter(t=>t.k==='g').length===1},
   {w:'compose',t:'Guitar and bass share the low notes. In the mixer, take some low off the guitar.',q:SX('g',1),if:()=>has('g')&&has('b')&&MF('g',1)},
@@ -7275,6 +7276,14 @@ try{(function(){
  const find=(s,by)=>{const L=(typeof s==='string'?qa(s):[].concat(s||[])).filter(e=>e&&!e.disabled);let a=L.length?aim(L):null;const no=x=>x&&x.e.matches('button[data-win].on')?null:x;if(!a&&by){a=no(find(val(by)));if(a)a.real=false}if(!a&&typeof s==='string'){const f=FB.find(x=>x[0].test(s)),t=f&&f[1](s);if(t){a=no(aim((typeof t==='string'?qa(t):[t]).filter(e=>!e.disabled)));if(a)a.real=false}}return a};
  const val=x=>typeof x==='function'?x(st):x;
 
+ // ── taking the person there. Only these are ever pressed by the guide: windows, menus, drawers, pages, the strip shown in the mixer. In the practice it goes by itself, once for each thing to show ; while someone works (“guide me”), only on “take me there”
+ const NV='button[data-win],[data-p="l"],[data-p="r"],[data-lib],#wspg [data-hf],#wspg [data-pg],#mxnv [data-n],#mxtabs [data-t],#mxvw [data-v],#wsopt,#wsmenu,#wsmut,#wstl,.wsshut,.wssx,#wswh button,#mxno,#mxo,#pnmix',nav=e=>e.matches(NV)||qa('.wspop').some(x=>x.gdo===e);
+ let tk='',ta=false,tg=false,tn=0,tt=0,AU=0,far=false,wq='';const tp=new Set(),press=e=>{AU=1;try{e.click()}finally{AU=0}};
+ const way=(a,k)=>{if(k!==tk){tk=k;ta=on!=='me'||tg;tn=0;tp.clear();clearTimeout(tt);tt=0}far=false;if(!a)return false;if(a.real){ta=tg=false;return false}
+  if(!nav(a.e))ta=tg=false;else if(tn>6||(tp.has(a.e)&&!a.e.matches('#mxnv [data-n],#wspg [data-pg]')))ta=tg=false;far=!ta&&nav(a.e);if(!ta)return false;
+  if(!tt){const e=a.e;tt=setTimeout(()=>{tt=0;if(!on||!ta||tk!==k||!e.isConnected)return;tp.add(e);tn++;press(e);setTimeout(tick,190)},340)}return true},
+  take=()=>{ta=tg=true;tn=0;tp.clear();tick()};
+
  // ── the card and the ring
  let on='',PG={},st=null,end=false,lock=0,mr=null,mt=0,sc0=null,pos=0,ty0=0;const past=new Set();
  try{const o=JSON.parse(localStorage.getItem('bl_gd')||'null');if(o&&typeof o==='object')TO.forEach(k=>{const n=Math.round(+o[k]);if(n>0&&n<=STEPS[k].length)PG[k]=n})}catch(e){}
@@ -7283,13 +7292,14 @@ try{(function(){
  const go=bt('',()=>on?close():open(),'sm');go.id='gdb';go.setAttribute('aria-label','guide');go.innerHTML='<i aria-hidden="true"></i><span>guide</span>';go.setAttribute('aria-expanded','false');go.setAttribute('aria-controls','gdc');go.title='try everything step by step, or ask for the next idea';q1('header.band>nav.modes').after(go);
  const card=mk('section'),rg=mk('div','','<i><b></b></i>'),hd=mk('div','gdh','<i aria-hidden="true"></i><b></b><span></span>'),ln=mk('div','gdl','<i></i>'),tx=mk('p','gdt'),ft=mk('div','gdf');card.id='gdc';card.hidden=true;card.setAttribute('role','region');card.setAttribute('aria-label','guide');rg.id='gdr';rg.hidden=true;rg.setAttribute('aria-hidden','true');ln.setAttribute('aria-hidden','true');tx.setAttribute('aria-live','polite');hd.append(bt('×',()=>close(),'gdx','close the guide'));card.append(hd,ln,tx,ft);B.append(rg,card);
  const nm=hd.children[1],ct=hd.children[2],put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
- const say=(name,count,text,line,bs)=>{put(nm,name);put(ct,count||'');put(tx,text||'');ln.hidden=line==null;if(line!=null)ln.firstChild.style.width=Math.round(line*100)+'%';const k=bs.map(b=>b[0]).join('|');if(ft._k!==k){ft._k=k;ft.innerHTML='';bs.forEach(([t,f,c,l])=>ft.append(bt(t,f,c,l)))}ft.hidden=!bs.length};
- const draw=()=>{go.classList.toggle('on',!!on);if(!on)B.classList.remove('gdon');go.setAttribute('aria-expanded',on?'true':'false');card.hidden=!on;const away=!end&&!!STEPS[on]&&!!step()&&!step().any&&tab()!==on;card.dataset.s=on==='home'||on==='me'?on:end?'end':away?'away':'step';if(!on){rg.hidden=true;return}
-  if(on==='home'){const t=tab(),n=PG[t]||0,L=STEPS[t].length,part=n>0&&n<L;say('guide','','You press, the guide waits. It adds nothing by itself.',null,[[part?'go on with “'+TN[t]+'”, step '+(n+1)+' of '+L:'try everything in “'+TN[t]+'”',()=>{if(n>=L)PG[t]=0;run(t)},'gdm'],...(part?[['from the start',()=>{PG[t]=0;run(t)}]]:[]),['guide me while i work',()=>run('me'),'gdm']]);return}
-  if(on==='me'){const r=mr;say('guide me','',r?val(r.t):dlg()&&!mxo()?'Close this window to go on.':'Nothing to add here. Listen to it, or open another window.',null,r?[['another idea',()=>{if(mr)past.add(mr.k+'|'+doc());mr=null;tick()}]]:[['start over',()=>{past.clear();mr=null;tick()}]]);return}
+ const words=t=>{if(tx._t===t)return;tx._t=t;tx.textContent='';t.split(on==='home'||end?/($^)/:/(“[^”]+”)/).forEach(x=>{if(!x)return;if(x[0]==='“'&&x.length>2&&x.slice(-1)==='”'&&on!=='home'&&!end){const b=mk('b','gdq');b.textContent=x;tx.append(b)}else tx.append(x)})};
+ const say=(name,count,text,line,bs)=>{put(nm,name);put(ct,count||'');words(text||'');ln.hidden=line==null;if(line!=null)ln.firstChild.style.width=Math.round(line*100)+'%';const k=bs.map(b=>b[0]).join('|');if(ft._k!==k){ft._k=k;ft.innerHTML='';bs.forEach(([t,f,c,l])=>ft.append(bt(t,f,c,l)))}ft.hidden=!bs.length};
+ const draw=()=>{go.classList.toggle('on',!!on);if(!on)B.classList.remove('gdon');go.setAttribute('aria-expanded',on?'true':'false');card.hidden=!on;const away=!end&&!!STEPS[on]&&!!step()&&!step().any&&tab()!==on,TK=far?[['take me there',take,'gdm']]:[];card.dataset.s=on==='home'?on:end&&on!=='me'?'end':away?'away':far?'far':on==='me'?on:'step';if(!on){rg.hidden=true;return}
+  if(on==='home'){const t=tab(),n=PG[t]||0,L=STEPS[t].length,part=n>0&&n<L;say('guide','','It takes you to each button and shows it in red. You press, it waits. It adds nothing and plays nothing by itself.',null,[[part?'go on with “'+TN[t]+'”, step '+(n+1)+' of '+L:'try everything in “'+TN[t]+'”',()=>{if(n>=L)PG[t]=0;run(t)},'gdm'],...(part?[['from the start',()=>{PG[t]=0;run(t)}]]:[]),['guide me while i work',()=>run('me'),'gdm']]);return}
+  if(on==='me'){const r=mr;say('guide me','',r?val(r.t):dlg()&&!mxo()?'Close this window to go on.':'Nothing to add here. Listen to it, or open another window.',null,r?[...TK,['another idea',()=>{if(mr)past.add(mr.k+'|'+doc());mr=null;tick()}]]:[['start over',()=>{past.clear();mr=null;tick()}]]);return}
   const L=STEPS[on],n=PG[on]||0;if(end){const nx=TO[TO.indexOf(on)+1];say(TN[on],'','That was everything in “'+TN[on]+'”.',1,[...(nx?[['next: “'+TN[nx]+'”',()=>{const b=q1('.mode[data-mode="'+nx+'"]');if(b&&tab()!==nx)b.click();if((PG[nx]||0)>=STEPS[nx].length)PG[nx]=0;run(nx)},'gdm']]:[]),['guide me while i work',()=>run('me')]]);return}
   let h='';for(let i=n;i>=0&&!h;i--)h=L[i].h||'';const s=step(),c=s.of?s.of():st.l?st.d.size+' of '+st.l.length:s.n>1?st.c+' of '+s.n:'';
-  say(h,(n+1)+' / '+L.length,st.go||val(s.t)+(c?' '+c+'.':''),n/L.length,away?[['try “'+TN[tab()]+'” instead',()=>run(tab())]]:[['‹',()=>move(-1,1),'gds','one step back'],['skip',()=>move(1),'gds','skip this step']])};
+  say(h,(n+1)+' / '+L.length,st.go||val(s.t)+(c?' '+c+'.':''),n/L.length,away?[['take me back',()=>{const b=q1('.mode[data-mode="'+on+'"]');if(b)press(b);tick()},'gdm'],['try “'+TN[tab()]+'” instead',()=>run(tab())]]:[...TK,['‹',()=>move(-1,1),'gds','one step back'],['skip',()=>move(1),'gds','skip this step']])};
  const ring=(e,at)=>{if(!e){rg.hidden=true;return null}const r=(at||e).getBoundingClientRect(),g=5,l=Math.max(2,r.left-g),t=Math.max(2,r.top-g),x=Math.min(innerWidth-2,r.right+g),y=Math.min(innerHeight-2,r.bottom+g);if(x-l<8||y-t<8){rg.hidden=true;return null}rg.hidden=false;Object.assign(rg.style,{left:l+'px',top:t+'px',width:x-l+'px',height:y-t+'px'});rg.classList.toggle('l',x+22>innerWidth);rg.classList.toggle('u',y+22>innerHeight);return{l:l-10,t:t-10,r:x+26,b:y+26}};
  const place=r=>{const W=innerWidth,H=innerHeight,ph=W<760,g=ph?6:14,w=card.offsetWidth,h=card.offsetHeight;let bo=H-g;[$('wstabs'),$('pnbar')].forEach(e=>{if(ph&&e&&cv(e)){const q=e.getBoundingClientRect();if(q.bottom>H-6&&q.top>H*.6)bo=Math.min(bo,q.top-6)}});
   const C=ph?[[g,g],[g,bo-h]]:[[W-w-g,H-h-g],[g,H-h-g],[W-w-g,66],[g,66]],hit=c=>!!r&&c[0]<r.r&&c[0]+w>r.l&&c[1]<r.b&&c[1]+h>r.t;if(!C[pos]||hit(C[pos])){const i=C.findIndex(c=>!hit(c));pos=i<0?(C[pos]?pos:0):i}B.classList.toggle('gdon',!ph&&pos===1);card.style.left=C[pos][0]+'px';card.style.top=C[pos][1]+'px'};
@@ -7298,20 +7308,20 @@ try{(function(){
   if(!WS.on&&!dlg()){const q=e.getBoundingClientRect(),ph=innerWidth<760,bar=$('pnbar').getBoundingClientRect(),up=ph?card.offsetHeight+18:10,dn=innerHeight-(ph&&!$('pnbar').contains(e)&&bar.bottom>innerHeight-6&&bar.top>innerHeight*.6?innerHeight-bar.top+14:26);if(q.top<up)scrollBy({top:q.top-up,behavior:'smooth'});else if(q.bottom>dn)scrollBy({top:q.bottom-dn,behavior:'smooth'})}};
  // the target of this moment
  const load=()=>[$('pngo'),$('play')].some(e=>cv(e)&&/loading/.test(e.textContent))||(!playing&&$('toast').classList.contains('on')&&/^loading/.test($('toast').textContent));
- const target=()=>{st.go='';const s=step();if(load()){st.go='The sounds are loading.';return null}if(tab()!==on&&!s.any){st.go='Back to “'+TN[on]+'”.';return find('.mode[data-mode="'+on+'"]')}if(s.play&&!playing&&!lock){st.go='Press play first.';return find(on==='now'?'#pngo':'#play')}
-  if(s.two&&onq(s.two))return find(s.two);if(st.l){let z=null;for(let i=0;i<st.l.length;i++){if(st.d.has(i))continue;const a=find(st.l[i],s.by);if(a&&a.real)return a;if(!z)z=a}return z}return find(val(s.q),s.by)};
+ const target=()=>{st.go='';const s=step();wq='';if(load()){st.go='The sounds are loading.';return null}if(tab()!==on&&!s.any){wq='away';st.go='Back to “'+TN[on]+'”.';return find('.mode[data-mode="'+on+'"]')}if(s.play&&!playing&&!lock){st.go='Press play first.';wq='play';return find(on==='now'?'#pngo':'#play')}
+  if(s.two&&onq(s.two)){wq=s.two;return find(s.two)}if(st.l){let z=null,zq='';for(let i=0;i<st.l.length;i++){if(st.d.has(i))continue;const a=find(st.l[i],s.by);if(a&&a.real){wq=st.l[i];return a}if(!z){z=a;zq=st.l[i]}}wq=zq;return z}const q=val(s.q);wq=String(q);return find(q,s.by)};
  const tick=()=>{if(!on)return;if(!card.isConnected||!rg.isConnected||card.parentNode!==(dlg()||B)){const H=dlg()||B;H.append(rg,card)}
   if(on==='home'||(end&&on!=='me')){draw();ring(null);place(null);return}
-  let a=null,at=null;if(on==='me'){const c=ctx(),live=r=>(r.w===c||(r.w==='*'&&c))&&!past.has(r.k+'|'+doc())&&(!r.if||r.if());if(!mr||!live(mr)){if(mr&&Date.now()-mt<700){setTimeout(tick,300);return}mr=RU.find(live)||null;mt=Date.now()}a=mr?find(val(mr.q),mr.by):null;at=a&&a.real&&mr.at?q1(mr.at):null}
+  let a=null,at=null;if(on==='me'){const c=ctx(),live=r=>(r.w===c||(r.w==='*'&&c))&&!past.has(r.k+'|'+doc())&&(!r.if||r.if());if(!mr||!live(mr)){if(mr&&Date.now()-mt<700){setTimeout(tick,300);return}mr=RU.find(live)||null;mt=Date.now()}{const q=mr?val(mr.q):null;wq=mr?mr.k+'|'+q:'';a=mr?find(q,mr.by):null}at=a&&a.real&&mr.at?q1(mr.at):null}
   else{const s=step();if(!lock&&!st.hold&&s.ok&&s.ok(st)&&(tab()===on||s.any)){done();return}a=lock?null:target();const w=a&&a.real&&!st.l&&!st.go?val(s.at):null;at=w?q1(w):null}
-  draw();if(a&&a.e)show(a.e);place(lock?null:ring(a&&a.e,at&&cv(at)?at:null))};
+  const tr=!lock&&way(a,on+(PG[on]||0)+'|'+wq);draw();if(tr){const q=ring(a.e,null),z=card.getBoundingClientRect();if(q&&q.l<z.right&&q.r>z.left&&q.t<z.bottom&&q.b>z.top)rg.hidden=true;return}if(a&&a.e)show(a.e);place(lock?null:ring(a&&a.e,at&&cv(at)?at:null))};
  const enter=hold=>{sc0=null;ty0=0;pos=0;const s=step();end=!s;if(!s){keep();draw();tick();return}st={c:0,d:new Set(),hold:!!hold,go:'',l:s.each?(typeof s.each==='function'?s.each():s.each):null};if(s.pre)s.pre(st);if(s.two&&st.l&&playing&&!onq(s.two)){const i=st.l.findIndex(onq);if(i>=0)st.d.add(i)}keep();if(!hold&&s.ok&&s.ok(st)){PG[on]=(PG[on]||0)+1;enter();return}draw();tick()};
  const move=(d,hold)=>{lock=0;card.classList.remove('ok');PG[on]=Math.max(0,Math.min(STEPS[on].length,(PG[on]||0)+d));enter(hold)};
  const done=()=>{if(lock)return;lock=1;card.classList.add('ok');rg.hidden=true;setTimeout(()=>{if(!lock)return;lock=0;card.classList.remove('ok');if(STEPS[on]&&!end){PG[on]=(PG[on]||0)+1;enter()}},520)};
- const run=w=>{on=w;lock=0;end=false;pos=0;card.classList.remove('ok');sc0=null;if(w==='me'){mr=null;mt=0;tick()}else if(w==='home'){draw();tick()}else enter()},open=()=>run('home'),close=()=>{on='';lock=0;draw()};
+ const run=w=>{on=w;lock=0;tk='';tg=far=false;end=false;pos=0;card.classList.remove('ok');sc0=null;if(w==='me'){mr=null;mt=0;tick()}else if(w==='home'){draw();tick()}else enter()},open=()=>run('home'),close=()=>{on='';lock=0;clearTimeout(tt);tt=0;ta=tg=far=false;draw()};
  // ── what the person pressed. Lines and lists count when they are let go, a word when it is typed
  const m=(q,x,ty)=>{const e=typeof q==='string'?x.closest(q):null;if(!e||e.disabled)return null;const f=e.matches('select,textarea,input:not([type=checkbox]):not([type=radio])');return f?(ty==='change'||(ty==='input'&&/^(text|search)$/.test(e.type))?e:null):ty==='click'?e:null};
- const hit=ev=>{const x=ev.target,ty=ev.type;if(!on||on==='home'||!x.closest||x.closest('#gdc')||x.closest('#gdb'))return;const later=()=>setTimeout(tick,30);if(on==='me'){const r=mr,z=r&&m(r.on||val(r.q),x,ty);if(z&&!r.if)past.add(r.k+'|'+doc());else if(z&&!/grid|data-g[fk]|data-pg|data-hf/.test(val(r.q)||''))past.add(r.k+'|'+doc());later();return}
+ const hit=ev=>{const x=ev.target,ty=ev.type;if(AU||!on||on==='home'||!x.closest||x.closest('#gdc')||x.closest('#gdb'))return;const later=()=>setTimeout(tick,30);if(tt&&ty==='click'){clearTimeout(tt);tt=0}if(on==='me'){const r=mr,z=r&&m(r.on||val(r.q),x,ty);if(z&&!r.if)past.add(r.k+'|'+doc());else if(z&&!/grid|data-g[fk]|data-pg|data-hf/.test(val(r.q)||''))past.add(r.k+'|'+doc());later();return}
   const s=step();if(!s||end||lock)return;if(tab()!==on&&!s.any){later();return}
   if(s.go){if(s.go(x,ty)){done();return}later();return}
   if(st.l){let ch=false;if(s.two){if(ty==='click'&&x.closest(s.two)){const i=st.l.findIndex(onq);if(i>=0){st.d.add(i);ch=true}}}else st.l.forEach((q,i)=>{if(m(q,x,ty)){st.d.add(i);ch=true}});if(ch&&st.d.size>=st.l.length){done();return}later();return}
@@ -7323,7 +7333,7 @@ try{(function(){
  setInterval(()=>{if(on&&!document.hidden)try{tick()}catch(e){console.error(e)}},260);['scroll','resize'].forEach(t=>addEventListener(t,()=>{if(on)requestAnimationFrame(()=>{try{tick()}catch(e){}})},{capture:true,passive:true}));
  {const x=q1('#blklib .wsh .wsshut');if(x){const g=bt('',()=>{},'sm gdin gdlb','guide');g.innerHTML='<i aria-hidden="true"></i>';g.dataset.gd='home';x.before(g)}}
  {const lk=q1('p.pnlk');if(lk){const a=mk('a','tip alt');a.href='#';a.dataset.gd='home';a.textContent='the guide, step by step';lk.prepend(a,' ')}}
- WS.gd={run,close,at:()=>({on,n:PG[on]||0,end,lock,go:st&&st.go,t:tx.textContent,l:st&&st.l?st.l.length:0}),steps:STEPS,ideas:RU.length};
+ WS.gd={run,close,at:()=>({on,n:PG[on]||0,end,lock,tr:!!(tt||ta),far,go:st&&st.go,t:tx.textContent,l:st&&st.l?st.l.length:0}),steps:STEPS,ideas:RU.length};
 })()}catch(e){console.error(e)}
 }
 </script>
