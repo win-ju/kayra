@@ -1,6 +1,6 @@
 {
- "name": "kayra",
- "short_name": "kayra",
+ "name": "kayra demo",
+ "short_name": "kayra demo",
  "description": "Build a song like a puzzle, then play along.",
  "start_url": "./",
  "scope": "./",
