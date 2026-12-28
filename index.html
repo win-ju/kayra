@@ -2993,7 +2993,7 @@ const LAST={};
 const PR={g:0,b:0,d:0,k:0,loop:0,sp:0,inc:5,ev:8,to:200,add:0,n:0};
 const DRE={kick:-17.8,snare:-19.6,rim:-26,hat:-29.5,hatO:-25.5,ride:-24.5,crash:-15.5,tomL:-20,tomR:-19,base:-17.8},DGA={g:1,k:-1,b:0};
 function drumLevel(){if(!playing||!P[sel])return 1;if(DGA.k===sel&&DGA.b===bpm)return DGA.g;try{const p=P[sel];if(DGROUP(sel)==='fills'&&DGA.k>=0)return DGA.g;let e=0;for(const c in DRE)e+=((p[3][c]||'').match(/X/g)||[]).length*Math.pow(10,DRE[c]/10);if(e>0){const q=10*Math.log10(e/(plen(sel)*15/bpm))-.7;DGA.g=Math.pow(10,Math.max(-6,Math.min(4.5,(-13.3-q)*.75))/20)}DGA.k=sel;DGA.b=bpm}catch(e){}return DGA.g}
-function hit(c,t,sc){DCH=c;if(SCHED&&PR.d)return;if(sc==null)sc=1;sc*=drumLevel();{const d=DSET[c];if(d!=null)sc*=d}if(playing&&AUP!=null)sc*=auDrum(c);if(sc<=.02)return;
+function hit(c,t,sc){if(SCHED&&PR.d)return;if(sc==null)sc=1;sc*=drumLevel();{const d=DSET[c];if(d!=null)sc*=d}if(playing&&AUP!=null)sc*=auDrum(c);if(sc<=.02)return;
   let v=1,pr=1;
   if($('hum').checked){v=.82+Math.random()*.24;pr=1+(Math.random()-.5)*.03;t=Math.max(ctx.currentTime,t+(Math.random()-.5)*.008)}
   if(CYM==='aucune'&&(c==='crash'||c==='ride'))return;
@@ -8366,6 +8366,8 @@ try{(()=>{
  WS.fit()
 })()}catch(e){console.error(e)}
 // ── pub87: the page of the suggested EQ in the mixer: the style, “use it”, how much, and one small curve for each part
+// which drum is being hit: its own curve. Around the last version of hit(), whichever sound plays
+{const h=hit;hit=function(c,...z){DCH=c;return h.call(this,c,...z)}}
 try{(function(){
  const box=$('mxsg');if(!box)return;const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e},S0=[$('sg0'),$('sg1'),$('sg2')],cards=$('sgc'),go=$('sgu'),am=$('sga'),fi=$('sgf');
  const PT=[['M','everything'],['K','kick'],['S','snare'],['T','toms'],['C','cymbals'],['B','bass'],['G','guitar'],['P','keys']],
