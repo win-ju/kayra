@@ -2419,7 +2419,7 @@ const PD={"DOOM_01": ["half-time 01", "half-time", "Kick 1, 3&; snare 3; floor t
 const PNAME=n=>(PD[n]&&PD[n][0])||n;const PGEN=n=>(PD[n]&&PD[n][3])||"metal";
 const GENRES=["metal", "punk", "rock", "funk", "blues", "jazz", "dub"];let GENRE=GENRES[0];try{const g=localStorage.getItem("bl_genre");if(GENRES.includes(g))GENRE=g}catch(e){}
 const CHL={kick:'kick',snare:'snare',rim:'rim',hat:'hi-hat',hatO:'open hat',ride:'ride',crash:'crash',tomL:'tom 1',tomR:'tom 2',base:'floor tom'};
-const PVOICES=['kick','snare','hat','hatO','ride','crash','tomL','tomR','base'],PUS_MAX=120;
+const PVOICES=['kick','snare','rim','hat','hatO','ride','crash','tomL','tomR','base'],PUS_MAX=120;
 const PORIG={},PUS=[];let mixRefresh=()=>{};
 const isUser=id=>!!(PD[id]&&PD[id][3]==='*');
 const nmCut=(s,n)=>{s=String(s||'');let t=s.slice(0,n);if(s.length>n&&/[^\s,·]/.test(s[n])){const k=Math.max(t.lastIndexOf(' '),t.lastIndexOf(','));if(k>=6)t=t.slice(0,k)}return t.replace(/[\s,·\-]+$/,'')};
@@ -4659,7 +4659,7 @@ function cpDrums(t){const sm=cpS();if(!sm)return;const X=(sm.dx||{})[chain[ci].l
 // ───── keys and other instruments : the sounds
 // Every voice is a function (AC, dest, t, m, dur, v) : AC = the audio context (the live one, or an offline one in the tests),
 // dest = the node it plays into, t = start time, m = MIDI note, dur = seconds held, v = 0…1. A voice reads nothing of the page's state.
-const KSUB={flute:'strings',wob:'lead',wobt:'lead',growl:'lead',screech:'lead',stutter:'clav',subdrop:'pad',riser:'pad',tapestop:'pad',bam:'organ'};
+const KSUB={flute:'strings',klar:'strings',wob:'lead',wobt:'lead',growl:'lead',screech:'lead',stutter:'clav',subdrop:'pad',riser:'pad',tapestop:'pad',bam:'organ'};
 const KINS=[['piano','piano'],['epiano','electric piano'],['organ','organ'],['clav','clavinet'],['lead','synth lead'],['pad','synth pad'],['cello','cello'],['strings','strings']];
 const KGM={piano:0,epiano:4,organ:18,clav:7,lead:81,pad:89,cello:42,strings:48};
 const KRNG={piano:[21,108],epiano:[28,103],organ:[24,96],clav:[29,89],lead:[36,96],pad:[24,96],cello:[36,81],strings:[36,90]};
