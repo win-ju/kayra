@@ -1028,6 +1028,7 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
   <div id="sxboard">
   <p class="srtop">The real Kayra does not exist yet: I am building its library now, 500 riffs from real people. It opens with the first 100. I choose what goes in. <b>The number is how many I still need.</b> Tap a style once for each riff you send, as many as you like. A full style has a waiting list.</p>
   <div id="kmx"></div>
+  <p id="sxai" hidden></p>
   <div class="tiprow"><button type="button" class="play" id="sxnext" disabled>next</button><button type="button" class="sm" id="sxbk" hidden>take back</button><button class="sm" data-sxno>close</button><span class="kmn" id="kmxn"></span><span id="sxcart" aria-live="polite" hidden></span></div>
   </div>
   <div id="sxform" hidden>
@@ -1872,6 +1873,13 @@ body.wz.wzmy #blklib nav.tabs{display:none!important}
 .tzmini,.tzb.sel .tzmini{fill:#000;stroke:none;overflow:hidden}.tzmini .s{fill:none;stroke:#000;stroke-width:1.4}.tzb.sel .tzmini{fill:#fff}.tzb.sel .tzmini .s{stroke:#fff}.tzb:has(.tzmini){align-items:flex-start;padding-top:1px}.tzb:is(.aai,.amx):not(.sel) .tzmini{background:#fff}
 .tzbig .tzl{background:linear-gradient(to right,#9a9a9a 0 1px,transparent 1px) 0 0/calc(var(--px)*4) 100%,linear-gradient(to right,var(--line) 0 1px,transparent 1px) 0 0/var(--px) 100%,linear-gradient(to right,#eee 0 1px,transparent 1px) 0 0/calc(var(--px)/4) 100%}
 .tzb.low:has(.tzmini){align-items:center;padding-top:0}.tzb.low .tzmini{bottom:auto;top:50%;margin-top:-4.5px}.tzb.low .tzt{position:relative;z-index:1;background:#fff;padding:0 4px;margin-left:-2px;border-radius:2px}.tzb.low.sel .tzt{background:#000}
+/* pub83: write | note */
+#ggtb{gap:0!important}#ggtb .sm{border-radius:0;flex:1 1 0}#ggtb .sm:first-child{border-radius:4px 0 0 4px}#ggtb .sm:last-child{border-radius:0 4px 4px 0;margin-left:-1px}#ggtb .on{background:#000!important;color:#fff!important;border-color:#000}
+#ggnt{display:block}#ggnt[hidden]{display:none!important}#ggnt p{margin:4px 0 8px;font-size:15px;line-height:1.35}#ggnt .ggnr{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}#ggnt .ggnr>span{flex:1 0 100%;color:var(--dim);font-size:14px}#ggnt .on{background:#000!important;color:#fff!important}#ggnt .sm:disabled{opacity:.35}
+body.nt1 #ws :is(#ggfr,#ggtq,#ggtq+.seg){display:none!important}body.nt1 #ggrid :is(.gz,.bz){cursor:pointer}
+body.wsph #ws #ggtb .sm{height:30px;font-size:14px}body.wsph.nt1:not(.nsm) #nsb{display:none}body.wsph #ggnt .ggnr{display:inline-flex;margin:0 10px 6px 0;vertical-align:top}body.wsph #ggnt .ggnr>span{flex:0 0 auto}body.wsph #ggnt .sm{height:34px;padding:0 10px}body.wsph #ggnt p{margin:4px 0 5px}
+#sxai{margin:10px 0 0;padding:9px 11px;border:1px solid #000;border-radius:4px;line-height:1.5}#sxai[hidden]{display:none}#sxai .sm{margin:0 4px}#sxai label{white-space:nowrap;margin:0 10px 0 4px}#sxai a{color:inherit}
+@media(max-width:700px){#sxai{font-size:14px;line-height:1.35;padding:6px 8px;margin-top:7px}#sxai .sxl{display:none}#sxai .sm{height:28px!important;padding:0 8px!important;font-size:14px!important}#sxai label{margin:0 6px 0 2px}}
 </style>
   <h3>mix enregistrés</h3>
   <div class="save"><input id="mxname" maxlength="60" placeholder="nom du mix" aria-label="nom du mix"><button class="sm" id="mxsave">enregistrer cette chaîne</button></div>
@@ -3098,7 +3106,7 @@ function srInit(){const d=$('srdlg'),sb=$('ggsend');if(!d||!sb)return;let shelf=
   $('srshelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shelf=b.dataset.v;[...$('srshelf').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));E('sre1')});
   $('srname').addEventListener('input',()=>E('sre2'));CK.forEach(i=>$(i).addEventListener('change',()=>E('sre3')));
   sb.addEventListener('click',()=>{if(!SENDRIFF||!rdyOwn(GSEL))return;const u=gUser(GSEL);if(!u.bars.some(b=>b!==GEMPTY)&&!(u.bb&&u.bb.some(b=>b!==GEMPTY))){ggSay('nothing to send yet: tick some boxes');return}
-    K=u.id;reset();$('srwhat').textContent=u.n+' · '+u.bars.length+' bar'+(u.bars.length>1?'s':'')+' · '+u.b+' bpm';try{d.showModal()}catch(e){d.setAttribute('open','')}});
+    K=u.id;reset();$('srwhat').textContent=u.n+' · '+u.bars.length+' bar'+(u.bars.length>1?'s':'')+' · '+u.b+' bpm'+((p=>p?' · '+p+'% AI left':'')(WS.aiOf?WS.aiOf(u.id):0));try{d.showModal()}catch(e){d.setAttribute('open','')}});
   $('srno').addEventListener('click',()=>{try{d.close()}catch(e){d.removeAttribute('open')}});
   $('srgo').addEventListener('click',()=>{const u=K&&gUser(K);if(!u||!rdyOwn(K)){try{d.close()}catch(e){}return}
     const a={shelf,name:$('srname').value.trim(),style:$('srstyle').value.trim(),link:$('srlink').value.trim()};let bad=false;
@@ -3106,6 +3114,7 @@ function srInit(){const d=$('srdlg'),sb=$('ggsend');if(!d||!sb)return;let shelf=
     if(!a.name){E('sre2','write a name, a nickname is fine');bad=true}
     if(!CK.slice(0,3).every(i=>$(i).checked)){E('sre3','the first three boxes are needed');bad=true}
     else if(!$('src4').checked){E('sre3','if you are a member, ask them first, then come back');bad=true}
+    const ai=WS.aiOf?WS.aiOf(K):0;if(!bad&&ai){E('sre3',ai+'% of this riff is still the same as a riff made with AI: change those bars first. a mistake? write to '+SR_TO);bad=true}
     if(bad){$('srafter').hidden=true;return}
     const body=srText(u,a),url='mailto:'+SR_TO+'?subject='+encodeURIComponent('kayra riff')+'&body='+encodeURIComponent(body);
     $('srtext').value='to: '+SR_TO+'\r\nsubject: kayra riff\r\n\r\n'+body;$('srcopy').textContent='copy everything';
@@ -3126,8 +3135,11 @@ function sxInit(){const d=$('sxdlg');if(!d)return;const ck=[...d.querySelectorAl
   const shut=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};kmDraw();
   const uniq=()=>{const m=new Map();CT.forEach(z=>m.set(z.k,(m.get(z.k)||0)+1));return[...m].map(([k,n])=>({k,n,g:CT.find(z=>z.k===k).g}))},left=z=>z.g?kmLeft(z.k,KMX.find(q=>q[0]===z.g)[1].find(q=>q[0]===z.k)[1]):1,
    nR=()=>CT.filter(z=>z.g).length,cnt=(n,w)=>n+' '+w+(n>1?'s':''),head=()=>nR()===CT.length?cnt(CT.length,'riff'):nR()?cnt(CT.length,'recording'):cnt(CT.length,'recording'),names=()=>uniq().map(z=>z.k+(z.n>1?' ×'+z.n:'')+(left(z)?'':' (waiting list)')).join(', ');
+  // « yuzde bilmem kac ai left yazsin, bi hata oldugunu dusunuyorsan contact me, eger ia yoksa nextleyebilelim » : it is about the song that is open ; a recording of something else goes on
+  let other=false;const aiLeft=()=>{const p=$('sxai'),w=WS.ai?WS.ai():null;p.hidden=!w;if(!w)return false;const no=!w.ai&&!w.left,E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),h=no?'your open song, “'+E(w.name)+'”: <b>no AI left</b>.':'your open song, “'+E(w.name)+'”: <b>'+w.ai+'% AI left</b>'+(w.left?', '+w.left+' piece'+(w.left>1?'s':''):'')+'.<span class="sxl"> put your own in its place, then you can go on.</span> <button type="button" class="sm" id="sxgoai">show me</button><label><input type="checkbox" id="sxoth"'+(other?' checked':'')+'> i send something else</label><a href="mailto:'+SR_TO+'?subject='+encodeURIComponent('kayra: the AI mark is wrong')+'&body='+encodeURIComponent('song: '+w.name+'\r\nAI left: '+w.ai+'%\r\nwhat is mine, and why: ')+'">a mistake? write to me</a>';if(p._h!==h){p._h=h;p.innerHTML=h}return!no&&!other};
+  $('sxai').addEventListener('change',e=>{if(e.target.id==='sxoth'){other=e.target.checked;cart()}});$('sxai').addEventListener('click',e=>{if(e.target.id!=='sxgoai')return;shut();const m=document.querySelector('.mode[data-mode="compose"]');if(m)m.click();setTimeout(()=>{const b=$('cpleftgo');if(b&&!b.hidden)b.click()},250)});
   const cart=()=>{$('kmx').querySelectorAll('.kmc').forEach(b=>{const n=CT.filter(z=>z.k===b.dataset.k).length,e=b.querySelector('em');b.classList.toggle('on',n>0);b.setAttribute('aria-pressed',String(n>0));e.hidden=!n;e.textContent='×'+n});
-   const c=$('sxcart');c.hidden=!CT.length;c.textContent=CT.length?head()+': '+names():'';$('kmxn').hidden=!!CT.length;$('sxnext').disabled=!CT.length;$('sxbk').hidden=!CT.length};
+   const c=$('sxcart');c.hidden=!CT.length;c.textContent=CT.length?head()+': '+names():'';$('kmxn').hidden=!!CT.length;$('sxnext').disabled=aiLeft()||!CT.length;$('sxbk').hidden=!CT.length};
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('[data-sx]')){try{if(playing)stop()}catch(x){}er();kmDraw();cart();side('b');try{d.showModal()}catch(x){d.setAttribute('open','')}}else if(t.closest('[data-sxno]'))shut()});
   $('kmx').addEventListener('click',e=>{const b=e.target.closest('.kmc');if(!b)return;if(CT.length>=30){er('thirty in one mail at most');return}CT.push({k:b.dataset.k,g:b.dataset.g});cart()});
   $('sxbk').addEventListener('click',()=>{CT.pop();cart()});
@@ -6511,7 +6523,7 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
    if(t.k==='k'){const u=kFind(r);return u?(s.has(codeOf(t,r))?1:0):null}
    if(rdyK(r))return 1;const u=gUser(r);if(!u)return null;if(s.has(codeOf(t,r)))return 1;const B=u.bars.filter(b=>b!==GEMPTY);return B.length?B.filter(b=>full(b)&&(rb().has(bh(b))||s.has(bh(b)))).length/B.length:0};
   const each=fn=>CP.t.forEach(t=>{if(t.m||(t.k==='b'&&t.f))return;t.c.forEach(c=>{if(c.x===undefined&&c.n>0)fn(t,c)})});
-  AIK.part=part;AIK.tag=(t,r)=>{const s=st(),k=codeOf(t,r),u=gUser(r);if(k)s.add(k);if(u)u.bars.forEach(b=>{if(full(b))s.add(bh(b))});try{localStorage.setItem(KEY,JSON.stringify([...s].slice(-6000)))}catch(e){}};AIK.on=()=>{const o=[];each((t,c)=>{if(part(t,c)===1)o.push({t,c})});return o.sort((a,b)=>a.c.s-b.c.s)};
+  WS.ai=()=>{if(window.WJ||VIS.c||CPSLOT==='x')return null;const w=AIK.share();if(!w.n)return null;const z=SL.l.find(q=>q.id===SL.cur);return{ai:w.ai,left:w.left,name:z?z.n:'your song'}};WS.aiOf=id=>{const p=part({k:'g'},{r:id});return p?Math.max(1,Math.round(p*100)):0};AIK.part=part;AIK.tag=(t,r)=>{const s=st(),k=codeOf(t,r),u=gUser(r);if(k)s.add(k);if(u)u.bars.forEach(b=>{if(full(b))s.add(bh(b))});try{localStorage.setItem(KEY,JSON.stringify([...s].slice(-6000)))}catch(e){}};AIK.on=()=>{const o=[];each((t,c)=>{if(part(t,c)===1)o.push({t,c})});return o.sort((a,b)=>a.c.s-b.c.s)};
   AIK.share=()=>{let a=0,n=0;const L=new Set();each((t,c)=>{const p=part(t,c);if(p===null)return;n+=c.n;a+=c.n*p;if(p===1)L.add(t.k+c.r)});return{ai:n?Math.round(100*a/n):0,left:L.size,n}};
   AIK.out=()=>{const o=new Set();CP.t.forEach(t=>t.c.forEach(c=>{if(!c.r)return;const own=t.k==='d'?isUser(c.r)||PORIG[c.r]:t.k==='k'||!!gUser(c.r);if(!own)return;const w=typeof wKind==='function'?wKind(t,c):'',p=w==='ai'?1:w?0:part(t,c),k=codeOf(t,c.r);if(!k)return;
     const u=t.k==='g'||t.k==='b'?gUser(c.r):null,D=t.k==='d'?P.find(p=>p[0]===c.r):null;if(p===1){o.add(k);if(u)u.bars.forEach(b=>{if(full(b))o.add(bh(b))});if(D)dbars(D[3]).forEach(x=>x&&o.add(x))}}));return[...o].slice(0,1500)};
@@ -7871,7 +7883,7 @@ try{(()=>{
  // ── the row of buttons, and the frame
  const N=mk('div','nsb');N.setAttribute('role','group');N.setAttribute('aria-label','selected notes');N.hidden=true;WS.tabs.append(N);
  const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}},se=bt('select',()=>{if(se.classList.contains('on'))off();else{MODE=coarse();one()}});se.id='wsse';se.title='this bar, or draw a frame around some notes. then copy, and paste on another bar';{const h=gid('wsnh'),t=h&&[...h.children].find(b=>b.tagName==='BUTTON'&&/song/.test(b.textContent));if(t)t.before(se)}
- let PK='';const paint=()=>{const k=cur(),lv=live(),v=seen();for(const q in ED)if(ED[q].el)ED[q].el.querySelectorAll('.nsel').forEach(c=>c.classList.remove('nsel'));
+ let PK='';const paint=()=>{if(WS.nsel&&WS.nsel.on)setTimeout(WS.nsel.on,0);const k=cur(),lv=live(),v=seen();for(const q in ED)if(ED[q].el)ED[q].el.querySelectorAll('.nsel').forEach(c=>c.classList.remove('nsel'));
    if(lv)ED[lv].el.querySelectorAll(ED[lv].q).forEach(c=>{const i=+c.dataset.i;if(i>=S.a&&i<=S.b&&inR(S,ED[lv].row(c)))c.classList.add('nsel')});
    const hand=!!(k&&HAND&&CL&&CL.ed===k),on=!!(k&&(v||hand||MODE)),L=k?ED[k].len():0;B.classList.toggle('nsm',MODE&&!!k);B.classList.toggle('nson',on);se.hidden=!L;se.classList.toggle('on',on);se.setAttribute('aria-pressed',on);N.hidden=!on;if(!on){PK='';return}
    const c=v?take(S):null,full=v&&!S.rows&&S.a===0&&S.b===L-1,w=v?S.b-S.a+1:0,tx=v?(full&&L>16?'all '+L/16+' bars':w%16||S.a&15?'a part':w===16?S.rows?'a part':'the bar':w/16+' bars')+' · '+nb(c.n,'note'):hand?(CL.n?nb(CL.n,'note'):'empty piece')+' copied':'draw a frame with your finger',key=[tx,hand,full,L,!!v].join('|');if(key===PK)return;PK=key;
@@ -7907,6 +7919,7 @@ try{(()=>{
   if(c&&!e.shiftKey&&/^[acxv]$/.test(x)){if(notes){if(x==='a')whole();else if(x==='v'){if(!CL)return;paste()}else{if(!seen()||(x==='c'&&String(getSelection())))return;x==='c'?copy():cut()}}
     else if(line()){if(x==='a'||(x==='v'?!CL:!WS.bsel()))return;WS.clip(x)}else return;e.preventDefault();e.stopPropagation();return}
   if(c||e.shiftKey||!notes)return;if((e.key==='Delete'||e.key==='Backspace')&&seen())del();else if(e.key==='Escape'&&(S||HAND||MODE)&&gid('wzm').hidden)off();else return;e.preventDefault();e.stopPropagation()},true);
+ WS.nsel={get:()=>S,live,seen,inR,set:s=>{S=s;paint()},own,take,wipe,put,del,kind,paint};
  paint()
 })()}catch(e){console.error(e)}
 // ── pub81, 27 dec: « my patterns ayri bi sekme olsun ve alt sekmeleri olsun. gitarlar stillere gore yerlessin, ilk bi onersin, yoksa yerini degistirebilelim. kucuk bi sekme ayarlama modu ». What is yours, by style: a guess first, your word counts.
@@ -7984,6 +7997,34 @@ try{(()=>{
    const b=(t,f,c,s)=>{const x=document.createElement('button');x.type='button';x.className='sm'+(c||'');x.textContent=t;if(s)x.setAttribute('aria-label',s);x.addEventListener('click',e=>{e.stopPropagation();f();draw()});r.append(x)};
    if(!op){b('name ideas',()=>{OP[K]=z.id},' nmi');continue}r.insertAdjacentHTML('beforeend','<i>a name?</i>');l.forEach(n=>b(n,()=>{OP[K]='';i.value=n;i.dispatchEvent(new Event('change',{bubbles:true}));toast('it is called “'+n+'” now')}));b('others',()=>{OP[K]=z.id;TR++},' nmi','other names')}};
  let T=0;const later=()=>{if(!T)T=setTimeout(()=>{T=0;try{draw()}catch(e){console.error(e)}},90)};['click','change','keyup'].forEach(t=>document.addEventListener(t,later,true));later()
+})()}catch(e){console.error(e)}
+// ── pub83, 27 dec: « notalarin tek tek power chord mu degil mi oldugunu secebilelim. yeni bir NOTA sekmesi de olsun ». Two tabs in the guitar panel: “write” is as before, in “note” a tap chooses a note (or a frame chooses several) and the panel says what it is and changes it.
+try{(()=>{
+ const gid=i=>document.getElementById(i)||(WS.box&&WS.box.querySelector('#'+i)),N=WS.nsel,ged=gid('gged'),fr=gid('ggfr'),G=gid('ggrid'),B=document.body;if(!N||!ged||!fr||!G)return;let NT=false;
+ const mk=(t,id,c,h)=>{const e=document.createElement(t);if(id)e.id=id;if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e},tb=mk('div','ggtb','seg'),W=mk('div','ggnt','seg');W.hidden=true;tb.setAttribute('role','tablist');[['write',false],['note',true]].forEach(([t,v])=>{const b=mk('button','','sm',t);b.setAttribute('role','tab');b.dataset.nt=v?1:0;b.addEventListener('click',()=>{NT=v;if(!v)N.set(null);sync()});tb.append(b)});fr.before(tb,W);
+ const sync=()=>{B.classList.toggle('nt1',NT);W.hidden=!NT;tb.querySelectorAll('button').forEach(b=>{const on=+b.dataset.nt===(NT?1:0);b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});KEY='';draw()};
+ const hi=(n,b)=>{const m=(b?BD:DD)[n.s-1]+n.f;return NN[m%12]+(Math.floor(m/12)-1)};
+ // the notes that are chosen : guitar with their kind, bass with none
+ const list=()=>{const S=N.get(),o=[];if(!S||N.live()!=='g')return o;const T=TABR[GSEL],BT=bShown(GSEL);for(let i=S.a;i<=S.b;i++){gNotes((T.bars[i>>4]||GEMPTY).split(' ')[i&15]).forEach(n=>{if(n.k!=='x'&&N.inR(S,'g'+n.s))o.push({i,s:n.s,f:n.f,k:n.k})});const m=/^(\d):(\d+)$/.exec((BT[i>>4]||[])[i&15]||'');if(m&&N.inR(S,'b'+m[1]))o.push({i,s:+m[1],f:+m[2],b:1})}return o};
+ // fn changes a note, or says no ; then nothing at all is changed
+ const edit=(fn,no)=>{const L=list();if(!L.length)return false;const R=L.map(n=>({o:n,n:fn(Object.assign({},n))}));if(R.some(r=>!r.n)){toast(no);return false}const u=N.own();if(!u)return false;const g=R.filter(r=>!r.o.b),b=R.filter(r=>r.o.b);
+  g.forEach(r=>{const q=u.bars[r.o.i>>4].split(' '),i=r.o.i&15;q[i]=gTok(gNotes(q[i]).filter(x=>x.s!==r.o.s||x.k==='x'));u.bars[r.o.i>>4]=q.join(' ')});g.forEach(r=>{const q=u.bars[r.o.i>>4].split(' '),i=r.o.i&15;q[i]=gTok(gNotes(q[i]).filter(x=>x.s!==r.n.s).concat({s:r.n.s,f:r.n.f,k:r.n.k}));u.bars[r.o.i>>4]=q.join(' ')});
+  if(b.length){if(u.bs!==2||!u.bb||u.bb.length!==u.bars.length){u.bb=bSeed(u.id);u.bs=2}b.forEach(r=>{const q=u.bb[r.o.i>>4].split(' ');q[r.o.i&15]=r.n.s+':'+r.n.f;u.bb[r.o.i>>4]=q.join(' ')})}
+  gChanged(u);const S=N.get();S.id=GSEL;ggDraw();return true};
+ const fret=d=>()=>{edit(n=>{n.f+=d;return n.f>=0&&n.f<=24?n:null},'the neck ends there')},str=d=>()=>{const S=N.get();if(edit(n=>{const D=n.b?BD:DD,t=n.s+d;if(!D[t-1])return null;n.f+=D[n.s-1]-D[t-1];n.s=t;return n.f>=0&&n.f<=24&&!((n.k==='p'||n.k==='m')&&t<4)?n:null},'not every note can go to that string')){S.rows=S.rows?new Set([...S.rows].map(r=>r[0]+(+r.slice(1)+d)).filter(r=>r[0]==='g'?/[1-6]$/.test(r):/[1-4]$/.test(r))):null;N.paint()}},
+  time=d=>()=>{const S=N.get(),L=TABR[GSEL].bars.length*16;if(S.a+d<0||S.b+d>=L){toast('the riff ends there');return}const c=N.take(S);N.wipe(S);N.put(c,S.a+d);S.a+=d;S.b+=d;S.id=GSEL;N.paint()},
+  goes=(n,on)=>()=>{const u=N.own();if(!u)return;const b=(n.i>>4)+1;if(!u.bars[b]){toast('there is no next bar in this riff yet: make it longer first');return}const q=u.bars[b].split(' '),k=gNotes(q[0]).filter(x=>x.s!==n.s);if(!on)k.push({s:n.s,f:0,k:'x',h:1});q[0]=gTok(k);u.bars[b]=q.join(' ');gChanged(u);const S=N.get();S.id=GSEL;ggDraw();toast(on?'the note stops at the end of its bar again':'the note goes on into bar '+(b+1))};
+ let KEY='';const draw=()=>{if(!NT||!G.offsetParent)return;const S=N.get(),v=N.seen()==='g',L=v?list():[],one=L.length===1?L[0]:null,g=L.filter(n=>!n.b),ks=new Set(g.map(n=>n.k)),T=GSEL&&TABR[GSEL];let held=false;if(one&&!one.b&&T){const q=T.bars[(one.i>>4)+1];held=!!q&&gNotes(q.split(' ')[0]).some(x=>x.h&&x.s===one.s)}
+  const key=JSON.stringify([v,L,held,S&&S.a]);if(key===KEY)return;KEY=key;const f=W.contains(document.activeElement)?document.activeElement.dataset.nq:'';W.innerHTML='';const tx=(h,c)=>W.append(mk('p','',c||'',h)),row=(t,a)=>{const r=mk('div','','ggnr','<span>'+t+'</span>');a.forEach(([l,fn,on,dis,say])=>{const b=mk('button','','sm'+(on?' on':''),l);b.dataset.nq=t+l;if(say)b.setAttribute('aria-label',say);if(on!==undefined&&on!==null)b.setAttribute('aria-pressed',!!on);b.disabled=!!dis;b.addEventListener('click',fn);r.append(b)});W.append(r)};
+  if(!L.length){tx(v?'nothing here. tap a note, or draw a frame around several. “write” puts a new one.':'tap a note to choose it, or draw a frame around several.');return}
+  tx(one?'<b>fret '+one.f+'</b>, '+(one.b?'bass, '+BSTR[one.s-1]:(one.s===1?'high e':GSTR[one.s-1]))+' string · '+hi(one,one.b):'<b>'+L.length+' notes</b>');
+  if(g.length)row('it is a',[['note','n'],['power chord','p'],['palm mute','m'],['tremolo','t']].map(([l,k])=>[l,()=>{if(!(ks.size===1&&ks.has(k)))N.kind(k)},ks.size===1&&ks.has(k),(k==='p'||k==='m')&&g.every(n=>n.s<4)]));
+  row('fret',[['−',fret(-1),null,false,'one fret lower'],['+',fret(1),null,false,'one fret higher']]);row('string',[['↑',str(-1),null,false,'the same note on the string above'],['↓',str(1),null,false,'the same note on the string below']]);row('when',[['←',time(-1),null,S.a===0,'one step earlier'],['→',time(1),null,false,'one step later']]);
+  if(one&&!one.b)row('into the next bar',[['goes on',goes(one,held),held]]);const r=mk('div','','ggnr'),x=mk('button','','sm','take '+(one?'it':'them')+' away');x.dataset.nq='x';x.addEventListener('click',N.del);r.append(x);W.append(r);if(f){const b=[...W.querySelectorAll('button')].find(z=>z.dataset.nq===f);if(b)b.focus({preventScroll:true})}};
+ N.on=draw;
+ // in “note” a tap chooses, it writes nothing ; on a light number, the power chord it belongs to
+ G.addEventListener('click',e=>{if(!NT)return;const c=e.target.closest('.gz,.bz');if(!c)return;e.stopPropagation();e.preventDefault();const i=+c.dataset.i;let r=(c.classList.contains('bz')?'b':'g')+c.dataset.s;if(c.classList.contains('gh')){const p=gNotes(TABR[GSEL].bars[i>>4].split(' ')[i&15]).find(n=>n.k==='p'||n.k==='m');if(p)r='g'+p.s}N.set({ed:'g',id:GSEL,rows:new Set([r]),a:i,b:i});const n=list()[0];if(n&&!n.b&&!playing&&ggApi&&ggApi.note)ggApi.note(n.s,n.f,n.k,(gUser(GSEL)||TABR[GSEL]||{}).c)},true);
+ sync()
 })()}catch(e){console.error(e)}
 }
 </script>
