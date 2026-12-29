@@ -2970,7 +2970,7 @@ function limCurve3(){const n=8193,c=new Float32Array(n),T=.78,C=.891;for(let i=0
 // the drums meet a ceiling of their own before they meet the rest: their peaks no longer push the guitars down
 function drumCurve3(k){const n=4097,c=new Float32Array(n),g=1+.12*k,T=SNDT.dt/(1+.05*k),p=3.2;for(let i=0;i<n;i++){const x=(i/(n-1)*2-1)*2.5*g;c[i]=x/Math.pow(1+Math.pow(Math.abs(x)/T,p),1/p)}return c}
 const gNeed=()=>{const o={d:0,c:0},L=songRf();L.forEach(([k,x])=>{if(x==='c'||(x!=='d'&&TABR[k]&&TABR[k].clean))o.c=1;else o.d=1});return o};
-const needW=()=>{if(!Object.keys(K3W).length)return false;if(vinMiss())return true;const n=gNeed();return!!((n.c&&SPW.c&&!SPK.c)||(n.d&&!(GTK.f&&GTK.s&&GTK.l)))};
+const needW=()=>{if(vinMiss())return true;if(!Object.keys(K3W).length)return false;const n=gNeed();return!!((n.c&&SPW.c&&!SPK.c)||(n.d&&!(GTK.f&&GTK.s&&GTK.l)))};
 function initAudio(){
   {const AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC(acOpt())}catch(e){ctx=new AC()}}srcWatch();
   out=ctx.createGain();OUTF=ctx.createGain();LIMP=ctx.createGain();LIMP.gain.value=.375;LIM=ctx.createWaveShaper();LIM.curve=limCurve();try{LIM.oversample='2x'}catch(e){}
@@ -3149,7 +3149,8 @@ function vinWarm(k,bg){const d=VIN[k];if(!d||!ctx||VIB[k]||VIW[k]||(VIX[k]&&perf
     // three of them at a time stay in memory, and those of the song that plays
     const N=vinNeed(),L=Object.keys(VIB).filter(q=>q!==k&&!N.has(q)).sort((a,c)=>VIU[a]-VIU[c]);while(Object.keys(VIB).length>3&&L.length)delete VIB[L.shift()]},bg).then(()=>{VIW[k]=0;if(!VIB[k]){VIX[k]=performance.now();try{toast('this sound could not be loaded')}catch(e){}}})}
 const vinAsk=k=>{if(!VIN[k])return;if(ctx)vinWarm(k);else pfGet(VIN[k].f).catch(()=>{delete PFB[VIN[k].f]})};
-const vinNow=()=>{const q=(GLY&&GLY.vi)||CGU;return VIN[q]&&VIN[q].w==='g'?q:''};
+const vinNow=()=>{let q=GLY?GLY.vi:'';if(q===undefined&&GLY.amp&&song!==null&&chain[ci]){const y=((SONGS[song].lay||{})[chain[ci].label]||[]).find(v=>GT.x&&GT.x[v.ix||0]===GLY.amp);q=y?y.cg:''}q=q||CGU;return VIN[q]&&VIN[q].w==='g'?q:''};
+const VH0=hit,VKW=kWarm;
 // which recording: near in pitch, near in force, not one of the last two of that note
 function vinPick(k,m,db,long,t){const d=VIN[k],N=d.n,V=VIR[k]||(VIR[k]={}),mk=Math.round(m),U=V[mk]||(V[mk]=[]),e=d.e||d.v;let c=0,f=0,b=null,bs=1e9;N.forEach((x,j)=>{if(Math.abs(x-m)<Math.abs(N[c]-m))c=j});d.v.forEach((x,j)=>{if(Math.abs(x-db)<Math.abs(d.v[f]-db))f=j});
   for(let j=Math.max(0,c-2);j<=c+2&&j<N.length;j++){const w=Math.abs(N[j]-m);if(j!==c&&w>2.6)continue;d.t[j].forEach((T,q)=>{if(Math.abs(q-f)>1)return;T.forEach((z,i)=>{if(long&&i)return;const id=j*64+q*8+i,s=w*1.1+(q===f?0:1.4+Math.abs(d.v[q]-db)*.2)+(U[0]===id?60:U[1]===id?6:0)+(VIC-(V['s'+id]||-99)<3?2:0)+gRnd(t+4.7,id%97)*1.3;if(s<bs){bs=s;b={id,j,q,z}}})})}
@@ -5160,10 +5161,10 @@ const cpDv=c=>{const sm=cpS();if(!sm)return 1;const l=chain[ci].label,v=(sm.dv||
 const pickPat=k=>{gBypass=true;try{pick(k)}finally{gBypass=false}};
 function cpGtr(st,t,spb,C){const L=(C.sm.lay||{})[chain[ci].label]||[],page=GTV,real=SNDR==='reel'&&HGB.length>30;
   for(const y of L){if(RCS[y.k]){if(RCS[y.k].i==='g')rcLay(y,st,t,spb,C);continue}const R=TP[y.k];if(!R||(DL.rec&&rdyHush(y.k)))continue;const v0=y.v==null?1:y.v;if(v0<.01)continue;const v=v0*lvAt(y.id);const tok=(R[(C.barIx+y.o)%R.length][st%16]||[]).filter(n=>!n.x);if(!tok.length)continue;
-    const iv=y.snd!=='d'&&!!VIN[y.cg],cl=y.snd==='c'||iv?true:y.snd==='d'?false:!!(TABR[y.k]&&TABR[y.k].clean),sh=y.tp?Math.pow(2,y.tp/12):1,A=real?cpAmp(y.ix||0):null,dv=A?1:v;if(!A&&v<.01)continue;
-    if(A)cpAmpSet(A,y,v,t,page);GLY={pan:y.pan,amp:A,vi:y.cg||'',tn:y.tn||''};HAND.st=hdOf(y.k,iv?'c':y.snd);if(y.tn&&GTP[y.tn])GTV=cpToneV(y.tn);
+    const cl=y.snd==='c'?true:y.snd==='d'?false:!!(TABR[y.k]&&TABR[y.k].clean),sh=y.tp?Math.pow(2,y.tp/12):1,A=real?cpAmp(y.ix||0):null,dv=A?1:v;if(!A&&v<.01)continue;
+    if(A)cpAmpSet(A,y,v,t,page);GLY={pan:y.pan,amp:A,vi:y.cg||'',tn:y.tn||''};HAND.st=hdOf(y.k,y.snd);if(y.tn&&GTP[y.tn])GTV=cpToneV(y.tn);
     try{tok.forEach(n=>{const f0=mf(n.s,n.f)*sh;
-      if(n.p){const c2=y.snd==='c'||iv;gVoice(t,n.pm?[f0,f0*1.4983]:[f0,f0*1.4983,f0*2],spb*(n.pm?Math.min(n.len,1.3):n.len*.98),c2,!!n.pm,(n.pm?.5:.4)*(c2?v:dv))}
+      if(n.p){const c2=y.snd==='c';gVoice(t,n.pm?[f0,f0*1.4983]:[f0,f0*1.4983,f0*2],spb*(n.pm?Math.min(n.len,1.3):n.len*.98),c2,!!n.pm,(n.pm?.5:.4)*(c2?v:dv))}
       else{const a=(cl?.24:.18)*(cl?v:dv);if(n.tr){nVoice(t,f0,spb*.55,cl,a);nVoice(t+spb*.5,f0,spb*.55,cl,a*.82)}else nVoice(t,f0,spb*(cl&&n.rg||n.len),cl,a)}})}finally{GLY=null;GTV=page}}}
 function cpDrums(t){const sm=cpS();if(!sm)return;const X=(sm.dx||{})[chain[ci].label];if(!X||inHole(t))return;const bar=chain[ci].off+barCount,s16=step%16;
   X.forEach(y=>{const p=P[y.k];if(!p)return;const pat=p[3],L=plen(y.k),q=((bar+y.o)*16+s16)%L;if(!s16&&RCS[p[0]]&&!(sm.df&&sm.df[y.id]))rcDrm('d_'+y.id,y.id,p[0],q>>4,t,15/bpm,y.v*lvAt(y.id));CH.forEach(c=>{if((pat[c]||'')[q]==='X')hitP(y.k,c,q,t,y.v*cpPc(sm,y.id,c))})})}
@@ -5590,7 +5591,7 @@ try{(function(){
    CP.t.forEach((t,i)=>{if(cOff(t)||t.k==='b')return;const q=at(i,x);if(!q)return;
     if(t.k==='k'){const u=kFind(q.r);if(u&&u.t.length){KL.push({k:q.r,o:(x-q.st)%u.bars,v:t.v*bvol(q)*pv,ins:t.ins,tp:t.tp||0,pan:t.pan||'c',id:t.id});kLoad(t.ins)}return}
     if(t.k==='d'){const k=P.findIndex(p=>p[0]===q.r);if(k<0)return;const u=Math.max(1,Math.round(plen(k)/16)),o=(x-q.st)%u;if(drum===null){drum=q.r;dof[l]=o*16;did[l]=t.id;dv[l]=t.v*bvol(q)*pv}else X.push({k,o,id:t.id,v:t.v*bvol(q)*pv})}
-    else{const key=cKey(q.r);if(!key||!TP[key])return;L.push({k:key,o:RCS[key]?x-q.st:(x-q.st)%TP[key].length,v:t.v*bvol(q)*pv,pan:t.pan||'w',snd:(q.c&&q.c.snd)||t.snd||'',tn:t.tn||'',cg:t.cg||'',tp:t.tp||0,id:t.id,ix:CP.t.filter((z,j)=>z.k==='g'&&j<i).length})}});
+    else{const key=cKey(q.r);if(!key||!TP[key])return;L.push({k:key,o:RCS[key]?x-q.st:(x-q.st)%TP[key].length,v:t.v*bvol(q)*pv,pan:t.pan||'w',snd:(q.c&&q.c.snd)||t.snd||(VIN[t.cg]?'c':''),tn:t.tn||'',cg:t.cg||'',tp:t.tp||0,id:t.id,ix:CP.t.filter((z,j)=>z.k==='g'&&j<i).length})}});
    btab[l]=null;
    if(bt){let q=null;if(bt.f){const fi=CP.t.findIndex(t=>t.id===bt.f&&t.k==='g');q=fi>=0?at(fi,x):null}else q=at(CP.t.indexOf(bt),x);
     const key=q?cKey(q.r):null,uu=key?gUser(key):null,bk=uu&&uu.bs===0?'~'+key:key;if(key&&TP[key]&&BTAB[bk]){btab[l]=bk;bof[l]=RCS[key]?x-q.st:(x-q.st)%TP[key].length;bv[l]=bt.v*(bt.f?1:bvol(q))*pv;bd[l]=bt.ov?1:0}}
@@ -8656,6 +8657,11 @@ function hdG(t){if(Math.abs(t-HAND.lt)<.003&&HAND.lg&&HAND.ls===HAND.st)return H
 try{const e=$('hdon');if(e){e.checked=HAND.on;e.addEventListener('change',()=>{HAND.on=!!e.checked;try{localStorage.setItem('bl_hand',HAND.on?'1':'0')}catch(x){}HAND.tn='';hdTone();hdNz()})}}catch(e){console.error(e)}
 // pub92: the level of the chosen guitars follows the song, like the clean guitar of the page
 {const g2=gtrTone;gtrTone=function(...a){const r=g2.apply(this,a);try{if(ctx){const v=vinLv();Object.values(VIO).forEach(o=>o.cx===ctx&&o.o.gain.setTargetAtTime(v,ctx.currentTime,.03))}}catch(e){console.error(e)}return r}}
+// a page that keeps an older sound of its own (window.WJ): the instruments play there too, but only when they are chosen. Its own sounds stay as they are
+if(hdOld){const l0=gLayer,b2=bassLine,h2=hit,LV={g:.7,b:.9,d:1.2};
+ gLayer=function(t,freqs,dur,clean,pm,a,pan,ct,dl,oct,att){if(clean&&!oct&&ctx&&SNDR==='reel'){const k=vinNow();if(k){if(VIB[k]){const c=vinG(k,t,freqs,dur,a*LV.g,pan,att,pm);if(c)return c}else vinWarm(k)}}return l0.apply(this,arguments)};
+ bassLine=function(t,f,dur,dirty){if(ctx&&SNDR==='reel'&&!(SCHED&&PR.b)){const k=bKind();if(VIN[k]&&VIB[k]){if(!bClean){bClean=ctx.createGain();bClean.gain.value=.6;bClean.connect(MXn('b',comp))}vlog('basse',t,nnF(f),dur);try{moNote(1,[f],t,dur,100)}catch(e){}const A=BAMP;BAMP=A*LV.b;try{const g=vinB(k,t,f,dur,dirty);if(g)return g}finally{BAMP=A}}}return b2.apply(this,arguments)};
+ hit=function(c,t,sc,...z){if(K3U==='mul'&&SNDR==='reel'&&ctx){if(!K3W.mul)VKW('mul');if(K3B.mul&&K3B.mul[c])return VH0(c,t,(sc==null?1:sc)*LV.d,...z)}return h2(c,t,sc,...z)}}
 }
 </script>
 </body>
