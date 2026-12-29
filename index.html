@@ -6903,6 +6903,15 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
    if(e.c.includes('kus')&&KSEL){const a=of(e.b.kus,KSEL),b=of(e.a.kus,KSEL);if(a&&b){const i=dif(a.t,b.t);if(i>=0)pk=Math.min((a.t[i]||b.t[i])[0],(b.t[i]||a.t[i])[0])}}}
   WS.rel();show(1);ggDraw();kgDraw();if(pd>=0&&WS.pgs){WS.pgs('d',Math.floor(pd/16));show(1)}if(pk>=0&&WS.pgs){WS.pgs('k',Math.floor(pk/16));kgDraw()}
   if(WS.on){if(W.e&&WS.edn()!==W.e)WS.ed(W.e);if(W.w&&WS.wn&&WS.wn()!==W.w)WS.win(W.w)}}
+ // ── one whole state, read or put back at once : for a copy of kayra that goes on from another device
+ WS.ud={t:()=>UD.th,tab:udTab,busy:()=>!!(VIS.c||document.querySelector('dialog[open]')),same:o=>{try{return pk(cUnpack(udCp(o)))}catch(e){return o}},
+  read:()=>{slPut();const S=udRead();return{l:udCp(SL.l),tabs:SL.tabs.slice(),cur:SL.cur,tab:udTab(),gus:udCp(GUS),pus:udCp(PUS),kus:udCp(KUS),x:{ped:S.ped,mix:S.v?udHi(S.own||''):S.mix,mx:S.mx,tr:S.tr,rm:S.rm,tun:S.tun,fav:S.fav,sty:S.sty,pn:S.pn}}},
+  put:M=>{const J=JSON.stringify,B=udRead(),X=M.x||{},t0=udTab();if(playing)stop();try{askOff()}catch(e){}if(t0==='experiment')setMode('compose');VIS.c=null;visDraw();
+   udPat({ped:X.ped,pus:J(M.pus)});udRiff({gus:J(M.gus)});udKeys({kus:J(M.kus)});try{renderSongs()}catch(e){}try{renderList()}catch(e){}mixRefresh();
+   SL.l=udCp(M.l);SL.tabs=M.tabs.filter((x,i,a)=>slGet(x)&&a.indexOf(x)===i);SL.cur='';const z=slGet(M.cur)||SL.l[0];if(z)slOpen(z.id);slKeep();slDraw();
+   if(X.mix&&X.mix!==B.mix){if(VIS.m)try{localStorage.setItem('bl_pubmix2',X.mix)}catch(e){}else udMix({v:null,mix:X.mix,now:null})}
+   const S=Object.assign(udRead(),X),c=['mx','tr','rm','tun','fav','sty','pn'].filter(k=>X[k]!=null&&String(X[k])!==String(B[k]));if(c.includes('mx')&&z)c.splice(c.indexOf('mx'),1);if(c.includes('tr')&&z)c.splice(c.indexOf('tr'),1);const W=udWhere();if(M.tab&&M.tab!=='experiment')W.t=M.tab;else W.t=t0==='experiment'?'compose':t0;udApply(S,{b:B,a:S,c},W);
+   try{if(X.aim)AIK.take(JSON.parse(X.aim))}catch(e){}try{libs()}catch(e){}UD.u.length=0;UD.r.length=0;UD.d.clear();UD.b=udRead();udUI()}};
  // ── in words
  const udSay=e=>{const b=e.b,a=e.a,c=e.c,q=n=>'“'+n+'”',nm=id=>{const z=(udJ(b.list)||[]).concat(udJ(a.list)||[]).find(x=>x[0]===id);return z?q(z[1]):'the song'};
   const by=(k,w,f)=>{const x=(udJ(b[k])||[]).map(f),y=(udJ(a[k])||[]).map(f),add=y.filter(z=>!x.some(o=>o[0]===z[0])),del=x.filter(z=>!y.some(o=>o[0]===z[0]));
