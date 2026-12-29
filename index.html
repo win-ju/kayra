@@ -964,6 +964,14 @@ nav.tabs.libon .tab{opacity:.35}
 .rgtabs{display:none}
 @media(max-width:760px){#rgdlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-width:0;border-radius:0}.rgb{display:block}.rga{border-right:0}.rgtabs{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:57px;z-index:2;background:#fff;border-bottom:1px solid #000}.rgtabs button{border:0;background:#fff;color:#000;font:inherit;font-size:17px;height:44px;cursor:pointer}.rgtabs button[aria-selected="true"]{background:#000;color:#fff}#rgdlg[data-v="a"] .rgc,#rgdlg[data-v="b"] .rga{display:none}.rgk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body.nh-rig #pnrig{display:none}
+/* pub112: “look” at the top (colours, themes, size of the buttons), and the two lines at the very end of the page */
+#wslk,#wslkx{display:none}body.wstp #wslk{display:inline-block}
+body.wstp header.band>#wslkx.open{display:block;position:absolute;top:calc(100% - 2px);width:372px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:6px 14px 16px;background:#fff;border:1px solid #000;border-radius:4px;z-index:61}
+#wslkx h4{margin:12px 0 6px;font-weight:400;font-style:italic;font-size:16px;color:var(--dim)}.lkg{display:flex;flex-wrap:wrap;gap:6px}.lkg .sm{height:38px;padding:0 12px;display:inline-flex;align-items:center;gap:8px}.lkg .sm.on{background:#000;color:#fff;border-color:#000}.lkg-t .sm{font:400 20px/1 Trickster,'Happy Times',Georgia,serif}
+.lks{width:16px;height:16px;border-radius:50%;border:1px solid rgb(128,128,128);background:rgb(255,255,255)}.lks-soft{background:rgb(219,218,214)}.lks-dark{background:rgb(36,36,36)}
+body.wstp #wmbox>h4,body.wstp #wmbox>[aria-label="colours"],body.wstp #wmbox>div:has(>[aria-label="size of the buttons and tabs"]),body.wstp #wmbox .throw{display:none!important}
+#ainote .fend{margin:22px 0 0;max-width:680px}#ainote .co{margin:12px 0 0;color:var(--dim);font-size:15px}#ainote .co a{color:inherit}
+body.first[data-mode="now"]>#ainote{border:0;padding:54px 22px 40px;text-align:center}body.first[data-mode="now"]>#ainote>:not(.fend){display:none}body.first[data-mode="now"]>#ainote .fend{max-width:620px;margin:0 auto 10px;color:var(--dim);font-size:15px}
 </style>
 </head>
 <body data-mode="now">
@@ -1855,7 +1863,7 @@ body.wz1[data-mode="now"] #pnsec :is(.pnst,.pnwho){display:flex;flex-wrap:wrap;j
 body.wz1[data-mode="now"] #pnbar{display:flex;flex-direction:column;align-items:center;position:static}body.wz1[data-mode="now"] #pngo{width:260px;font-size:40px;min-height:84px}body.wz1[data-mode="now"] #pnbar #sk{width:100%}body.wz1[data-mode="now"] #pnsec .pnmore:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center}body.wz1[data-mode="now"] #pnsec .pnmore .sm{width:auto;padding:0 16px}body.wz1[data-mode="now"] #pnsec .pnsr{display:flex;justify-content:center;gap:24px}body.wz1[data-mode="now"] #pnsec .pnst input{flex:0 1 240px}body.wz1[data-mode="now"] #pnbar .uds{margin-top:8px}body.wz1[data-mode="now"] #pnbar .uds .ud{height:36px}
 body[data-mode="now"] #wzmore{display:inline-block;margin:14px auto 0}body[data-mode="now"]:not(.wz1) #wzmore{margin:10px 0 0}
 body.first[data-mode="now"] #wzmore{display:none}}
-body.first[data-mode="now"] header.band>nav.modes,body.first[data-mode="now"] header.band :is(#gdb,.free,#wsmenu),body.first[data-mode="now"] #pnbar :is(#undo,#redo,[data-ud],#sk),body.first[data-mode="now"] #pnlast,body.first[data-mode="now"] #pnown,body.first[data-mode="now"] #pnabout,body.first[data-mode="now"] #flow>:not(#blkpn),body.first[data-mode="now"]>#ainote{display:none!important}
+body.first[data-mode="now"] header.band>nav.modes,body.first[data-mode="now"] header.band :is(#gdb,.free,#wsmenu),body.first[data-mode="now"] #pnbar :is(#undo,#redo,[data-ud],#sk),body.first[data-mode="now"] #pnlast,body.first[data-mode="now"] #pnown,body.first[data-mode="now"] #pnabout,body.first[data-mode="now"] #flow>:not(#blkpn){display:none!important}
 body.first[data-mode="now"] #wzf{display:block;color:var(--dim);font-style:italic;text-align:center;margin:0 0 26px}
 body.first[data-mode="now"] #wzall{display:inline-block;margin:26px 0 0;background:none;border:0;color:var(--dim);text-decoration:underline;font:inherit;cursor:pointer}
 @media(min-width:820px){body.first[data-mode="now"] header.band{display:block;text-align:center;border:0;padding-top:34px}body.first[data-mode="now"] header.band>*{float:none}body.first[data-mode="now"] header.band h1{font-size:88px;line-height:1}body.first[data-mode="now"] header.band>#kayra{position:fixed;right:22px;bottom:18px;top:auto;left:auto;margin:0}}
@@ -2094,7 +2102,7 @@ html.kpr body>:not(#kpl){display:none!important}html.kpr #kpl{visibility:visible
   </ul>
   <label class="tog"><input type="checkbox" id="kbon" checked> single-key shortcuts (untick if they get in the way of your screen reader or your typing)</label></div>
 </section>
-<footer class="band" id="ainote"><p>Kayra is open to everybody for now. The riffs, the bass lines and the real drummers were recorded by people, and their names are next to them. The drum patterns for metal, doom and black metal are written, no drummer played them: they go as soon as real drummers give theirs.</p><h3 id="yoursh">your riffs are yours</h3><p id="yours">Your riffs and songs are saved in your own browser. No other user sees them, and neither do I. Nothing you write here is used for anything else. It leaves only when you save a file, or send me a riff or a recording yourself. If you clear your browser data they are gone, and on iPhone Safari can delete them after a week without a visit. Save what you want to keep as a file.</p></footer>
+<footer class="band" id="ainote"><p>Kayra is open to everybody for now.</p><h3 id="yoursh">your riffs are yours</h3><p id="yours">Your riffs and songs are saved in your own browser. No other user sees them, and neither do I. Nothing you write here is used for anything else. It leaves only when you save a file, or send me a riff or a recording yourself. If you clear your browser data they are gone, and on iPhone Safari can delete them after a week without a visit. Save what you want to keep as a file.</p><p class="fend">The code was written with AI. The riffs, the bass lines and the drums were played by people, their names are next to them. A few drum patterns are still written with AI and leave as soon as a drummer gives theirs.</p><p class="fend co">Winju · VAT BE 1024.340.685 · <a href="https://www.win-ju.com/conditions" target="_blank" rel="noopener">terms and privacy</a></p></footer>
 <dialog id="info" aria-labelledby="infoh">
 <div class="infobar"><h2 id="infoh">explanations</h2><button class="sm" id="infox">close</button></div>
 <p class="infolead">What the words and the boxes of the page mean, with something to look at or to listen to. A “?” beside a part of the page opens its explanation here.</p>
@@ -3538,7 +3546,7 @@ function sxInit(){const d=$('sxdlg');if(!d)return;const ck=[...d.querySelectorAl
   $('sxai').addEventListener('change',e=>{if(e.target.id==='sxoth'){other=e.target.checked;cart()}});$('sxai').addEventListener('click',e=>{if(e.target.id!=='sxgoai')return;shut();const m=document.querySelector('.mode[data-mode="compose"]');if(m)m.click();setTimeout(()=>{const b=$('cpleftgo');if(b&&!b.hidden)b.click()},250)});
   const cart=()=>{$('kmx').querySelectorAll('.kmc').forEach(b=>{const n=CT.filter(z=>z.k===b.dataset.k).length,e=b.querySelector('em');b.classList.toggle('on',n>0);b.setAttribute('aria-pressed',String(n>0));e.hidden=!n;e.textContent='×'+n});
    const c=$('sxcart');c.hidden=!CT.length;c.textContent=CT.length?head()+': '+names():'';$('kmxn').hidden=!!CT.length;$('sxnext').disabled=aiLeft()||!CT.length;$('sxbk').hidden=!CT.length};
-  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('[data-sx]')){try{if(playing)stop()}catch(x){}er();kmDraw();cart();side('b');try{d.showModal()}catch(x){d.setAttribute('open','')}}else if(t.closest('[data-sxno]'))shut()});
+  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('[data-sx]')){er();kmDraw();cart();side('b');try{d.showModal()}catch(x){d.setAttribute('open','')}}else if(t.closest('[data-sxno]'))shut()});
   $('kmx').addEventListener('click',e=>{const b=e.target.closest('.kmc');if(!b)return;if(CT.length>=30){er('thirty in one mail at most');return}CT.push({k:b.dataset.k,g:b.dataset.g});cart()});
   $('sxbk').addEventListener('click',()=>{CT.pop();cart()});
   $('sxnext').addEventListener('click',()=>{if(!CT.length)return;riff=nR()>0;what=head()+': '+uniq().map(z=>(z.g&&z.g!==z.k?z.g+' / ':'')+z.k+(z.n>1?' x'+z.n:'')+(left(z)?'':' (waiting list)')).join(', ');sub=head();$('sxfor').textContent=head()+': '+names();d.querySelectorAll('.sxr').forEach(x=>{x.hidden=!riff});er();step('1');side('f');try{$('sxin').focus({preventScroll:true})}catch(x){}});
@@ -3959,7 +3967,7 @@ const swTk=(i,on)=>on?(i>>2)*480+SWP[i&3]:i*120;
 let cntV=0;function cntShow(n){if(n===cntV)return;cntV=n;let e=$('cntn');if(!e){if(!n)return;e=document.createElement('div');e.id='cntn';e.setAttribute('aria-hidden','true');document.body.append(e)}if(n)e.textContent=n;e.hidden=!n}
 function tick0(){
   const spb=60/bpm/4;
-  while(next<ctx.currentTime+.12){
+  while(next<ctx.currentTime+(document.hidden?1.6:.12)){
     if(countLeft>0){const n=16-countLeft*4/4;metClick(next,countLeft===16);countLeft-=4;queue.push([next,-1,countLeft/4+1]);next+=spb*4;continue}
     if(step%16===0)try{resLog(next)}catch(e){}if(step%16===0){try{swBar()}catch(e){}}if(step%16===0&&song!==null&&SONGS[song].var)varBar(next);
     if(step%16===0&&!boomPend)boomAuto(next);if(boomPend&&step%16===0){boomApply(next);return}
@@ -7982,11 +7990,11 @@ try{(function(){
   slw.innerHTML=[['','empty song','everything from the start: tempo, layers, sounds, options'],['copy','copy of this song','its notes, its layers, its sounds'],['set','only its settings','its layers, sounds, levels and tempo, without the notes']].map(([k,t,d])=>'<button type="button" class="sm" data-sw="'+k+'"><b>'+t+'</b><i>'+d+'</i></button>').join('');
   slb.append(sla,slt,sln,slp,slw);cp.insertBefore(slb,tb);
   const slList=()=>{const D=WS.slData();slp.innerHTML=D.l.map(z=>'<div class="slr'+(z.id===D.cur?' on':'')+'">'+(slR===z.id?'<input data-sn="'+z.id+'" maxlength="40" value="'+slE(z.n)+'" aria-label="name of the song">':'<button type="button" class="slo" data-so="'+z.id+'"'+(z.id===D.cur?' aria-current="true"':'')+'><b>'+slE(z.n)+'</b><i>'+z.i+'</i></button>')+'<span class="slq"><button type="button" class="sm" data-sr="'+z.id+'" aria-label="rename '+slE(z.n)+'">rename</button><button type="button" class="sm" data-sc="'+z.id+'" aria-label="copy '+slE(z.n)+'">copy</button><button type="button" class="sm" data-sd="'+z.id+'" aria-label="delete '+slE(z.n)+'">delete</button></span></div>').join('')};
-  WS.slUI=()=>{const D=WS.slData();sla.textContent='my songs ('+D.l.length+') ▾';slt.innerHTML=D.tabs.map(z=>'<span class="slx'+(z.id===D.cur&&!D.vis?' on':'')+'"><button type="button" role="tab" data-so="'+z.id+'" aria-selected="'+(z.id===D.cur&&!D.vis)+'" title="'+slE(z.n)+'">'+slE(z.n)+'</button>'+(D.tabs.length>1?'<button type="button" class="slc" data-sx="'+z.id+'" aria-label="close the tab of '+slE(z.n)+': the song stays in the list" title="close the tab. the song stays in “my songs”">×</button>':'')+'</span>').join('');
+  WS.slUI=()=>{const D=WS.slData();sla.textContent='my songs ('+D.l.length+') ▾';slt.innerHTML=D.tabs.map(z=>'<span class="slx'+(z.id===D.cur&&!D.vis?' on':'')+'"><button type="button" role="tab" data-so="'+z.id+'" aria-selected="'+(z.id===D.cur&&!D.vis)+'" title="'+slE(z.n)+'">'+slE(z.n)+'</button>'+(D.tabs.length>1?'<button type="button" class="slc" data-slx="'+z.id+'" aria-label="close the tab of '+slE(z.n)+': the song stays in the list" title="close the tab. the song stays in “my songs”">×</button>':'')+'</span>').join('');
    if(slp.classList.contains('open'))slList();const o=slt.querySelector('.on');if(o)slt.scrollLeft=Math.max(0,o.offsetLeft-(slt.clientWidth-o.offsetWidth)/2)};
   const slRen=id=>{slR=id;slList();const i=slp.querySelector('[data-sn]');if(i){i.focus();i.select()}};
   sla.addEventListener('click',()=>{slR='';slList();pop(slp,sla)});sln.addEventListener('click',()=>pop(slw,sln));
-  slt.addEventListener('click',e=>{const x=e.target.closest('[data-sx]'),b=e.target.closest('[data-so]');if(x)WS.slShut(x.dataset.sx);else if(b)WS.slOpen(b.dataset.so)});
+  slt.addEventListener('click',e=>{const x=e.target.closest('[data-slx]'),b=e.target.closest('[data-so]');if(x)WS.slShut(x.dataset.slx);else if(b)WS.slOpen(b.dataset.so)});
   slt.addEventListener('dblclick',e=>{const b=e.target.closest('[data-so]');if(!b)return;if(!slp.classList.contains('open')){slList();pop(slp,sla)}slRen(b.dataset.so)});
   slw.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(b){pop(null);WS.slNew(b.dataset.sw)}});
   slp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.so){pop(null);WS.slOpen(d.so)}else if(d.sr)slRen(d.sr);else if(d.sc){pop(null);WS.slCopy(d.sc)}else if(d.sd){pop(null);WS.slDel(d.sd)}});
@@ -9194,7 +9202,7 @@ try{(()=>{
  // icons: the name comes when the mouse rests on them
  const icon=(b,d,n)=>{if(!b)return;b.setAttribute('aria-label',n);b.innerHTML=ic(d)+'<span>'+b.textContent+'</span>';b.classList.add('wsic')};icon($('mxo'),TL[0][0],'mixer: level and tone of each instrument');icon($('mssel'),'M3 3h3M8.5 3h3M14 3h3v3M17 8.5v3M17 14v3h-3M11.5 17h-3M6 17H3v-3M3 11.5v-3M3 6V3','select several blocks');{const g=$('gdb');if(g&&!g.getAttribute('aria-label'))g.setAttribute('aria-label','the guide')}
  let was=null;const put=()=>{const dk=B.classList.contains('ws')&&!B.classList.contains('wsph'),t=dk?mbox.querySelector('.throw'):vx.querySelector('.throw');if(dk!==was){was=dk;B.classList.toggle('wstp',dk);
-   if(dk){W.append(tb,vb,ob,mb);hdr.append(W);if(ofb)st.append(ofb)}else{W.remove();vx.before(vb);mbox.before(mb);ctl.append(ob);if(ofb)mbox.append(ofb)}mb.textContent=dk?'help ▾':'menu ▾';[mbox,op,vx,tx].forEach(p=>{p.style.right='';p.style.top=''})}
+   if(dk){W.append(tb,vb,...[$('wslk')].filter(Boolean),ob,mb);hdr.append(W);if(ofb)st.append(ofb)}else{{const l=W.querySelector('#wslk');if(l)vx.before(l)}W.remove();vx.before(vb);mbox.before(mb);ctl.append(ob);if(ofb)mbox.append(ofb)}mb.textContent=dk?'help ▾':'menu ▾';[mbox,op,vx,tx].forEach(p=>{p.style.right='';p.style.top=''})}
   if(t){if(dk)vx.append(t);else mbox.append(t)}};
  new MutationObserver(put).observe(B,{attributes:true,attributeFilter:['class']});put();
 })()}catch(e){console.error(e)}
@@ -9403,6 +9411,34 @@ try{if(window.KPL)(()=>{
   A=Math.max(0,Math.min(N-1,Math.round(+(d.f||[])[0])||0));Z=N;pos=A;L=Math.max(.5,K.sec(Z)-K.sec(A));TT[1].textContent=mm(L);W.setAttribute('aria-valuemax',Math.round(L));try{who()}catch(e){console.error(e)}
   K.warm();const t0=performance.now(),iv=setInterval(()=>{const go=!K.wait()||performance.now()-t0>9000;if(!go)return;clearInterval(iv);pb.disabled=false;ui()},120)})();
 })()}catch(e){console.error(e)}
+// ── pub112, 29 dec: « asil unuttuklarin tasarimlar renkler onlara noldu kayboldular ». The colours, the themes and the size of the buttons have a menu of their own at the top, “look” ; they were at the bottom of “view”. A phone keeps them in its one menu.
+try{(()=>{const vb=$('wmbt'),ts=$('themesel'),hdr=document.querySelector('header.band'),B=document.body;if(!vb||!ts||!hdr||!WS.pop||typeof lkSet!=='function')return;
+ const mk=(t,id,c,h)=>{const e=document.createElement(t);if(id)e.id=id;if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e},lb=mk('button','wslk','sm','look ▾'),lx=mk('div','wslkx');lb.setAttribute('aria-expanded','false');lx.setAttribute('role','group');lx.setAttribute('aria-label','look');lx.gdo=lb;
+ const size=k=>{if(k)B.dataset.sz=k;else delete B.dataset.sz;try{k?localStorage.setItem('bl_sz',k):localStorage.removeItem('bl_sz')}catch(e){}try{if(WS.on)WS.size()}catch(e){}},theme=k=>{ts.value=k;ts.dispatchEvent(new Event('change',{bubbles:true}))};
+ const R=[['colours',[['white','white'],['soft','soft grey'],['dark','dark']],k=>lkSet(k,1),()=>LK.k,'c'],['theme',[...ts.options].map(o=>[o.value,o.textContent]),theme,()=>B.dataset.theme||'plain','t'],['buttons and tabs',[['s','small'],['','normal'],['b','big']],size,()=>B.dataset.sz||'','s']];
+ const now=()=>lx.querySelectorAll('[data-lkv]').forEach(b=>{const r=R[+b.dataset.lkr],v=r[3]()===b.dataset.lkv;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+ R.forEach(([t,L,f,g,c],i)=>{const d=mk('div','','lkg lkg-'+c);d.setAttribute('role','group');d.setAttribute('aria-label',t);L.forEach(([k,n])=>{const b=mk('button','','sm');b.textContent=n;b.dataset.lkv=k;b.dataset.lkr=i;if(c==='c')b.prepend(mk('i','','lks lks-'+k));b.addEventListener('click',()=>{f(k);now()});d.append(b)});lx.append(mk('h4','','',t),d)});
+ vb.after(lb);hdr.append(lx);const at=()=>{const h=hdr.getBoundingClientRect(),r=lb.getBoundingClientRect();lx.style.right=Math.max(8,Math.round(h.right-r.right))+'px'};lb.addEventListener('click',()=>{WS.pop(lx,lb);at();now()});ts.addEventListener('change',now);
+})()}catch(e){console.error(e)}
+// ── pub112, 29 dec: « durmasin media player gibi calissin, bilgisayar tanisin oynatilani ». The computer sees what kayra plays: the media keys of a keyboard, the volume window of Windows, the lock screen of a phone and the media button of the browser can stop it and start it again.
+// A browser only shows a page there while an audio element plays: a silent loop of ten seconds runs beside the real sound. Nothing is recorded, nothing leaves the page.
+try{(()=>{const N=navigator.mediaSession;if(!N||window.KPL)return;
+ const pl=$('play');let A=null,was=false,said='',at=0;
+ const quiet=()=>{const sr=8000,n=sr*10,b=new Uint8Array(44+n).fill(128,44),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return'data:audio/wav;base64,'+btoa(s)};
+ const art=(()=>{const o=[],l=document.querySelector('link[rel="icon"]'),big=document.querySelector('link[rel="apple-touch-icon"]');try{if(big&&/^https?:/.test(big.href))o.push({src:big.href,sizes:'192x192',type:'image/png'})}catch(e){}if(l)o.push({src:l.href,sizes:'64x64',type:'image/png'});return o});
+ const name=()=>{const b=document.querySelector('#npl b'),y=$('pnsay');if(document.body.dataset.mode==='now'&&y&&y.textContent.includes('·'))return y.textContent.split('·').slice(0,2).map(t=>t.trim()).join(' · ');return(b&&b.textContent.trim())||'kayra'};
+ const say=()=>{const t=name();if(t!==said){said=t;try{N.metadata=new MediaMetadata({title:t,artist:window.WJ?'Winju':'kayra',album:'kayra',artwork:art()})}catch(e){}}
+  if(performance.now()-at>4000||!at){at=performance.now();try{const D=WS.skd&&WS.skd(),d=D&&D.T?D.sec(D.T):0,p=d?D.sec(Math.min(D.T,D.a)):0;if(d>1&&p<=d)N.setPositionState({duration:d,position:Math.max(0,p),playbackRate:1})}catch(e){}}};
+ const sync=()=>{const on=playing;if(on===was){if(on)say();return}was=on;at=0;if(on){if(!A){A=new Audio(quiet());A.loop=true}said='';say();const p=A.play();if(p&&p.catch)p.catch(()=>{});N.playbackState='playing'}else{if(A)A.pause();N.playbackState='paused'}};
+ new MutationObserver(sync).observe(pl,{attributes:true,attributeFilter:['class']});setInterval(()=>{if(playing||was)sync()},1000);
+ const on=(k,f)=>{try{N.setActionHandler(k,f)}catch(e){}};
+ on('play',()=>{if(!playing)pl.click()});on('pause',()=>{if(playing)pl.click()});on('stop',()=>{if(playing)pl.click()});on('previoustrack',()=>{const r=$('rew');if(r)r.click()});
+ on('nexttrack',()=>{const b=$('pnnew');if(document.body.dataset.mode==='now'&&b&&b.offsetParent)b.click()});
+ on('seekto',e=>{try{const D=WS.skd();if(!D||!D.T||!WS.seek)return;let a=0;while(a<D.T-1&&D.sec(a+1)<=e.seekTime)a++;WS.seek(a);at=0}catch(x){}});
+})()}catch(e){console.error(e)}
+// in a tab that is not in front the notes are planned further ahead: a browser wakes a page there once a second only
+try{document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&playing&&!timerStopPending)tick()}catch(e){}})}catch(e){}
 // ── the page shows itself once it is whole: styles, letters, and the song that opens with it
 {const on=()=>document.documentElement.classList.add('kon'),w=t=>new Promise(r=>setTimeout(r,t));let f=0;try{f=document.fonts.ready}catch(e){}Promise.all([Promise.race([f,w(1200)]),w(window.WJ?360:0)]).then(on,on)}
 }
