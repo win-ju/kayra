@@ -1224,6 +1224,7 @@ details.grp>div{padding:2px 0 18px}.melw .mlab{margin-top:12px;font-size:12px;le
   <label class="tog"><input type="checkbox" id="cnt" checked> count-in</label>
   <label class="tog"><input type="checkbox" id="click"> click with the music</label>
   <label class="tog"><input type="checkbox" id="hum" checked> human feel</label>
+  <label class="tog" title="the moment and the force of every stroke are borrowed from real players"><input type="checkbox" id="hdon" checked> human hand</label>
   <label class="tog" title="triplet feel: the first three boxes of each beat are a triplet"><input type="checkbox" id="sw"> swing</label>
   <span class="ecr trr" role="group" aria-label="key, in semitones" title="guitar, bass and keys play this many semitones higher or lower; drums stay"><span class="prl">key</span><button class="sm" type="button" id="trm" aria-label="one semitone lower">−</button><output id="trv">0</output><button class="sm" type="button" id="trp" aria-label="one semitone higher">+</button></span>
   <span class="ecr" role="group" aria-label="echo"><span class="prl">echo</span><button class="sm" type="button" data-ec="g" aria-pressed="false">guitar</button><button class="sm" type="button" data-ec="s" aria-pressed="false">snare</button><button class="sm" type="button" data-ec="k" aria-pressed="false">keys</button></span>
@@ -1995,7 +1996,7 @@ body.wz #blklib details.grp:not(.wzown) :is(.srow,.row).hum{background:linear-gr
   <div class="sxrow"><p class="maxend">It opens early, with the first 100 riffs. You pay six months at a time. After the first 1000 people, or once all 500 riffs are in, it is 5 € a month, but never before the six months you paid are over.</p><button type="button" class="play" data-sx>send a recording to kayra</button></div>
   </div>
   <p class="free" style="margin:0">Something missing, broken or wished for? <a class="tip alt" href="mailto:winju.contact@gmail.com?subject=kayra%20%E2%80%94%20feedback%20and%20wishes">feedback &amp; wishes</a></p>
-  <p class="note">Sounds: VSCO 2 Community Edition, the Versilian Community Sample Library, Virtuosity Drums and Karoryfer Samples, all CC0. The “real drummers” patterns come from the <a href="https://magenta.tensorflow.org/datasets/groove" target="_blank" rel="noopener">Groove MIDI Dataset</a> by Google LLC (J. Gillick, A. Roberts, J. Engel, D. Eck, D. Bamman), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: one or two bars were cut out of each take, and they play on kayra’s drum kits. The recordings of the “real players” were found on Freesound, CC0 or CC BY: every name, licence and original is in the <button type="button" class="sm" data-opl>open library</button>. Typefaces: Trickster by Jean-Baptiste Morizot and Happy Times at the IKOB by Lucas Le Bihan, both published by Velvetyne under the SIL Open Font License. The 8-bit theme uses Press Start 2P by CodeMan38, under the same licence; the faces and shapes of the themes are drawn for this page or are the emoji of your device; the cat is Kayra, the cat of the win-ju.com shop: it sleeps beside the title whatever the theme, fills the “istanbul” theme, and its meows are Kayra’s own voice, from a recording. A page by <a href="https://www.win-ju.com" style="color:inherit">win-ju.com</a>.</p>
+  <p class="note">Sounds: VSCO 2 Community Edition, the Versilian Community Sample Library, Virtuosity Drums and Karoryfer Samples, all CC0. The “real drummers” patterns come from the <a href="https://magenta.tensorflow.org/datasets/groove" target="_blank" rel="noopener">Groove MIDI Dataset</a> by Google LLC (J. Gillick, A. Roberts, J. Engel, D. Eck, D. Bamman), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: one or two bars were cut out of each take, and they play on kayra’s drum kits. The recordings of the “real players” were found on Freesound, CC0 or CC BY: every name, licence and original is in the <button type="button" class="sm" data-opl>open library</button>. The “human hand” takes its time and its force from <a href="https://zenodo.org/records/3371780" target="_blank" rel="noopener">GuitarSet</a> 1.1.0 (Q. Xi, R. M. Bittner, J. Pauwels, X. Ye, J. P. Bello), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, and from the Groove MIDI Dataset, Google LLC, CC BY 4.0. Typefaces: Trickster by Jean-Baptiste Morizot and Happy Times at the IKOB by Lucas Le Bihan, both published by Velvetyne under the SIL Open Font License. The 8-bit theme uses Press Start 2P by CodeMan38, under the same licence; the faces and shapes of the themes are drawn for this page or are the emoji of your device; the cat is Kayra, the cat of the win-ju.com shop: it sleeps beside the title whatever the theme, fills the “istanbul” theme, and its meows are Kayra’s own voice, from a recording. A page by <a href="https://www.win-ju.com" style="color:inherit">win-ju.com</a>.</p>
   
 </section>
 
@@ -2052,6 +2053,7 @@ body.wz #blklib details.grp:not(.wzown) :is(.srow,.row).hum{background:linear-gr
 <li><b>stop</b> keeps the place. The play button then goes on from the start of the bar where it stopped; the number on the small button beside it is that bar. That button goes back to the start; while the music plays, it starts again from the top. A riff or a pattern tapped in the lists always starts from its beginning.</li>
 <li><b>click with the music</b>: a click on every beat while it plays.</li>
 <li><b>human feel</b>: each hit is a little louder or softer, and a few thousandths of a second early or late, as with a player. Untick it for hits that are all the same.</li>
+<li><b>human hand</b>: the moment and the force of every stroke are borrowed from real players, guitarists and drummers, one style at a time. The guitar, the bass and the drums breathe more. Untick it for the sound before it.</li>
 <li><b>echo</b>: what the guitar, the snare or the keys play comes back three quarters of a beat later, softer each time. It follows the tempo. A dub riff of the library plays with the echo of the guitar; in a song of yours it is off until you tap it, and it is kept with the song.</li>
 <li><b>swing</b>: a long–short feel inside each beat. See <a href="#i-swing" data-q="swing">swing</a>.</li>
 </ul>
@@ -2632,9 +2634,9 @@ const pvFeel=k=>{const p=P[k];if(!p)return null;const id=p[0],g=PGEN(id);if(g===
      v[c][q]=[z?[Math.max(.42,Math.min(1.12,z[0][0]/top)),z[0][1]*.8]:[.92,0]]}}}
   PVF[id]={key,v};return v};
 let HSF=null;
-const pvAt=(k,c,q)=>{const p=P[k];if(!p)return null;const V=PVR[p[0]];if(V)return V[c]&&V[c][q]||null;if(window.WJ||!$('hum').checked)return null;const F=pvFeel(k);return F&&F[c]&&F[c][q]||null};
+const pvAt=(k,c,q)=>{const p=P[k];if(!p)return null;const V=PVR[p[0]];if(V)return V[c]&&V[c][q]||null;if(window.WJ||(hdOn()?HDT[PGEN(p[0])]:!$('hum').checked))return null;const F=pvFeel(k);return F&&F[c]&&F[c][q]||null};
 // one step of a pattern: st = the step inside the bar, to take the swing of the page away again (the drummer brings his own)
-function hitP(k,c,q,t,sc){const z=pvAt(k,c,q);if(!z){hit(c,t,sc);return}const spb=15/bpm,s=q&3,t0=SWG&&pvIs(k)?t-(SWP[s]/120-s)*spb:t;for(const[v,o]of z){HSF=v<.5;try{hit(c,Math.max(ctx.currentTime,t0+o*spb),sc*v*(HSF?1.3:1))}finally{HSF=null}}}
+function hitP(k,c,q,t,sc){const z=pvAt(k,c,q);if(!z){HAND.dk=hdDk(k);try{hit(c,t,sc)}finally{HAND.dk=null}return}const spb=15/bpm,s=q&3,t0=SWG&&pvIs(k)?t-(SWP[s]/120-s)*spb:t;for(const[v,o]of z){HSF=v<.5;HDB=true;try{hit(c,Math.max(ctx.currentTime,t0+o*spb),sc*v*(HSF?1.3:1))}finally{HSF=null;HDB=false}}}
 // the energy of a pattern: soft hits count for what they are
 const pvN=(p,c)=>{const V=PVR[p[0]]&&PVR[p[0]][c];return V?Object.values(V).reduce((a,z)=>a+z.reduce((b,x)=>b+x[0]*x[0],0),0):((p[3][c]||'').match(/X/g)||[]).length};
 function pClean(o,maxL){if(!o||typeof o!=='object')return null;const r={};let L=0;
@@ -3474,7 +3476,7 @@ function rPlan(st,C){
   if(mode==='arp'){if(s16%2===0){const seq=[r*2,r*3,r*4,r*4*1.189,r*4,r*3,r*2*1.498,r*3];return{fr:[seq[(s16/2)%8]],len:5,clean:true,a:.32}}return null}
   return null;
 }
-function rhythmPart(st,t,spb,C){if(C.sm&&C.sm.cp){cpGtr(st,t,spb,C);return}{const k=C.sm&&C.sm.tabr?tabrNm(C):'';if(k&&RCS[k]){if(RCS[k].i==='g')rcRdy(k,st,t,spb,C);return}}if(DL.rec&&C.sm&&C.sm.tabr&&rdyHush(tabrNm(C)))return;const e=rPlan(st,C);if(e&&e.multi){e.multi.forEach(n=>n.single?(n.tr?(nVoice(t,n.fr[0],spb*.55,!!n.clean,n.a),nVoice(t+spb*.5,n.fr[0],spb*.55,!!n.clean,n.a*.82)):nVoice(t,n.fr[0],spb*n.len,!!n.clean,n.a)):gVoice(t,n.fr,spb*n.len,false,!!n.pm,n.a));return}if(e)gVoice(t,e.fr,spb*e.len,!!e.clean,!!e.pm,e.a)}
+function rhythmPart(st,t,spb,C){if(C.sm&&C.sm.cp){cpGtr(st,t,spb,C);return}{const k=C.sm&&C.sm.tabr?tabrNm(C):'';if(k&&RCS[k]){if(RCS[k].i==='g')rcRdy(k,st,t,spb,C);return}if(k)HAND.st=hdOf(k)}if(DL.rec&&C.sm&&C.sm.tabr&&rdyHush(tabrNm(C)))return;const e=rPlan(st,C);if(e&&e.multi){e.multi.forEach(n=>n.single?(n.tr?(nVoice(t,n.fr[0],spb*.55,!!n.clean,n.a),nVoice(t+spb*.5,n.fr[0],spb*.55,!!n.clean,n.a*.82)):nVoice(t,n.fr[0],spb*n.len,!!n.clean,n.a)):gVoice(t,n.fr,spb*n.len,false,!!n.pm,n.a));return}if(e)gVoice(t,e.fr,spb*e.len,!!e.clean,!!e.pm,e.a)}
 const TUNS={dstd:{n:'D standard',m:[62,57,53,48,43,38],t:['D','A','F','C','G','D']},dropc:{n:'drop C',m:[62,57,53,48,43,36],t:['D','A','F','C','G','C']},std:{n:'standard',m:[64,59,55,50,45,40],t:['E','B','G','D','A','E']},dropd:{n:'drop D',m:[64,59,55,50,45,38],t:['E','B','G','D','A','D']}};
 let TUNK='dropd',GAM=true;try{if(!localStorage.getItem('bl_v6')){localStorage.setItem('bl_tun','dropd');localStorage.setItem('bl_v6','1')}const k=localStorage.getItem('bl_tun');if(TUNS[k])TUNK=k;GAM=localStorage.getItem('bl_gam')!=='0'}catch(e){}
 let TUNE=TUNS[TUNK].m,TNAME=TUNS[TUNK].t;
@@ -3730,7 +3732,7 @@ function bassLine(t,f,dur,dirty){vlog('basse',t,nnF(f),dur);if(SCHED&&PR.b)retur
 function bassStep(st,t,spb){
   if(BAS==='off'||!bBus)return;
   const c=song!==null?chain[ci]:null;if(c&&c.lv!=null&&c.lv<.15)return;
-  const C=gCtx(st),mode=bassMode(C),s16=st%16;{const k=C.sm&&C.sm.tabr?bNm(C):'';if(k&&RCS[k]){if(RCS[k].i==='b')rcBas(k,st,t,spb,C);return}}
+  const C=gCtx(st),mode=bassMode(C),s16=st%16;{const k=C.sm&&C.sm.tabr?bNm(C):'';if(k&&RCS[k]){if(RCS[k].i==='b')rcBas(k,st,t,spb,C);return}if(k)HAND.st=hdOf(k)}
   if(mode==='ligne'||mode==='sale'){const e=bPlan(st,C);if(e){BKN=bKind();sWarm(BKN);BAMP=cpBv(C);try{bassLine(t,e.f,spb*e.len*.97,mode==='sale'||cpBd(C))}finally{BAMP=1}}return}
   const kickHit=(P[sel][3].kick||'')[st]==='X';
   if(mode==='trac'&&s16!==0)return;if(mode==='kick'&&!kickHit)return;
@@ -3747,7 +3749,7 @@ function gStep(st,t,spb){rcGate(t);
   if(song!==null&&chain[ci]&&chain[ci].riff!==null)return;
   if(RHY==='off'&&HAR==='off'&&!FX.larsen)return;
   if(song!==null&&chain[ci]&&chain[ci].lv!=null&&chain[ci].lv<.15)return;
-  const C=gCtx(st),s16=st%16;
+  const C=gCtx(st),s16=st%16;if(s16===0)hdBar(C);
   if(RHY!=='off')rhythmPart(st,t,spb,C);
   if(HAR!=='off')harmonyPart(st,t,spb,C);
   if(FX.larsen&&s16===0&&(C.sm?C.secStart:C.barIx%4===0)){const f=C.r*8*1.4983;hVoice(t,[f],spb*32,false,.07,spb*12)}
@@ -4606,7 +4608,7 @@ const rcVol=(O,v,t,pan)=>{if(O.v!==v){O.lv.gain.setTargetAtTime(v,t,.015);O.v=v}
 // guitar of a ready piece or of a mix ; guitar layer of a song ; bass
 function rcRdy(k,st,t,spb,C){const O=rcOut('g',0);rcVol(O,1,t,'w');if(st%16===0)rcPlay('g0','g',k,C.barIx,t,16*spb,O.lv,1,0)}
 function rcLay(y,st,t,spb,C){const O=rcOut('g',1+(y.ix||0)),v=(y.v==null?1:y.v)*lvAt(y.id);rcVol(O,v,t,y.pan||'w');if(st%16!==0)return;const q=lqOf(y.id,'g');rcPlay('g'+(1+(y.ix||0)),'g',y.k,C.barIx+y.o,t,16*spb,q?lqN(y.id,'x',O.lv,q):O.lv,1,y.tp||0)}
-function rcBas(k,st,t,spb,C){const O=rcOut('b',0);rcVol(O,cpBv(C),t);if(st%16!==0)return;const id=C.sm&&C.sm.cp?C.sm.bid:'',q=id?lqOf(id,'b'):null;rcPlay('b','b',k,C.barIx+cpBo(C),t,16*spb,q?lqN(id,'x',O.lv,q):O.lv,1,0)}
+function rcBas(k,st,t,spb,C){const O=rcOut('b',0);rcVol(O,cpBv(C),t);if(st%16!==0)return;rcPlay('b','b',k,C.barIx+cpBo(C),t,16*spb,O.lv,1,0)}
 let song=null;
 function songChain(s){const out=[];s.secs.forEach(([label,pn,bars,fill,rf,lv,sb,ly,lv2],sid)=>{const k=byName(pn||'_SUS'),f=fill?byName(fill):-1,riff=(rf===undefined||rf===null)?null:rf;lv=(lv===undefined||lv===null)?null:lv;const lvA=lv;lv2=(lv2===undefined||lv2===null)?null:lv2;
   if(f>=0&&bars>1&&!(s.tr&&s.tr[sid])){out.push({k,bars:bars-1,label,off:0,len:bars,riff,sid,lv,lvA,lv2,bpm:sb||null});out.push({k:f,bars:1,label,off:bars-1,len:bars,riff,sid,lv,lvA,lv2,bpm:sb||null})}else out.push({k,bars,label,off:0,len:bars,riff,sid,lv,lvA,lv2,bpm:sb||null})});if(s.po)out.forEach(c=>{const L=s.po[c.sid];if(L>c.bars){c.off=L-c.bars;c.len=L}});return out}
@@ -5093,7 +5095,7 @@ const pickPat=k=>{gBypass=true;try{pick(k)}finally{gBypass=false}};
 function cpGtr(st,t,spb,C){const L=(C.sm.lay||{})[chain[ci].label]||[],page=GTV,real=SNDR==='reel'&&HGB.length>30;
   for(const y of L){if(RCS[y.k]){if(RCS[y.k].i==='g')rcLay(y,st,t,spb,C);continue}const R=TP[y.k];if(!R||(DL.rec&&rdyHush(y.k)))continue;const v0=y.v==null?1:y.v;if(v0<.01)continue;const v=v0*lvAt(y.id);const tok=(R[(C.barIx+y.o)%R.length][st%16]||[]).filter(n=>!n.x);if(!tok.length)continue;
     const cl=y.snd==='c'?true:y.snd==='d'?false:!!(TABR[y.k]&&TABR[y.k].clean),sh=y.tp?Math.pow(2,y.tp/12):1,A=real?cpAmp(y.ix||0):null,dv=A?1:v;if(!A&&v<.01)continue;
-    if(A)cpAmpSet(A,y,v,t,page);GLY={pan:y.pan,amp:A};if(y.tn&&GTP[y.tn])GTV=cpToneV(y.tn);
+    if(A)cpAmpSet(A,y,v,t,page);GLY={pan:y.pan,amp:A};HAND.st=hdOf(y.k,y.snd);if(y.tn&&GTP[y.tn])GTV=cpToneV(y.tn);
     try{tok.forEach(n=>{const f0=mf(n.s,n.f)*sh;
       if(n.p){const c2=y.snd==='c';gVoice(t,n.pm?[f0,f0*1.4983]:[f0,f0*1.4983,f0*2],spb*(n.pm?Math.min(n.len,1.3):n.len*.98),c2,!!n.pm,(n.pm?.5:.4)*(c2?v:dv))}
       else{const a=(cl?.24:.18)*(cl?v:dv);if(n.tr){nVoice(t,f0,spb*.55,cl,a);nVoice(t+spb*.5,f0,spb*.55,cl,a*.82)}else nVoice(t,f0,spb*(cl&&n.rg||n.len),cl,a)}})}finally{GLY=null;GTV=page}}}
@@ -6309,14 +6311,14 @@ WS.taken=(i,bar)=>tzOcc(CP.t[i],bar,1,null);WS.px=tzPx;
   slDraw=()=>{if(WS.slUI)WS.slUI()};
  // les réglages d'un morceau : les pièces de la batterie, la pièce où elle joue, le son de la guitare, les cymbales, ce qui est coupé en haut, les options
  const STD={ds:{},kit:'auto',gt:'',gk:[50,50],cy:'big',dk:'',mu:'',ct:1,ck:0,hu:1,ec:'',tr:0};
- const stGet=()=>{const o={ds:{},kit:kitAuto?'auto':(Object.keys(KITS).find(k=>KITS[k]===kit)||'auto'),gt:GTNU?GTN:'',gk:[GPK,GBR],cy:CYM,dk:K3U,mu:['g','b','d','k'].filter(k=>PR[k]).join(''),ct:$('cnt').checked?1:0,ck:$('click').checked?1:0,hu:$('hum').checked?1:0,ec:EC,tr:TR};{const q={};['d','g','b','k'].forEach(k=>{if(EQS[k].some(v=>v))q[k]=EQS[k].slice()});if(Object.keys(q).length)o.eq=q}if(SEQ.p.length)o.se={p:SEQ.p.slice(),on:SEQ.on,a:SEQ.a,x:SEQ.x};CH.forEach(c=>{if(DSET[c]!=null&&DSET[c]!==1)o.ds[c]=DSET[c]});return o};
+ const stGet=()=>{const o={ds:{},kit:kitAuto?'auto':(Object.keys(KITS).find(k=>KITS[k]===kit)||'auto'),gt:GTNU?GTN:'',gk:[GPK,GBR],cy:CYM,dk:K3U,mu:['g','b','d','k'].filter(k=>PR[k]).join(''),ct:$('cnt').checked?1:0,ck:$('click').checked?1:0,hu:$('hum').checked?1:0,hd:$('hdon').checked?1:0,ec:EC,tr:TR};{const q={};['d','g','b','k'].forEach(k=>{if(EQS[k].some(v=>v))q[k]=EQS[k].slice()});if(Object.keys(q).length)o.eq=q}if(SEQ.p.length)o.se={p:SEQ.p.slice(),on:SEQ.on,a:SEQ.a,x:SEQ.x};CH.forEach(c=>{if(DSET[c]!=null&&DSET[c]!==1)o.ds[c]=DSET[c]});return o};
  const stPut=q=>{const o=Object.assign({},STD,q&&typeof q==='object'?q:{}),fire=(e,v)=>{['input','change'].forEach(t=>e.dispatchEvent(new Event(t,{bubbles:true})))};try{
   CH.forEach(c=>{const v=+(o.ds||{})[c];if(v>=0&&v<=1.5&&v!==1)DSET[c]=v;else delete DSET[c]});try{localStorage.setItem('bl_dset',JSON.stringify(DSET))}catch(e){}if(dsOpen)dsDraw();
   if(GTP[o.gt]){GTN=o.gt;GTNU=true}else{GTN='sombre';GTNU=false}try{localStorage.setItem('bl_gtnu',GTNU?'1':'0')}catch(e){}if(['clair','chin','mix','big','rust','actuelle','aucune'].includes(o.cy))CYM=o.cy;K3U=D3[o.dk]?o.dk:'';try{K3U?localStorage.setItem('bl_kt',K3U):localStorage.removeItem('bl_kt')}catch(e){}saveG();ecSet(o.ec);gtrTone();renderSnd();
   const kb=$('kits').querySelector('[data-kit="'+(o.kit==='auto'||KITS[o.kit]?o.kit:'auto')+'"]');if(kb&&!kb.classList.contains('on'))kb.click();
   [['gpk',0],['gbr',1]].forEach(([id,i])=>{const e=$(id),v=Math.min(100,Math.max(0,Math.round(+(o.gk||[])[i]))),w=Number.isFinite(v)?v:50;if(e&&+e.value!==w){e.value=w;fire(e)}});
   ['g','b','d','k'].forEach(k=>{const v=String(o.mu||'').includes(k);if(!!PR[k]!==v)prSet(k,v)});
-  [['cnt',o.ct],['click',o.ck],['hum',o.hu]].forEach(([id,v])=>{const e=$(id);if(e.checked!==!!v){e.checked=!!v;fire(e)}});try{trSet(o.tr)}catch(e){}try{eqSong(o.eq);sgSong(o.se)}catch(e){}}catch(e){console.error(e)}};
+  [['cnt',o.ct],['click',o.ck],['hum',o.hu],['hdon',o.hd==null?1:o.hd]].forEach(([id,v])=>{const e=$(id);if(e.checked!==!!v){e.checked=!!v;fire(e)}});try{trSet(o.tr)}catch(e){}try{eqSong(o.eq);sgSong(o.se)}catch(e){}}catch(e){console.error(e)}};
  // ce qui était ouvert dans les grilles
  const uiGet=()=>({ed:WS.edn(),d:DV||'',g:GSEL||'',k:KSEL||''}),uiPut=u=>{u=u||{};DV=u.d&&P.some(p=>p[0]===u.d)?u.d:null;GSEL=u.g&&TABR[u.g]&&(gUser(u.g)||GKEYOWN[u.g]!=null)?u.g:null;GPAGE=0;KSEL=u.k&&kFind(u.k)?u.k:null;WS.rel();show(1);ggDraw();kgDraw();WS.ed(/^[gdknv]$/.test(u.ed||'')?u.ed:'g')};
  const slOwn=()=>{try{const l=localStorage.getItem('bl_cp1');return l?JSON.parse(l):null}catch(e){return null}},pk=o=>JSON.parse(cPackOf(o));
@@ -8532,6 +8534,53 @@ try{(function(){
  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('[data-opl]')){e.preventDefault();if(!made)make();try{D.showModal()}catch(x){D.setAttribute('open','')}D.scrollTop=0}else if(t.closest('[data-oplx]')||t===D)D.close()});
  pan();
 })()}catch(e){console.error(e)}
+// ── pub90: the hand. The moment and the force of every stroke are borrowed from real players (GuitarSet 1.1.0 and the Groove MIDI Dataset, both CC BY 4.0). “human hand” in the settings puts it away.
+//    HAND.st = the style of the riff that plays, HAND.tn = the style of the clean guitar's tone, HAND.dk = the drummer for the pattern that plays
+const hdOld=(()=>{try{return!!window.WJ&&localStorage.getItem('wj_snd')!=='new'}catch(e){return!!window.WJ}})();
+let HDB=false;
+const HAND={on:(()=>{try{return localStorage.getItem('bl_hand')!=='0'}catch(e){return true}})(),st:'rock',tn:'',dk:null,ls:'',T:{"gt":{"funk":[-5.2,-5.3,27.8,15.1,6.4,1.1,-18.4,-22.0,8.8,-4.5,-15.7,-3.8,-4.0,-4.9,-0.9,0.6,2.0,6.0,-8.7,4.2,-7.0,-7.3,6.7,-11.9,-10.2,-6.6,-8.2,2.4,-1.9,3.2,13.4,11.3,14.8,27.1,9.2,9.7,6.2,-6.2,14.2,-1.8,3.7,4.0,-10.9,0.4,-7.7,-6.6,-14.7,-14.9,-20.4,-2.1,-17.0,-10.1,-19.6,-5.0,-20.7,17.4,-6.0,17.9,23.0,19.0,17.3,10.5,-1.3,7.3,-6.0,-9.6,2.5,-8.3,0.4,6.3,16.3,0.6,-4.8,9.4,15.6,19.1,18.9,-9.9,-9.4,-1.7,21.3,14.5,6.2,4.9,-3.4,19.5,15.5,15.1,6.9,-2.6,-18.3,-7.1,-13.5,-29.9,-0.3,-2.1],"rock":[-12.2,-24.2,3.6,8.4,9.7,-3.6,-5.4,-2.7,-1.5,-2.7,12.2,13.2,2.4,-5.2,12.3,3.3,-0.0,11.0,13.3,-8.9,-10.7,0.3,-2.9,-15.7,0.6,-5.4,-5.6,-15.5,-7.9,-6.1,2.3,3.4,-5.4,-6.4,-4.3,10.2,-17.1,-9.0,5.2,0.7,-8.2,-17.3,-19.9,-15.9,-24.4,-7.2,0.7,-22.3,-56.7,-10.6,-17.3,5.9,9.2,-10.1,3.2,12.7,-0.1,-16.3,-12.2,8.7,6.9,7.0,-5.1,-25.8,-2.4,15.4,0.8,21.5,8.2,-0.6,3.4,15.4,8.6,-9.9,-0.8,2.6,-7.7,-13.1,-3.2,0.8,-18.7,-4.6,1.6,10.4,-0.3,-20.2,-3.7,7.6,0.9,20.2,15.3,11.8,10.0,17.8,0.0,14.2],"jazz":[3.1,-8.3,6.1,-12.5,-21.4,-2.4,17.4,12.8,-0.1,-10.6,-21.3,-0.8,11.9,12.4,-3.3,11.5,-0.3,-17.8,-13.9,14.5,1.1,-7.0,3.9,-0.9,11.4,29.9,17.1,11.2,-30.5,3.5,-10.2,-15.3,-10.6,11.5,-6.9,6.9,12.2,0.1,-8.8,5.6,-4.6,-8.3,-17.8,-8.0,8.1,-4.4,-7.1,-5.6,-12.4,9.5,-10.7,4.0,3.3,29.7,20.7,8.0,-10.1,-4.1,-19.2,-25.0,-6.7,-8.3,6.3,3.7,2.3,8.0,8.6,-6.9,4.8,0.7,0.3,11.7],"b2":[-0.0,8.4,-21.6,7.0,3.0,11.5,-10.2,-5.8,22.7,-0.0,-11.0,9.5,-19.4,-2.7,13.6,-18.7,-7.0,21.8,-5.3,14.1,21.1,-28.5,16.3,0.0]},"dr":{"funk":{"n":32,"h":{"foot":[[0,-29.6,-4.2],[16,-10.9,0.5],[30,-20.3,-2.4]],"kick":[[0,-9.4,-0.8],[2,-12.4,-0.6],[9,4.7,-5.7],[10,1.7,-1.0],[13,-9.4,-2.6],[16,6.4,0.9],[18,-6.2,-0.1],[25,-4.7,-5.2],[26,4.7,-0.3],[29,-18.8,-2.6]],"hat":[[0,-4.7,0.0],[1,-26.4,-16.1],[2,-7.7,0.0],[3,17.3,-20.0],[4,0.0,0.0],[5,4.7,-15.7],[6,-6.2,-0.6],[7,-4.7,-14.1],[8,0.0,-2.9],[9,-3.0,-13.0],[10,0.0,-1.5],[12,-1.5,-4.2],[13,-6.2,-14.1],[16,9.4,0.0],[17,-6.2,-13.8],[18,3.2,0.0],[19,-1.5,-13.5],[20,12.6,0.0],[21,6.4,-14.7],[22,4.7,-5.2],[23,11.1,-10.9],[24,9.4,-9.1],[25,0.0,-12.7],[26,3.2,-1.8],[28,0.0,-7.2],[29,3.2,-11.6]],"snare":[[4,0.0,0.0],[7,20.4,0.0],[7,81.4,-15.4],[11,0.0,0.0],[14,3.2,0.0],[20,9.4,0.0],[23,17.2,0.0],[27,-6.2,0.0],[30,4.7,0.0]],"hatO":[[14,12.6,0.0],[30,14.1,0.0]]},"id":"gmd_drummer8_s1_6"},"rock":{"n":32,"h":{"kick":[[0,-0.7,-9.1],[4,-10.1,-8.5],[8,3.4,0.0],[12,-2.0,0.0],[16,-7.5,-3.2],[20,-12.9,-3.0],[24,-4.7,0.0],[28,-12.9,-0.5]],"ride":[[0,-0.7,-3.9],[2,-2.0,0.0],[4,23.8,-4.9],[6,6.2,0.0],[8,0.7,0.0],[10,3.4,-2.7],[12,7.5,-2.0],[14,6.2,-2.1],[16,4.7,-1.0],[18,-6.0,0.0],[20,6.2,-0.8],[22,-3.4,-2.4],[24,-2.0,-1.3],[26,-4.7,-4.6],[28,-3.4,-2.5],[30,-0.7,-3.1]],"snare":[[2,10.3,-0.7],[3,7.5,-4.8],[6,6.2,0.0],[10,4.7,-1.4],[11,3.4,-7.0],[14,4.7,0.0],[18,-6.0,-0.7],[19,10.3,-4.1],[22,-2.0,0.0],[26,2.1,-0.8],[27,14.3,-4.8],[30,-4.7,0.0]]},"id":"gmd_drummer3_s2_35"},"jazz":{"n":32,"h":{"ride":[[0,-9.0,-2.5],[4,6.0,0.1],[7,10.1,-4.7],[8,-1.0,-1.6],[12,2.0,-0.5],[15,-16.0,-6.4],[16,-37.0,-2.0],[20,0.0,-2.2],[23,37.1,-2.2],[24,3.0,-4.0],[28,5.0,0.9],[31,30.0,-3.0]],"foot":[[4,-4.0,-1.1],[12,-13.0,-1.1],[20,-13.0,-2.3],[28,0.0,0.4]]},"id":"gmd_drummer1_s1_52"},"reggae":{"n":32,"h":{"foot":[[0,-16.2,0.0]],"hat":[[0,-0.0,-16.4],[2,6.3,-0.3],[4,12.7,-11.2],[6,4.8,-1.8],[8,-3.3,-20.0],[10,-1.7,-4.7],[12,6.3,-13.5],[14,-9.6,-4.5],[15,33.7,-5.6],[18,-41.7,1.3],[20,-51.3,-11.5],[22,-22.5,-3.5],[24,-19.2,-8.8],[25,41.5,-5.2],[26,-4.8,-0.4],[28,12.7,-5.2],[30,-3.3,-11.2],[31,20.8,0.6]],"kick":[[4,12.7,-0.3],[12,6.3,0.1],[20,-36.9,-1.6],[28,22.3,-1.0]],"rim":[[4,12.7,-1.2],[12,0.0,0.5],[20,-46.5,-1.6],[28,16.0,-2.2]]},"id":"gmd_drummer1_s1_184"},"punk":{"n":32,"h":{"kick":[[0,-15.1,-3.0],[5,20.0,-1.8],[7,25.0,-0.9],[9,1.5,1.3],[11,15.1,-1.8],[13,-16.1,-3.3],[16,7.4,-2.1],[21,5.4,-2.1],[23,9.3,-2.4],[25,-9.3,0.1],[27,0.5,-2.4],[29,-0.5,-1.5]],"ride":[[0,-0.5,-4.2],[2,-0.5,-8.8],[4,25.9,-5.8],[6,19.1,-2.4],[8,-1.4,-7.6],[10,2.5,-2.1],[12,-4.3,-9.4],[14,11.3,0.3],[16,31.8,-3.1],[18,15.1,-1.8],[20,23.0,-8.1],[22,8.3,-3.3],[24,-2.5,-8.3],[26,-8.3,-0.3],[28,-16.1,-8.1],[30,-3.4,1.6]],"snare":[[2,-15.1,-2.6],[6,8.3,-2.9],[10,-1.4,0.0],[14,3.4,0.0],[18,-4.3,-2.9],[22,-0.5,-3.2],[26,-3.4,-2.0],[30,-3.4,-1.1]]},"id":"gmd_drummer1_s2_35"}}},gi:0,bi:0,lt:-9,lg:null,rnd:gRnd,
+ S:{funk:{g:1,l:[0,-7,-3,-6, -1,-7,-3,-5, -.5,-7,-3,-6, 0,-6,-3,-5],r:.9,b:.45,d:'funk',q:'funk',n:.0022},
+    rock:{g:.8,l:[0,-3,-1.5,-3, -.8,-3,-1.5,-3, -.4,-3,-1.5,-3, -.8,-3,-1.5,-2],r:.35,b:.4,d:'rock',q:'rock',n:.0008},
+    metal:{g:.5,l:[0,-1,-.6,-1, -.3,-1,-.6,-1, -.2,-1,-.6,-1, -.3,-1,-.6,-1],r:.2,b:.3,d:'punk',q:'rock',n:.0006},
+    blues:{g:.9,l:[0,-6,-4,-4, -1,-6,-4,-4, -.5,-6,-4,-4, 0,-6,-3,-4],r:.8,b:.45,d:'',q:'rock',n:.001},
+    jazz:{g:1,l:[-2,-6,-3,-5, 0,-6,-4,-4, -2,-6,-3,-5, 0,-6,-4,-4],r:.9,b:.45,d:'',q:'jazz',n:.002},
+    dub:{g:1,l:[0,-5,-1,-4, 0,-5,-2,-4, 0,-5,-1,-4, 0,-5,-2,-4],r:.9,b:.45,d:'reggae',q:'funk',n:.002},
+    clean:{g:1,l:[0,-5,-2.5,-4, -1.5,-5,-3,-4, -1,-5,-2.5,-4, -2,-5,-3,-4],r:.9,b:.4,d:'',q:'jazz',n:.002}}};
+// the two compressors that made every stroke equally loud are opened
+if(!hdOld){SNDT.cc=[-15,12,1.8,.012,.16,1.5];SNDT.bc=[-15,10,2.2,.018,.16,2.6]}
+const hdOn=()=>HAND.on&&!hdOld;
+// levels measured in the page, so that guitar, bass and drums stand as loud beside each other as before: with the hand, and with it put away
+HAND.lv={funk:.75,dub:.86,blues:.93,clean:.95};
+let hdNz=()=>{};
+const HAND_LP={jazz:[1500,-4],clean:[2900,0],blues:[2600,0],dub:[4200,3],funk:[4200,3]};
+// the tone of the clean guitar follows the style. A tone that the player of the page chose by hand keeps its difference
+const hdTone=()=>{try{if(hdOld||!ctx||!GT.c||!GT.c.cpz)return;const T=ctx.currentTime,tt={clair:1.5,sombre:0,noir:-2},q=hdOn()&&HAND_LP[HAND.tn],z=song!==null?SONGS[song]:null,d=GTP[(z&&z.gtn)||GTN]||GTP.sombre,S=(p,v)=>p.setTargetAtTime(v,T,.03);
+  if(!q){S(GT.c.lp.frequency,GTV.lc);S(GT.c.cpz.gain,tt[GTV.tn]||0);return}S(GT.c.lp.frequency,q[0]*Math.max(.3,Math.min(1.6,GTV.lc/d.lc)));S(GT.c.cpz.gain,q[1]+(tt[GTV.tn]||0)-(tt[d.tn]||0))}catch(e){}};
+// the style of a riff: from its genre ; a clean riff of metal, punk or rock is played like clean arpeggios
+const hdOf=(k,snd)=>{k=String(k||'').replace(/^~/,'');let g=genOf(k);if(!g){const u=gUser(k),o=u&&rdyKeyOf(u);if(o)g=genOf(o)}const c=snd==='c'||(snd!=='d'&&!!(TABR[k]&&TABR[k].clean));if(g==='funk'||g==='jazz'||g==='dub'||g==='blues')return g;return c?'clean':g==='rock'||g==='punk'?'rock':'metal'};
+const HDT={metal:'punk',punk:'punk',rock:'rock',funk:'funk',dub:'reggae'},hdDk=k=>{const p=P[k];if(!p||isUser(p[0]))return null;const g=PGEN(p[0]);return HDT[g]||(g==='jazz'?'jazz':g==='blues'?'rock':null)};
+// at each bar: the clean guitar of the section gives the tone
+const hdBar=C=>{if(!hdOn()||!C.sm)return;const z=C.sm,l=chain[ci]&&chain[ci].label,L=z.cp?((z.lay||{})[l]||[]).filter(y=>!RCS[y.k]).map(y=>[y.k,y.snd]):z.tabr?[[tabrNm(C),'']]:[],f=L.find(([k,x])=>k&&!RCS[k]&&(x==='c'||(x!=='d'&&TABR[k]&&TABR[k].clean)));if(!f)return;const s=hdOf(f[0],f[1]);if(HAND.tn!==s){HAND.tn=s;hdTone()}};
+const hdS=()=>HAND.S[HAND.st]||HAND.S.rock,hdNow=t=>Math.max(ctx.currentTime+.004,t);
+// one stroke = one place in time and one force, the same for every string and both takes of it (each take then moves a little by itself)
+function hdG(t){if(Math.abs(t-HAND.lt)<.003&&HAND.lg&&HAND.ls===HAND.st)return HAND.lg;HAND.ls=HAND.st;const s=hdS(),Q=HAND.T.gt[s.q],i=HAND.gi++,p=typeof step==='number'?step%16:0;
+ HAND.lt=t;return HAND.lg={d:Math.max(-.022,Math.min(.028,Q[i%Q.length]/1000*s.g)),v:Math.min(0,s.l[p]+(HAND.rnd(t+9.1,3)*2-1)*5*s.r)}}
+{const g0=gHeavy,c0=gCleanV,b0=bassLine,h0=hit;let nz=null;const t0=gtrTone;gtrTone=function(...a){const r=t0.apply(this,a);hdTone();return r};
+ gHeavy=function(t,f,d,pm,a,pan,...z){if(!hdOn())return g0(t,f,d,pm,a,pan,...z);const h=hdG(t),k=(HAND.rnd(t+(pan<0?1:2)*4.7,5)-.5)*.009*hdS().g;return g0(hdNow(t+h.d+k),f,d,pm,a*Math.pow(10,h.v/20),pan,...z)};
+ gCleanV=function(t,f,d,a,...z){if(!hdOn())return c0(t,f,d,hdOld?a:a*.64,...z);const h=hdG(t),B=GBR;GBR=B+h.v*7;try{return c0(hdNow(t+h.d),f,d,a*(HAND.lv[HAND.st]||1)*Math.pow(10,h.v*1.3/20),...z)}finally{GBR=B}};
+ // the bass: every note through its own small change of finger place, so that no two are the same recording twice
+ bassLine=function(t,f,d,dirty){if(!hdOn()){if(hdOld)return b0(t,f,d,dirty);const A=BAMP;BAMP=A*.74;try{return b0(t,f,d,dirty)}finally{BAMP=A}}const s=hdS(),Q=HAND.T.gt.b2,i=HAND.bi++,p=typeof step==='number'?step%16:0,R=k=>HAND.rnd(t+5.3,k),A=BAMP,v=Math.min(0,s.l[p]*.9+(R(1)*2-1)*4.5*Math.max(.4,s.r));BAMP=A*.77*Math.pow(10,v/20);
+  let g;try{g=b0(hdNow(t+Q[i%Q.length]/1000*s.b),f*Math.pow(2,(R(2)-.5)*7/1200),d*(.9+.12*R(3)),dirty)}finally{BAMP=A}
+  if(g&&g.gain&&BIN){try{g.disconnect();const a=bqf('peaking',500+900*R(4),1.1,(R(5)*2-1)*6),b=bqf('highshelf',1500,null,-1+v*.9+(R(6)*2-1)*4),c=bqf('peaking',150+120*R(7),1.2,(R(8)*2-1)*2.5);chn(g,a,b,c);if(dirty)c.connect(BIN.d);else{c.connect(BIN.c);if(BKN==='p')c.connect(BIN.gr)}}catch(e){console.error(e)}}return g};
+ // the drums: the nearest hit of a real drummer on the same drum at the same place in the beat gives its lateness and its force
+ hit=function(c,t,sc,...z){if(HDB||!playing||!hdOn())return h0(c,t,sc,...z);const s=hdS(),D=HAND.T.dr[HAND.dk||s.d],fast=Math.min(1,160/bpm);let e=null;if(D){const L=D.h[c]||D.h[{hatO:'hat',rim:'snare',ride:'hat',hat:'ride',crash:'ride'}[c]]||[],p=(typeof step==='number'?step:0)%D.n;const N=L.filter(x=>x[0]===p),M=N.length?N:L.filter(x=>x[0]%4===p%4);if(M.length)e=M[Math.floor(HAND.rnd(t,11)*M.length)]}
+  const p=(typeof step==='number'?step:0)%16;e=e||[0,(HAND.rnd(t,12)-.5)*22,(c==='kick'||c==='snare'?0:(p%4?-4:-1))-HAND.rnd(t,13)*3];
+  return h0(c,hdNow(t+Math.max(-.02,Math.min(.03,e[1]*fast/1000))),(sc==null?1:sc)*1.1*Math.pow(10,Math.max(-16,c==='crash'?0:e[2])/20),...z)};
+ // the breath of the amp: never a digital silence between two notes
+ const st0=start;start=function(...a){HAND.tn='';const r=st0(...a);hdNz();return r};
+ hdNz=()=>{if(hdOn()&&playing&&ctx&&!nz&&songRf().some(([k])=>k&&!RCS[k])){const n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;const h=bqf('highpass',120,.6),l=bqf('lowpass',4200,.5),g=ctx.createGain(),o=ctx.createOscillator(),q=ctx.createGain();o.frequency.value=100;q.gain.value=.12;g.gain.value=hdS().n;chn(n,h,l,g,tremG);o.connect(q);q.connect(g);n.start();o.start();nz={n,o}}else if(nz&&(!hdOn()||!playing)){try{nz.n.stop();nz.o.stop()}catch(e){}nz=null}};
+ const sp0=stop;stop=function(...a){if(nz){try{nz.n.stop();nz.o.stop()}catch(e){}nz=null}return sp0(...a)}}
+try{const e=$('hdon');if(e){e.checked=HAND.on;e.addEventListener('change',()=>{HAND.on=!!e.checked;try{localStorage.setItem('bl_hand',HAND.on?'1':'0')}catch(x){}HAND.tn='';hdTone();hdNz()})}}catch(e){console.error(e)}
 }
 </script>
 </body>
