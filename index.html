@@ -972,6 +972,58 @@ body.wstp header.band>#wslkx.open{display:block;position:absolute;top:calc(100% 
 body.wstp #wmbox>h4,body.wstp #wmbox>[aria-label="colours"],body.wstp #wmbox>div:has(>[aria-label="size of the buttons and tabs"]),body.wstp #wmbox .throw{display:none!important}
 #ainote .fend{margin:22px 0 0;max-width:680px}#ainote .co{margin:12px 0 0;color:var(--dim);font-size:15px}#ainote .co a{color:inherit}
 body.first[data-mode="now"]>#ainote{border:0;padding:54px 22px 40px;text-align:center}body.first[data-mode="now"]>#ainote>:not(.fend){display:none}body.first[data-mode="now"]>#ainote .fend{max-width:620px;margin:0 auto 10px;color:var(--dim);font-size:15px}
+/* pub113, 29 dec: « asil gozu yoran bisilerin etrafinin kutulu olmasi cok yoruyo hic hiyerarsi yok ». One black thing at a time (play), what is chosen is underlined, all the rest is words without a frame. Old frames: look › lines. “at” = body.calm, stronger than the rules before it */
+body.calm{--line:#dedede;--mid:#5a5a5a;--pale:#eeeeee}
+/* words, not boxes */
+body.calm:not(#x#y) :is(.sm,a.tip,.chip,.tzm,.kmc,.pnown,#tshare,.tl button){border-color:transparent!important;background-color:transparent;box-shadow:none}
+body.calm:not(#x#y) .sm[aria-pressed="false"]:not(.wsic){color:#5a5a5a}
+body.calm:not(#x#y) :is(.sm,.tzm,.slx,.tab,.mode).on,body.calm:not(#x#y) :is(.sm,.tzm)[aria-pressed="true"],body.calm:not(#x#y) .mode[aria-selected="true"]{background:linear-gradient(#000,#000) 50% calc(100% - var(--ub,4px))/calc(100% - var(--ui,18px)) 3px no-repeat transparent!important;color:#000!important;border-color:transparent!important}
+body.calm:not(#x#y) :is(.sm,.tzm)[aria-expanded="true"]{background:#e6e6e6!important;color:#000!important}
+@media(hover:hover){body.calm:not(#x#y) :is(.sm,a.tip,.tzm,.kmc):not(:disabled):not(.on):not([aria-pressed="true"]):hover,body.calm:not(#x#y) .slx:not(.on):hover,body.calm:not(#x#y) .tab:not(.on):hover,body.calm:not(#x#y) .mode:not(.on):hover{background:#eeeeee!important;color:#000!important}}
+/* a state that must be seen from far: something is silent, alone, or being recorded */
+body.calm:not(#x#y) :is(.mut .sm,.wsly .tzm,.wsly .sm,.mxs .sm,.mxso,#libfav,.fav,#wsse,#mssel,.wsic).on,body.calm:not(#x#y) :is(.mut .sm,.wsly .tzm,.wsly .sm,.mxs .sm,.mxso)[aria-pressed="true"]{background:#000!important;color:#fff!important;border-radius:4px}
+/* the tabs of the page */
+body.calm:not(#x#y) .mode{border-color:transparent!important;background:transparent;color:#5a5a5a;--ub:1px;--ui:14px}
+body.calm:not(#x#y) .modes{border:0}body.calm:not(#x#y) :is(header.band,.ctl.band,section.ctl.band){border-color:#dedede!important}
+body.calm:not(#x#y) #gosout{background:transparent!important;color:#000!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+body.calm:not(#x#y) .ud{border-color:transparent;background:#e6e6e6;color:#000}body.calm:not(#x#y) .ud.no{background:transparent;border-color:transparent;color:#8a8a8a}
+/* where the music is */
+body.calm:not(#x#y) #skb{border:0;background:#ededed;border-radius:2px}body.calm:not(#x#y) #skb .skf{background:#bdbdbd}body.calm:not(#x#y) #skb .skp b{border-left:2px solid #fff;line-height:18px}
+/* windows */
+body.calm:not(#x#y).wm #ws{background:#efefef}body.calm:not(#x#y) .wmw>.wmh{background:transparent;border-bottom:0}body.calm:not(#x#y) .wmh .wmt.on{color:#000}body.calm:not(#x#y) .wmh .wmt+.wmt{border-left:0}
+@media(hover:hover){body.calm:not(#x#y) .wmh:not(:hover):not(:focus-within) .wmb:not(.on){opacity:.28}}
+/* the tabs of the songs */
+body.calm:not(#x#y) .slx{border-color:transparent;background:transparent;border-radius:0;--ub:0px;--ui:20px}body.calm:not(#x#y) .slx>button{color:#5a5a5a}body.calm:not(#x#y) .slx.on>button{color:#000}body.calm:not(#x#y) .slx:hover>button{color:#000}
+@media(hover:hover){body.calm:not(#x#y) .slx:not(:hover):not(.on)>.slc:not(:focus-visible){opacity:0}}
+body.calm:not(#x#y) #slb{border-bottom-color:#dedede!important}
+/* what is typed or chosen in a list: one line under it */
+body.calm:not(#x#y) :is(input[type=text],input[type=search],input[type=number],input:not([type]),select,.nbi,.tznum):not(.wsfin):not([type=range]):not([type=checkbox]){border-width:0 0 1px!important;border-color:#8a8a8a!important;border-radius:0!important;background-color:transparent}
+body.calm:not(#x#y) :is(input[type=text],input[type=search],input[type=number],input:not([type]),select,.nbi,.tznum):focus{border-color:#000!important}
+/* the library */
+body.calm:not(#x#y) #blklib nav.tabs{border-bottom:0!important;gap:4px 10px!important}body.calm:not(#x#y) #blklib .tab{border-color:transparent!important;background:transparent;color:#5a5a5a;flex:0 0 auto!important;font-size:19px;padding:3px 10px;--ub:0px}
+body.calm:not(#x#y) :is(.srow,.row){border:0;border-top:1px solid #dedede;border-radius:0}
+body.calm:not(#x#y) #blklib details.grp :is(.srow,.row).hum{background:none;padding-left:0}
+body.calm:not(#x#y) .acts,body.calm:not(#x#y) .acts :is(.del,.toc,.add),body.calm:not(#x#y) .fav{border-color:transparent!important;color:#6b6b6b}
+@media(hover:hover){body.calm:not(#x#y) :is(.srow,.row):hover{background-color:#f3f3f3!important}body.calm:not(#x#y) :is(.srow,.row):hover .acts :is(.del,.toc,.add),body.calm:not(#x#y) :is(.srow,.row):hover .fav{color:#000}body.calm:not(#x#y) .acts :is(.del,.toc,.add):hover,body.calm:not(#x#y) .fav:hover{background:#000!important;color:#fff!important}}
+body.calm:not(#x#y) .lgen{border-color:transparent!important;padding-inline:0!important;font-style:italic}body.calm:not(#x#y) .stys{border-color:transparent;color:#5a5a5a;padding-inline:0}
+body.calm:not(#x#y) #wzg .sm:not(.on){color:#5a5a5a}body.calm:not(#x#y) #wsmid>#cpleft{color:#5a5a5a}
+/* what a card can do comes when the mouse is on it ; a finger always sees it */
+@media(hover:hover){body.calm:not(#x#y) #blklib :is(.srow,.row){position:relative}body.calm:not(#x#y) #blklib .acts{position:absolute;right:0;top:1px;bottom:0;width:auto!important;display:flex;flex-wrap:nowrap;align-items:stretch;background:#f3f3f3;opacity:0;pointer-events:none}body.calm:not(#x#y) #blklib .acts>*{flex:0 0 auto!important;min-width:42px;padding:0 9px!important}
+body.calm:not(#x#y) #blklib :is(.srow,.row):is(:hover,:focus-within) .acts,body.calm:not(#x#y).gdon #blklib .acts{opacity:1;pointer-events:auto}body.calm:not(#x#y) #blklib :is(.srow,.row)::after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;color:#9a9a9a;pointer-events:none}body.calm:not(#x#y) #blklib :is(.srow,.row):is(:hover,:focus-within)::after{opacity:0}body.calm:not(#x#y) #blklib :is(.srow,.row):has(.fav.on)::after{content:"★";font-size:15px;color:#5a5a5a}body.calm:not(#x#y) #blklib :is(.song,.pt){padding-right:34px!important}}
+/* the time line: the blocks are what counts */
+body.calm:not(#x#y) .tz{border:0;border-radius:0}body.calm:not(#x#y) .tzside{border-right-color:#cfcfcf}body.calm:not(#x#y) :is(.tzc0,.tzr,.tzparts,#cptracks){border-bottom-color:#dedede}
+body.calm:not(#x#y) .tzl{background:linear-gradient(to right,#cfcfcf 0 1px,transparent 1px) 0 0/calc(var(--px)*4) 100%,linear-gradient(to right,#efefef 0 1px,transparent 1px) 0 0/var(--px) 100%}
+body.calm:not(#x#y) .tzb{border:1px solid #6b6b6b;top:2px;bottom:2px;font-size:clamp(11.5px,calc(var(--lh)*.6),14px);line-height:1}body.calm:not(#x#y) .tzb.sel{border-color:#000}body.calm:not(#x#y) .tzz{color:#a5a5a5}body.calm:not(#x#y) .tzb:hover .tzz{color:#000}body.calm:not(#x#y) .tzb:is(.sel,.ms) .tzz{color:#fff}
+/* the panels beside the notes, the strips of the mixer */
+body.calm:not(#x#y) #ws :is(#ped,#gged,#kgmore):not(.open){border:0;border-right:1px solid #dedede;border-radius:0;padding-left:0}body.calm:not(#x#y) .mxs{border:0;border-left:1px solid #dedede;border-radius:0}body.calm:not(#x#y) .mxs:first-child{border-left:0}body.calm:not(#x#y) .styr{border-color:#cfcfcf}body.calm:not(#x#y) .styr input{border-color:#dedede}body.calm:not(#x#y) #pnbar{border-top-color:#dedede}
+/* sliders: grey until they are touched */
+body.calm:not(#x#y) input[type=range]{accent-color:#767676!important}body.calm:not(#x#y) input[type=range]:is(:hover,:focus-visible,:active){accent-color:#000!important}
+/* play */
+body.calm:not(#x#y) :is(#pnst,#pnwho,#pnwork,#pnlen) .sm{color:#000;--ub:7px;--ui:26px}body.calm:not(#x#y) :is(#wzmore,#pnown){text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:#5a5a5a}
+body.calm:not(#x#y) p.crash{border:0;padding:0}body.calm:not(#x#y) .pnlk a.tip,body.calm:not(#x#y) a.tip.alt{padding-inline:0;margin-right:18px;min-width:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}body.calm:not(#x#y) #pnabout{border-color:#dedede}
+/* dialogs and menus stay surfaces, what is in them is words */
+body.calm:not(#x#y) dialog .tiprow .sm:not(.on){background:#eeeeee}body.calm:not(#x#y) .kmc{background:linear-gradient(to right,#cfcfcf var(--f,0%),#eeeeee var(--f,0%))!important}body.calm:not(#x#y) .kmc{color:#000!important}body.calm:not(#x#y) .kmc.on{background:#000!important;color:#fff!important}body.calm:not(#x#y) .kmc i{border-color:#8a8a8a}
+body.calm:not(#x#y) .cell{border-color:#dedede}
 </style>
 </head>
 <body data-mode="now">
@@ -9411,11 +9463,17 @@ try{if(window.KPL)(()=>{
   A=Math.max(0,Math.min(N-1,Math.round(+(d.f||[])[0])||0));Z=N;pos=A;L=Math.max(.5,K.sec(Z)-K.sec(A));TT[1].textContent=mm(L);W.setAttribute('aria-valuemax',Math.round(L));try{who()}catch(e){console.error(e)}
   K.warm();const t0=performance.now(),iv=setInterval(()=>{const go=!K.wait()||performance.now()-t0>9000;if(!go)return;clearInterval(iv);pb.disabled=false;ui()},120)})();
 })()}catch(e){console.error(e)}
+// ── pub113: fewer lines. “look › lines › all” brings the frames back ; the drawn themes keep theirs, they are part of the drawing
+try{(()=>{const B=document.body,get=()=>{try{return localStorage.getItem('bl_fr')==='1'}catch(e){return false}},put=()=>B.classList.toggle('calm',!get()&&(B.dataset.theme||'plain')==='plain');put();new MutationObserver(put).observe(B,{attributes:true,attributeFilter:['data-theme']});
+ WS.lines=v=>{if(v===undefined)return get()?'1':'';try{v?localStorage.setItem('bl_fr','1'):localStorage.removeItem('bl_fr')}catch(e){}put();try{if(WS.on)WS.size()}catch(e){}};
+ // the tab of the open song is in view when “my songs” opens
+ new MutationObserver(()=>setTimeout(()=>{const t=document.querySelector('#slb .slt'),o=t&&t.querySelector('.on');if(o&&t.clientWidth)t.scrollLeft=Math.max(0,o.offsetLeft-(t.clientWidth-o.offsetWidth)/2)},80)).observe(B,{attributes:true,attributeFilter:['data-mode']});
+})()}catch(e){console.error(e)}
 // ── pub112, 29 dec: « asil unuttuklarin tasarimlar renkler onlara noldu kayboldular ». The colours, the themes and the size of the buttons have a menu of their own at the top, “look” ; they were at the bottom of “view”. A phone keeps them in its one menu.
 try{(()=>{const vb=$('wmbt'),ts=$('themesel'),hdr=document.querySelector('header.band'),B=document.body;if(!vb||!ts||!hdr||!WS.pop||typeof lkSet!=='function')return;
  const mk=(t,id,c,h)=>{const e=document.createElement(t);if(id)e.id=id;if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e},lb=mk('button','wslk','sm','look ▾'),lx=mk('div','wslkx');lb.setAttribute('aria-expanded','false');lx.setAttribute('role','group');lx.setAttribute('aria-label','look');lx.gdo=lb;
  const size=k=>{if(k)B.dataset.sz=k;else delete B.dataset.sz;try{k?localStorage.setItem('bl_sz',k):localStorage.removeItem('bl_sz')}catch(e){}try{if(WS.on)WS.size()}catch(e){}},theme=k=>{ts.value=k;ts.dispatchEvent(new Event('change',{bubbles:true}))};
- const R=[['colours',[['white','white'],['soft','soft grey'],['dark','dark']],k=>lkSet(k,1),()=>LK.k,'c'],['theme',[...ts.options].map(o=>[o.value,o.textContent]),theme,()=>B.dataset.theme||'plain','t'],['buttons and tabs',[['s','small'],['','normal'],['b','big']],size,()=>B.dataset.sz||'','s']];
+ const R=[['colours',[['white','white'],['soft','soft grey'],['dark','dark']],k=>lkSet(k,1),()=>LK.k,'c'],['lines',[['','few'],['1','all']],k=>WS.lines(k),()=>WS.lines(),'l'],['theme',[...ts.options].map(o=>[o.value,o.textContent]),theme,()=>B.dataset.theme||'plain','t'],['buttons and tabs',[['s','small'],['','normal'],['b','big']],size,()=>B.dataset.sz||'','s']];
  const now=()=>lx.querySelectorAll('[data-lkv]').forEach(b=>{const r=R[+b.dataset.lkr],v=r[3]()===b.dataset.lkv;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
  R.forEach(([t,L,f,g,c],i)=>{const d=mk('div','','lkg lkg-'+c);d.setAttribute('role','group');d.setAttribute('aria-label',t);L.forEach(([k,n])=>{const b=mk('button','','sm');b.textContent=n;b.dataset.lkv=k;b.dataset.lkr=i;if(c==='c')b.prepend(mk('i','','lks lks-'+k));b.addEventListener('click',()=>{f(k);now()});d.append(b)});lx.append(mk('h4','','',t),d)});
  vb.after(lb);hdr.append(lx);const at=()=>{const h=hdr.getBoundingClientRect(),r=lb.getBoundingClientRect();lx.style.right=Math.max(8,Math.round(h.right-r.right))+'px'};lb.addEventListener('click',()=>{WS.pop(lx,lb);at();now()});ts.addEventListener('change',now);
@@ -9427,7 +9485,7 @@ try{(()=>{const N=navigator.mediaSession;if(!N||window.KPL)return;
  const quiet=()=>{const sr=8000,n=sr*10,b=new Uint8Array(44+n).fill(128,44),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
   let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return'data:audio/wav;base64,'+btoa(s)};
  const art=(()=>{const o=[],l=document.querySelector('link[rel="icon"]'),big=document.querySelector('link[rel="apple-touch-icon"]');try{if(big&&/^https?:/.test(big.href))o.push({src:big.href,sizes:'192x192',type:'image/png'})}catch(e){}if(l)o.push({src:l.href,sizes:'64x64',type:'image/png'});return o});
- const name=()=>{const b=document.querySelector('#npl b'),y=$('pnsay');if(document.body.dataset.mode==='now'&&y&&y.textContent.includes('·'))return y.textContent.split('·').slice(0,2).map(t=>t.trim()).join(' · ');return(b&&b.textContent.trim())||'kayra'};
+ const name=()=>{const b=document.querySelector('#npl b'),y=$('pnsay');if(document.body.dataset.mode==='now'&&y&&y.textContent.includes('·'))return y.textContent.split('·').slice(0,2).map(t=>t.trim()).join(' · ');return(b&&b.textContent.replace(/[“”]/g,'').trim())||'kayra'};
  const say=()=>{const t=name();if(t!==said){said=t;try{N.metadata=new MediaMetadata({title:t,artist:window.WJ?'Winju':'kayra',album:'kayra',artwork:art()})}catch(e){}}
   if(performance.now()-at>4000||!at){at=performance.now();try{const D=WS.skd&&WS.skd(),d=D&&D.T?D.sec(D.T):0,p=d?D.sec(Math.min(D.T,D.a)):0;if(d>1&&p<=d)N.setPositionState({duration:d,position:Math.max(0,p),playbackRate:1})}catch(e){}}};
  const sync=()=>{const on=playing;if(on===was){if(on)say();return}was=on;at=0;if(on){if(!A){A=new Audio(quiet());A.loop=true}said='';say();const p=A.play();if(p&&p.catch)p.catch(()=>{});N.playbackState='playing'}else{if(A)A.pause();N.playbackState='paused'}};
