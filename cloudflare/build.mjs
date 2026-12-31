@@ -10,7 +10,8 @@ const i=h.indexOf('RCD=[')+4;let d=0,q=false,j=i;for(;;j++){const c=h[j];if(q){i
 const R=JSON.parse(h.slice(i,j+1)),S=new Map();for(const r of R){const p=r[20];if(Array.isArray(p)&&p.length>2)S.set(p[0]+'-'+p[1],p)}
 const P=new Map();let bytes=0;for(const [n,[p,a,l]] of S){if(!P.has(p))P.set(p,fs.readFileSync(SRC+'/samples/oq_'+String(p).padStart(2,'0')+'.mp3'));const b=P.get(p);if(a+l>b.length)die('pack '+p+' is too short for '+n);fs.writeFileSync(OUT+'/samples/r/'+n+'.mp3',b.subarray(a,a+l));bytes+=l}
 P.clear();
-h=rep(h,"await fetch('samples/oq_'+String(p).padStart(2,'0')+'.mp3',{headers:{Range:'bytes='+a+'-'+(a+l-1)}})","await fetch('samples/r/'+p+'-'+a+'.mp3')",'the place where a recording is fetched');
+// while the address moves (and if it ever goes back to GitHub) a page can be asking the other place: no single file there, so the part of the pack is asked for
+h=rep(h,"const r=await fetch('samples/oq_'+String(p).padStart(2,'0')+'.mp3',{headers:{Range:'bytes='+a+'-'+(a+l-1)}})","let r=await fetch('samples/r/'+p+'-'+a+'.mp3');if(!r.ok)r=await fetch('samples/oq_'+String(p).padStart(2,'0')+'.mp3',{headers:{Range:'bytes='+a+'-'+(a+l-1)}})",'the place where a recording is fetched');
 // the walk-through: Safari plays a video only where parts of a file can be asked for, so it is fetched whole, once somebody looks at it
 h=rep(h,"v.src='help.mp4';","{const go=()=>fetch('help.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(z=>{v.src=URL.createObjectURL(z)}).catch(()=>{});if(window.IntersectionObserver){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go()}});io.observe(v)}else go()}",'the video');
 fs.writeFileSync(OUT+'/index.html',h);
